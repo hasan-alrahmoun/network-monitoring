@@ -18,6 +18,8 @@ dependencies = [
 [project.optional-dependencies]
 feasibility = ["icmplib==3.0.4; sys_platform == 'linux'", "pysnmp==7.1.30"]
 dev = [
+    "icmplib==3.0.4",
+    "pysnmp==7.1.30",
     "pytest>=8.3,<10",
     "httpx2>=2.16,<3",
 ]

@@ -2,12 +2,13 @@
 
 T01 foundation and T02 environment setup. CPython 3.14 and FastAPI, organized as a
 modular monolith. Windows is primary; Arch Linux is secondary. Windows Python
-3.14.3 is the tested baseline; Arch instructions remain unverified.
+3.14.3 is the tested Windows baseline. Arch VM evidence and the still-missing final
+test summary are recorded in the T07 report; Arch acceptance is not yet complete.
 See [T02 environment report](docs/T02-environment.md) for evidence and limitations.
 The isolated [T03 ICMP feasibility prototype](docs/T03-icmp-feasibility.md) is
 available via `python scripts/probe_icmp.py 127.0.0.1 --timeout 2`.
-On Linux, install the lock and then the local `.[dev,feasibility]` extras using
-the same no-build-isolation/no-deps flags below. No probe runs inside FastAPI.
+The `dev` extra includes both protocol libraries needed by the complete test suite
+on Windows and Linux. No probe runs inside FastAPI.
 The [T04 SNMP feasibility prototype](docs/T04-snmp-feasibility.md) uses the
 `.[dev,feasibility]` extras on both platforms. With `NM_SNMP_COMMUNITY` safely
 provided in the environment, run `python scripts/probe_snmp.py AUTHORIZED_IPV4
@@ -43,6 +44,7 @@ Use `python3` if that is your Python executable name.
 ```text
 python -m pip install -r requirements-dev.lock
 python -m pip install --no-build-isolation --no-deps -e ".[dev]"
+python scripts/check_dev_dependencies.py
 python -m uvicorn network_monitoring.main:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
@@ -75,6 +77,11 @@ and the response body of `/health`, without network monitoring or external servi
 Dependencies and development extras have bounded ranges in `pyproject.toml`.
 `requirements-dev.lock` pins the full test/runtime/build environment. Follow the
 two installation commands above in a fresh virtual environment to retain pins.
+For a clean dependency-resolution check without preinstalling the lock, install
+the pinned build backend (`python -m pip install setuptools==82.0.1`), then run
+`python -m pip install --no-build-isolation -c requirements-dev.lock -e ".[dev]"`
+and `python scripts/check_dev_dependencies.py`. A plain `pip install -e ".[dev]"`
+also selects the required test libraries, but does not pin all transitive versions.
 
 ## Structure and boundaries
 
@@ -95,7 +102,8 @@ until their tasks are approved.
 
 HTML templates/HTMX, authentication and device management are deferred.
 T07 provides storage infrastructure only. T03–T06 provide isolated feasibility prototypes;
-production monitoring is deferred. Arch execution remains unverified.
+production monitoring is deferred. Arch VM execution has been reported; final
+Arch test-count evidence and clean-install revalidation remain outstanding.
 The assistant conditionally accepted the Windows SQLite approach for storage-layer
 design following verification of `8a51bd6`. The user subsequently explicitly
 authorized T07 in the 2026-10-22 continuation request. Full Gate A closure and

@@ -1,5 +1,11 @@
 # T07: Data Model & Migrations
 
+Current status update, 2026-10-23: actual Arch VM execution against `fb4225b`
+has now been reported by the user. See the appended dependency-reproducibility
+and Arch evidence section. Earlier statements that no Arch host was available
+describe the original implementation stage. Final corrected Arch suite output
+and clean-install revalidation are still required; acceptance is not closed.
+
 2026-10-22. Implementation committed and pushed for independent GitHub review on
 `feature/t07-data-model-migrations`, reviewed implementation commit
 `13b83a48d74e547c460a4fc1cbf9a57bbf8a5910`. Initial independent GitHub code review
@@ -351,3 +357,111 @@ schema paths. Ready for independent Windows technical review, **not final T07
 acceptance**: actual Arch migration/constraints/integrity verification remains
 unavailable, along with the existing Gate A and production-readiness limitations.
 No dependency change, T06 evidence change, commit, push or T08–T10 implementation.
+
+## Arch VM evidence and dependency reproducibility correction — 2026-10-23
+
+This section updates verification status without rewriting the historical results
+above. The user supplied Arch VM observations for reviewed commit
+`fb4225b0d0c5f4221095d1d988a9b89ad3e097c9`. They were not executed or independently
+observed by this Windows agent, and the final corrected Arch suite output has not
+been supplied. The later dependency-correction commit also needs Arch revalidation.
+
+| Arch evidence supplied by the user | Recorded observation and limit |
+| --- | --- |
+| Runtime | Python 3.14.8; SQLite 3.54.0 |
+| Initial development installation | `pip install -e ".[dev]"` lacked pysnmp and icmplib; pytest collection failed before manual pysnmp installation |
+| Intermediate suite after manual pysnmp install | **419 passed, 12 skipped**; four additional ICMP inspection tests skipped because icmplib was absent |
+| Subsequent ICMP dependency correction | User reports the issue was resolved and tests succeeded; **final count/output not yet captured or independently verified** |
+| Disposable migration cycle | Upgrade, repeated upgrade, schema check, downgrade, re-upgrade and final schema check succeeded |
+| Database checks | DELETE journal mode; integrity_check=ok; zero foreign-key violations |
+| Startup / dependency consistency | GET /health HTTP 200; pip check reported no broken requirements |
+
+The intermediate 419/12 result is not full T07 acceptance, and the later success
+report does not authorize substituting an inferred 423/8 count into the record.
+The eight WAL safety skips are intentional; the four missing-library skips were
+an installation gap. Capture the final suite output with versions and exact
+commit, then repeat the corrected clean installation on actual Arch. No full
+Gate A closure or production-readiness claim follows from these observations.
+
+### Root cause and dependency correction
+
+The `dev` extra previously contained pytest and HTTPX2 only. Both pysnmp and
+Linux-only icmplib were declared solely in `feasibility`. Selecting `.[dev]` does
+not select another extra. `requirements-dev.lock` was a separate pinned install
+list, not automatically read by pip during an editable dev install. Earlier
+Windows verification also had icmplib installed manually for source inspection,
+masking that the Linux-only lock marker did not reproduce those Windows tests.
+
+`dev` now explicitly includes **pysnmp 7.1.30** and **icmplib 3.0.4** on both
+platforms. The feasibility-only Linux marker remains appropriate for its native
+Windows ICMP adapter; development needs icmplib on Windows too for the installed
+library inspection regressions. Neither library becomes an unconditional runtime
+dependency. The cross-platform development lock now includes icmplib without a
+Linux marker; colorama retains its Windows marker.
+
+Following the existing exact-version pip-list approach, the lock was regenerated
+from the clean installed distributions, excluding pip and the editable project,
+while retaining existing package names/order and the colorama marker. The generated
+set matched all **32 existing pinned package versions**, including setuptools;
+there were no unrelated upgrades, additions or removals. This remains a version
+list without artifact hashes or a locked OS/interpreter, and it is not a substitute
+for clean Arch resolution/execution.
+
+`scripts/check_dev_dependencies.py` explicitly imports pytest, HTTPX2, SQLAlchemy,
+Alembic, PySNMP and icmplib and prints their versions, failing if any is missing.
+The new regression checks the installed project metadata declares both protocol
+libraries for the dev extra on Windows and Linux, then imports them without a
+skip fallback. This catches an extras-definition regression even if an existing
+environment happens to have packages installed manually.
+
+### Actual clean Windows verification
+
+A new `.venv-t07-repro` was created from Python 3.14.3 / SQLite 3.50.4. Only the
+existing setuptools pin was bootstrapped. The lock was **not preinstalled**:
+the editable **dev extra alone** resolved its dependencies under the existing
+version constraints. No manual pysnmp/icmplib installation or feasibility-extra
+selection was used. Normal unconstrained `pip install -e ".[dev]"` now selects
+these same direct libraries, but the constrained command below preserves all
+transitive versions and avoids an unpinned build-isolation backend.
+
+Exact commands executed from the repository root:
+
+```powershell
+python -m venv .venv-t07-repro
+.\.venv-t07-repro\Scripts\python.exe -m pip install setuptools==82.0.1
+.\.venv-t07-repro\Scripts\python.exe -m pip install --no-build-isolation -c requirements-dev.lock -e ".[dev]"
+.\.venv-t07-repro\Scripts\python.exe scripts/check_dev_dependencies.py
+.\.venv-t07-repro\Scripts\python.exe scripts/check_t07.py
+.\.venv-t07-repro\Scripts\python.exe -m pip check
+.\.venv-t07-repro\Scripts\python.exe scripts/check_startup.py
+git diff --check
+```
+
+The lock-generation step enumerated `importlib.metadata.distributions()`, compared
+every canonical name/version against the old pins, and rewrote the exact-version
+list only after equality assertions passed. The final lock diff changes its
+provenance comments and icmplib's platform marker, not package versions.
+
+Observed locally: all six required test-library imports passed (pytest 9.1.1,
+HTTPX2 2.16.0, SQLAlchemy 2.0.55, Alembic 1.20.1, PySNMP 7.1.30, icmplib 3.0.4).
+Safe Windows regression: **424 passed, 8 safety-skipped, 432 collected in 14.40 s**,
+warnings treated as errors. The extra passing case is the new development-contract
+test; there were no missing-icmplib skips. Dependency check: **No broken
+requirements found.** Startup: **PASS: Uvicorn startup; GET /health -> 200
+{"status": "ok"}**. No WAL database was opened on SQLite 3.50.4. Documentation
+links/whitespace and historical T06 preservation were checked before committing.
+
+### Scope and remaining acceptance
+
+Only `pyproject.toml`, `requirements-dev.lock`, `README.md`, this report,
+`scripts/check_dev_dependencies.py` and `tests/test_development_dependencies.py`
+change for this correction. No persistence schema, migration, protocol behavior,
+historical T06 evidence or T08–T10 implementation changes.
+
+Pending: capture the actual final Arch suite summary after the reported fix;
+repeat the clean constrained dev install/import check and safe suite on this new
+revision; record the exact commit/runtime/output. The supplied VM migration,
+database, startup and pip-check successes are retained as external evidence,
+not represented as Windows-agent observations. T07 acceptance remains incomplete,
+Gate A remains conditional rather than fully closed, and PR #1 must not be merged
+as part of this task.

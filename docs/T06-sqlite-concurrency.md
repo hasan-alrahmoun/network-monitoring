@@ -1,5 +1,13 @@
 # T06: SQLite concurrency feasibility
 
+> Historical T06 report. The [conditional Gate A decision proposal](Gate-A-conditional-decision.md)
+> records the subsequent Windows DELETE + FULL recommendation, candidate 5000 ms
+> timeout and remaining conditions. The proposed conditional decision is pending
+> explicit user approval;
+> T07 is not started. SQLite 3.50.4 is unsafe for WAL: do not run the all-mode
+> benchmark or unfiltered SQLite tests on it. Commands and WAL results below are
+> historical evidence, not permission to repeat unsafe execution.
+
 ## Authority, acceptance and unavailable documents
 
 The SRS v1.3, Architecture & Technical Design v1.1, Planning Package v1.0 and
@@ -27,7 +35,7 @@ was identified; unavailable-document consistency cannot be established.
 Every workload size, concurrency, duration and rate choice below is an
 **experimental assumption**, not an approved production requirement. The
 20-device reference is a fixture and future validation reference, never a hard
-limit or evidence of capacity. No Gate A decision is made.
+limit or evidence of capacity. No Gate A decision was made by the original T06 run.
 
 ## Environment and dependency decision
 
@@ -228,9 +236,11 @@ remain **unverified**. No cross-platform success claim is made.
 
 ## Provisional recommendation and unresolved decisions
 
-**Provisional only: keep SQLite/WAL as a candidate for further validation, but
-do not treat this runtime or experiment as production safety/capacity evidence.**
-Use a patched SQLite build before further production-oriented WAL validation.
+**Superseding Windows recommendation: SQLite DELETE + FULL, with 5000 ms as a
+candidate busy timeout per connection; no production safety/capacity guarantee.**
+WAL is unsafe on SQLite 3.50.4. Require a patched runtime and separate validation
+before reconsidering WAL. See the linked conditional Gate A decision proposal
+for the later DELETE-only evidence and planning consequences.
 Candidate 5000 ms busy timeout and short, explicit transactions completed this
 small load without operation failures. This does not select the final timeout,
 writer strategy, pool, transaction hold budget or database backend.
@@ -265,4 +275,6 @@ network filesystems, long-duration retention and load tests were not evaluated.
 - [x] Deterministic/full regressions, dependency and startup/health checks run.
 - [ ] Patched SQLite runtime and Arch verification remain unresolved.
 - [x] No production persistence/models/migrations, protocol changes or alert lifecycle.
-- [x] Stop after T06. **T07 not started; Gate A is not approved or decided.**
+- [x] Stop after T06. **T07 not started.** The original run did not decide Gate A;
+  the proposed conditional decision is documented in the linked proposal,
+  pending explicit user approval.

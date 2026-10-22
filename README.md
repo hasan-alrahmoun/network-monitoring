@@ -18,9 +18,11 @@ The isolated [T05 Syslog receiver](docs/T05-syslog-feasibility.md) runs with
 `python scripts/check_syslog_loopback.py` performs local UDP validation and a
 100-message burst observation.
 The isolated [T06 SQLite concurrency experiment](docs/T06-sqlite-concurrency.md)
-runs with `python scripts/check_sqlite_concurrency.py` after installing the
-`.[dev,feasibility]` extras. It uses disposable file-backed databases and does not
-configure application persistence. See the report's SQLite-version limitation.
+uses disposable file-backed databases and does not configure application
+persistence. Its all-mode runner opens WAL databases: **do not run it or the
+unfiltered SQLite tests on SQLite 3.50.4**, which has the WAL-reset defect.
+See the [conditional Gate A decision proposal](docs/Gate-A-conditional-decision.md):
+Windows DELETE + FULL, candidate 5000 ms timeout, no production guarantee.
 
 ## Setup and run
 
@@ -88,4 +90,6 @@ until their tasks are approved.
 HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication and device management
 are deferred. T03–T06 provide isolated feasibility prototypes;
 production monitoring is deferred. Arch execution remains unverified.
-T07 and any Gate A decision require separate review and authorization.
+Gate A's proposed conditional decision is pending explicit user approval,
+as documented in the linked proposal. T07 is not started and requires separate explicit
+authorization.

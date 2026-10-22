@@ -21,7 +21,7 @@ The isolated [T06 SQLite concurrency experiment](docs/T06-sqlite-concurrency.md)
 uses disposable file-backed databases and does not configure application
 persistence. Its all-mode runner opens WAL databases: **do not run it or the
 unfiltered SQLite tests on SQLite 3.50.4**, which has the WAL-reset defect.
-See the [conditional Gate A decision proposal](docs/Gate-A-conditional-decision.md):
+See the [conditional Gate A decision and T07 proposal](docs/Gate-A-conditional-decision.md):
 Windows DELETE + FULL, candidate 5000 ms timeout, no production guarantee.
 
 ## Setup and run
@@ -90,6 +90,9 @@ until their tasks are approved.
 HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication and device management
 are deferred. T03–T06 provide isolated feasibility prototypes;
 production monitoring is deferred. Arch execution remains unverified.
-Gate A's proposed conditional decision is pending explicit user approval,
-as documented in the linked proposal. T07 is not started and requires separate explicit
-authorization.
+The assistant conditionally accepted the Windows SQLite approach for storage-layer
+design following verification of `8a51bd6`. This is not explicit user approval of
+Gate A or authorization to implement T07. Full Gate A closure and production
+readiness have not been granted. The linked record contains the review-only T07
+schema/migration proposal. T07 is not started; explicit user implementation
+authorization has not been given and is required separately.

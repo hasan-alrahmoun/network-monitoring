@@ -1,9 +1,11 @@
 # T06: SQLite concurrency feasibility
 
-> Historical T06 report. The [conditional Gate A decision proposal](Gate-A-conditional-decision.md)
+> Historical T06 report. The [conditional Gate A decision](Gate-A-conditional-decision.md)
 > records the subsequent Windows DELETE + FULL recommendation, candidate 5000 ms
-> timeout and remaining conditions. The proposed conditional decision is pending
-> explicit user approval;
+> timeout and remaining conditions. The assistant's review following verification
+> of `8a51bd6` conditionally accepted the Windows SQLite approach for storage-layer
+> design. This is not explicit user approval of Gate A or T07 implementation
+> authorization; full Gate A closure and production readiness have not been granted;
 > T07 is not started. SQLite 3.50.4 is unsafe for WAL: do not run the all-mode
 > benchmark or unfiltered SQLite tests on it. Commands and WAL results below are
 > historical evidence, not permission to repeat unsafe execution.
@@ -239,7 +241,7 @@ remain **unverified**. No cross-platform success claim is made.
 **Superseding Windows recommendation: SQLite DELETE + FULL, with 5000 ms as a
 candidate busy timeout per connection; no production safety/capacity guarantee.**
 WAL is unsafe on SQLite 3.50.4. Require a patched runtime and separate validation
-before reconsidering WAL. See the linked conditional Gate A decision proposal
+before reconsidering WAL. See the linked conditional Gate A decision
 for the later DELETE-only evidence and planning consequences.
 Candidate 5000 ms busy timeout and short, explicit transactions completed this
 small load without operation failures. This does not select the final timeout,
@@ -276,5 +278,7 @@ network filesystems, long-duration retention and load tests were not evaluated.
 - [ ] Patched SQLite runtime and Arch verification remain unresolved.
 - [x] No production persistence/models/migrations, protocol changes or alert lifecycle.
 - [x] Stop after T06. **T07 not started.** The original run did not decide Gate A;
-  the proposed conditional decision is documented in the linked proposal,
-  pending explicit user approval.
+  the assistant's later Windows-only conditional technical acceptance is documented
+  in the linked record. Explicit user authorization for T07 has not been given;
+  full Gate A closure and production readiness have not been granted. Its T07
+  execution proposal remains review-only and is not implementation authorization.

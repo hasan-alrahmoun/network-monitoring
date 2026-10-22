@@ -8,6 +8,10 @@ The isolated [T03 ICMP feasibility prototype](docs/T03-icmp-feasibility.md) is
 available via `python scripts/probe_icmp.py 127.0.0.1 --timeout 2`.
 On Linux, install the lock and then the local `.[dev,feasibility]` extras using
 the same no-build-isolation/no-deps flags below. No probe runs inside FastAPI.
+The [T04 SNMP feasibility prototype](docs/T04-snmp-feasibility.md) uses the
+`.[dev,feasibility]` extras on both platforms. With `NM_SNMP_COMMUNITY` safely
+provided in the environment, run `python scripts/probe_snmp.py AUTHORIZED_IPV4
+--if-index KNOWN_INDEX`. It performs read-only SNMPv2c GET, outside FastAPI.
 
 ## Setup and run
 
@@ -73,6 +77,6 @@ call application use cases. `main.py` wires the layers. Empty layers are intenti
 until their tasks are approved.
 
 HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication, device management,
-SNMP/Syslog feasibility are deferred. T03 provides only single-shot IPv4 probes;
+Syslog feasibility is deferred. T03/T04 provide only isolated IPv4 probes;
 production monitoring is deferred. Arch execution remains unverified.
-T04 must wait for review and explicit authorization.
+T05 must wait for review and explicit authorization.

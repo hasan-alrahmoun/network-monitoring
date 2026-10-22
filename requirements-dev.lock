@@ -1,6 +1,8 @@
 # T02 baseline: CPython 3.14, generated from the Windows environment.
 # Exact application/test/build versions; Linux resolution is not verified.
 icmplib==3.0.4 ; sys_platform == "linux"
+pysnmp==7.1.30
+pyasn1==0.6.4
 setuptools==82.0.1
 annotated-doc==0.0.5
 annotated-types==0.8.0

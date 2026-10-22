@@ -2,12 +2,13 @@
 
 T01 foundation and T02 environment setup. CPython 3.14 and FastAPI, organized as a
 modular monolith. Windows is primary; Arch Linux is secondary. Windows Python
-3.14.3 is the tested baseline; Arch instructions remain unverified.
+3.14.3 is the tested Windows baseline. T07 Windows/Arch verification is complete
+within documented limits; user-supplied Arch evidence is recorded in the T07 report.
 See [T02 environment report](docs/T02-environment.md) for evidence and limitations.
 The isolated [T03 ICMP feasibility prototype](docs/T03-icmp-feasibility.md) is
 available via `python scripts/probe_icmp.py 127.0.0.1 --timeout 2`.
-On Linux, install the lock and then the local `.[dev,feasibility]` extras using
-the same no-build-isolation/no-deps flags below. No probe runs inside FastAPI.
+The `dev` extra includes both protocol libraries needed by the complete test suite
+on Windows and Linux. No probe runs inside FastAPI.
 The [T04 SNMP feasibility prototype](docs/T04-snmp-feasibility.md) uses the
 `.[dev,feasibility]` extras on both platforms. With `NM_SNMP_COMMUNITY` safely
 provided in the environment, run `python scripts/probe_snmp.py AUTHORIZED_IPV4
@@ -23,6 +24,11 @@ persistence. Its all-mode runner opens WAL databases: **do not run it or the
 unfiltered SQLite tests on SQLite 3.50.4**, which has the WAL-reset defect.
 See the [conditional Gate A decision and T07 proposal](docs/Gate-A-conditional-decision.md):
 Windows DELETE + FULL, candidate 5000 ms timeout, no production guarantee.
+The explicitly authorized [T07 persistence implementation](docs/T07-data-model-migrations.md)
+adds infrastructure models and initial Alembic migration `0001`. Windows checks
+pass; final Arch VM results are user-supplied (Python 3.14.8 / SQLite 3.54.0).
+Migrations are explicit, outside startup:
+`python -m alembic -x database=DISPOSABLE_PATH.sqlite upgrade head`.
 
 ## Setup and run
 
@@ -39,6 +45,7 @@ Use `python3` if that is your Python executable name.
 ```text
 python -m pip install -r requirements-dev.lock
 python -m pip install --no-build-isolation --no-deps -e ".[dev]"
+python scripts/check_dev_dependencies.py
 python -m uvicorn network_monitoring.main:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
@@ -59,16 +66,23 @@ Arch shell: `export NM_APP_NAME='Network Monitor'`
 ## Checks
 
 ```text
-python -m pytest
+python scripts/check_t07.py
 python -m pip check
 python scripts/check_startup.py
 ```
 
-The single smoke test runs application startup/shutdown and checks HTTP status
+The reviewed runner skips the eight WAL cases before fixture setup. Do not run
+unfiltered pytest or the historical all-mode T06 runner on SQLite 3.50.4.
+The smoke test runs application startup/shutdown and checks HTTP status
 and the response body of `/health`, without network monitoring or external services.
 Dependencies and development extras have bounded ranges in `pyproject.toml`.
 `requirements-dev.lock` pins the full test/runtime/build environment. Follow the
 two installation commands above in a fresh virtual environment to retain pins.
+For a clean dependency-resolution check without preinstalling the lock, install
+the pinned build backend (`python -m pip install setuptools==82.0.1`), then run
+`python -m pip install --no-build-isolation -c requirements-dev.lock -e ".[dev]"`
+and `python scripts/check_dev_dependencies.py`. A plain `pip install -e ".[dev]"`
+also selects the required test libraries, but does not pin all transitive versions.
 
 ## Structure and boundaries
 
@@ -87,12 +101,12 @@ domain and define ports; infrastructure will implement adapters; presentation wi
 call application use cases. `main.py` wires the layers. Empty layers are intentional
 until their tasks are approved.
 
-HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication and device management
-are deferred. T03–T06 provide isolated feasibility prototypes;
-production monitoring is deferred. Arch execution remains unverified.
+HTML templates/HTMX, authentication and device management are deferred.
+T07 provides storage infrastructure only. T03–T06 provide isolated feasibility prototypes;
+production monitoring is deferred. Both Windows and the user-verified Arch VM
+record 424 passing tests and 8 intentional WAL safety-skips; see the T07 report
+for commit provenance, historical evidence and remaining Gate A limitations.
 The assistant conditionally accepted the Windows SQLite approach for storage-layer
-design following verification of `8a51bd6`. This is not explicit user approval of
-Gate A or authorization to implement T07. Full Gate A closure and production
-readiness have not been granted. The linked record contains the review-only T07
-schema/migration proposal. T07 is not started; explicit user implementation
-authorization has not been given and is required separately.
+design following verification of `8a51bd6`. The user subsequently explicitly
+authorized T07 in the 2026-10-22 continuation request. Full Gate A closure and
+production readiness have not been granted. T08–T10 remain outside this work.

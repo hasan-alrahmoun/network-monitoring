@@ -1,5 +1,17 @@
 # Gate A: conditional technical feasibility decision
 
+## T07 authorization update — 2026-10-22
+
+The user explicitly authorized starting **only T07** in the continuation request
+against `4dd12b4`, delegating reasonable technical decisions. The implementation
+and Windows results are recorded in [the T07 report](T07-data-model-migrations.md).
+Arch acceptance is incomplete. This authorization does not close Gate A, approve
+production readiness, or authorize T08–T10. The original decision and proposal
+below are retained as the historical record before that explicit authorization;
+their statements that T07 was not authorized describe that earlier point in time.
+
+## Original decision/proposal record
+
 Status: **assistant's conditional technical acceptance of the Windows SQLite
 approach; no user authorization for T07; no full Gate A closure or production
 readiness approval**.

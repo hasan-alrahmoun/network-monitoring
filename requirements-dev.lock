@@ -1,9 +1,13 @@
 # T02 baseline: CPython 3.14, generated from the Windows environment.
-# Exact application/test/build versions; Linux resolution is not verified.
-icmplib==3.0.4 ; sys_platform == "linux"
+# Exact application/test/build versions; regenerated from clean Windows dev install.
+# Arch VM results are reported in docs/T07-data-model-migrations.md.
+icmplib==3.0.4
 pysnmp==7.1.30
 pyasn1==0.6.4
 SQLAlchemy==2.0.55
+alembic==1.20.1
+Mako==1.4.3
+MarkupSafe==3.0.4
 greenlet==3.5.6
 setuptools==82.0.1
 annotated-doc==0.0.5

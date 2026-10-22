@@ -12,6 +12,11 @@ The [T04 SNMP feasibility prototype](docs/T04-snmp-feasibility.md) uses the
 `.[dev,feasibility]` extras on both platforms. With `NM_SNMP_COMMUNITY` safely
 provided in the environment, run `python scripts/probe_snmp.py AUTHORIZED_IPV4
 --if-index KNOWN_INDEX`. It performs read-only SNMPv2c GET, outside FastAPI.
+The isolated [T05 Syslog receiver](docs/T05-syslog-feasibility.md) runs with
+`python scripts/receive_syslog.py --duration 10`. It binds only to
+`127.0.0.1:5514` by default and reports counts without printing message content.
+`python scripts/check_syslog_loopback.py` performs local UDP validation and a
+100-message burst observation.
 
 ## Setup and run
 
@@ -76,7 +81,7 @@ domain and define ports; infrastructure will implement adapters; presentation wi
 call application use cases. `main.py` wires the layers. Empty layers are intentional
 until their tasks are approved.
 
-HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication, device management,
-Syslog feasibility is deferred. T03/T04 provide only isolated IPv4 probes;
+HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication and device management
+are deferred. T03–T05 provide isolated IPv4 feasibility prototypes;
 production monitoring is deferred. Arch execution remains unverified.
-T05 must wait for review and explicit authorization.
+T06 must wait for review and explicit authorization.

@@ -1,8 +1,22 @@
 # T07: Data Model & Migrations
 
-2026-10-22. Implementation ready for review; **T07 acceptance remains incomplete
-because actual Arch validation is unavailable**. No full Gate A closure or
-production readiness claim. No commit or push.
+2026-10-22. Implementation committed and pushed for independent GitHub review on
+`feature/t07-data-model-migrations`, reviewed implementation commit
+`13b83a48d74e547c460a4fc1cbf9a57bbf8a5910`. Initial independent GitHub code review
+has completed, as reported by the user; this documentation update prepares formal
+pull-request review against `main` and does not imply acceptance or merge.
+**Actual Arch Linux acceptance remains incomplete.** Gate A remains conditionally
+accepted, not fully closed; production readiness has not been granted. T08–T10
+are not authorized.
+
+Windows verification passed: **423 tests passed, 8 WAL cases safety-skipped**
+(431 collected, 14.22 s, warnings treated as errors). These are the recorded
+implementation results below, not tests rerun for this documentation correction.
+Existing **disposable revision-0001 databases must be recreated** to receive the
+revised constraints. Existing **real databases require a separately designed
+migration**: do not destroy or downgrade real data. WAL remains prohibited on
+SQLite 3.50.4. Historical implementation/test evidence below is preserved as the
+record of work before the implementation was committed and pushed.
 
 ## Authorization and sources
 

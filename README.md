@@ -23,6 +23,10 @@ persistence. Its all-mode runner opens WAL databases: **do not run it or the
 unfiltered SQLite tests on SQLite 3.50.4**, which has the WAL-reset defect.
 See the [conditional Gate A decision and T07 proposal](docs/Gate-A-conditional-decision.md):
 Windows DELETE + FULL, candidate 5000 ms timeout, no production guarantee.
+The explicitly authorized [T07 persistence implementation](docs/T07-data-model-migrations.md)
+adds infrastructure models and initial Alembic migration `0001`. Windows checks
+pass; Arch acceptance remains incomplete. Migrations are explicit, outside startup:
+`python -m alembic -x database=DISPOSABLE_PATH.sqlite upgrade head`.
 
 ## Setup and run
 
@@ -59,12 +63,14 @@ Arch shell: `export NM_APP_NAME='Network Monitor'`
 ## Checks
 
 ```text
-python -m pytest
+python scripts/check_t07.py
 python -m pip check
 python scripts/check_startup.py
 ```
 
-The single smoke test runs application startup/shutdown and checks HTTP status
+The reviewed runner skips the eight WAL cases before fixture setup. Do not run
+unfiltered pytest or the historical all-mode T06 runner on SQLite 3.50.4.
+The smoke test runs application startup/shutdown and checks HTTP status
 and the response body of `/health`, without network monitoring or external services.
 Dependencies and development extras have bounded ranges in `pyproject.toml`.
 `requirements-dev.lock` pins the full test/runtime/build environment. Follow the
@@ -87,12 +93,10 @@ domain and define ports; infrastructure will implement adapters; presentation wi
 call application use cases. `main.py` wires the layers. Empty layers are intentional
 until their tasks are approved.
 
-HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication and device management
-are deferred. T03–T06 provide isolated feasibility prototypes;
+HTML templates/HTMX, authentication and device management are deferred.
+T07 provides storage infrastructure only. T03–T06 provide isolated feasibility prototypes;
 production monitoring is deferred. Arch execution remains unverified.
 The assistant conditionally accepted the Windows SQLite approach for storage-layer
-design following verification of `8a51bd6`. This is not explicit user approval of
-Gate A or authorization to implement T07. Full Gate A closure and production
-readiness have not been granted. The linked record contains the review-only T07
-schema/migration proposal. T07 is not started; explicit user implementation
-authorization has not been given and is required separately.
+design following verification of `8a51bd6`. The user subsequently explicitly
+authorized T07 in the 2026-10-22 continuation request. Full Gate A closure and
+production readiness have not been granted. T08–T10 remain outside this work.

@@ -2,8 +2,8 @@
 
 T01 foundation and T02 environment setup. CPython 3.14 and FastAPI, organized as a
 modular monolith. Windows is primary; Arch Linux is secondary. Windows Python
-3.14.3 is the tested Windows baseline. Arch VM evidence and the still-missing final
-test summary are recorded in the T07 report; Arch acceptance is not yet complete.
+3.14.3 is the tested Windows baseline. T07 Windows/Arch verification is complete
+within documented limits; user-supplied Arch evidence is recorded in the T07 report.
 See [T02 environment report](docs/T02-environment.md) for evidence and limitations.
 The isolated [T03 ICMP feasibility prototype](docs/T03-icmp-feasibility.md) is
 available via `python scripts/probe_icmp.py 127.0.0.1 --timeout 2`.
@@ -26,7 +26,8 @@ See the [conditional Gate A decision and T07 proposal](docs/Gate-A-conditional-d
 Windows DELETE + FULL, candidate 5000 ms timeout, no production guarantee.
 The explicitly authorized [T07 persistence implementation](docs/T07-data-model-migrations.md)
 adds infrastructure models and initial Alembic migration `0001`. Windows checks
-pass; Arch acceptance remains incomplete. Migrations are explicit, outside startup:
+pass; final Arch VM results are user-supplied (Python 3.14.8 / SQLite 3.54.0).
+Migrations are explicit, outside startup:
 `python -m alembic -x database=DISPOSABLE_PATH.sqlite upgrade head`.
 
 ## Setup and run
@@ -102,8 +103,9 @@ until their tasks are approved.
 
 HTML templates/HTMX, authentication and device management are deferred.
 T07 provides storage infrastructure only. T03–T06 provide isolated feasibility prototypes;
-production monitoring is deferred. Arch VM execution has been reported; final
-Arch test-count evidence and clean-install revalidation remain outstanding.
+production monitoring is deferred. Both Windows and the user-verified Arch VM
+record 424 passing tests and 8 intentional WAL safety-skips; see the T07 report
+for commit provenance, historical evidence and remaining Gate A limitations.
 The assistant conditionally accepted the Windows SQLite approach for storage-layer
 design following verification of `8a51bd6`. The user subsequently explicitly
 authorized T07 in the 2026-10-22 continuation request. Full Gate A closure and

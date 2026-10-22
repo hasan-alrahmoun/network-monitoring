@@ -1,10 +1,15 @@
 # T07: Data Model & Migrations
 
-Current status update, 2026-10-23: actual Arch VM execution against `fb4225b`
-has now been reported by the user. See the appended dependency-reproducibility
-and Arch evidence section. Earlier statements that no Arch host was available
-describe the original implementation stage. Final corrected Arch suite output
-and clean-install revalidation are still required; acceptance is not closed.
+Current acceptance status, 2026-10-23: T07 Windows/Arch verification is complete
+within the documented limits. The user supplied final Arch VM results against
+`aba64f03fc9c7f8968f6fdd9866de5806cc9d226`: fresh corrected dev installation,
+424 passed / 8 intentional WAL safety-skips / 432 collected in 4.43 s, successful
+imports, pip check and HTTP 200 health. See the final acceptance record appended
+below for provenance and the earlier disposable migration/database evidence.
+This agent did not independently execute the Arch VM checks. Earlier incomplete
+acceptance statements below describe their historical stages and are superseded
+by this record. Gate A remains conditional, not fully closed; no production
+readiness, merge authorization or T08–T10 authorization follows from these results.
 
 2026-10-22. Implementation committed and pushed for independent GitHub review on
 `feature/t07-data-model-migrations`, reviewed implementation commit
@@ -465,3 +470,53 @@ database, startup and pip-check successes are retained as external evidence,
 not represented as Windows-agent observations. T07 acceptance remains incomplete,
 Gate A remains conditional rather than fully closed, and PR #1 must not be merged
 as part of this task.
+
+## Final T07 Windows/Arch acceptance evidence — 2026-10-23
+
+Verified Arch revision: **aba64f03fc9c7f8968f6fdd9866de5806cc9d226**, the dependency
+reproducibility correction on PR #1. Source: the user's final VM verification
+report supplied for this documentation task, not a VM execution independently
+performed by this Windows agent. This closes the previously recorded final-output
+and corrected-clean-install evidence gaps for T07; historical 419/12, 423/8 and
+earlier incomplete-acceptance records remain unchanged above.
+
+| Final user-supplied Arch VM evidence | Result |
+| --- | --- |
+| Runtime | Python 3.14.8; SQLite 3.54.0 |
+| Installation | Fresh virtual environment with corrected dev dependencies |
+| Required imports | Succeeded, including pysnmp 7.1.30 and icmplib 3.0.4 |
+| Dependency consistency | No broken requirements found |
+| Safe regression | **424 passed, 8 intentional WAL safety-skips, 432 collected in 4.43 s** |
+| Uvicorn / GET /health | HTTP 200 |
+
+The user also confirms the **previous** Arch disposable-database upgrade,
+repeated upgrade, check, downgrade, re-upgrade and final check succeeded; DELETE
+journal mode, integrity_check=ok and zero foreign-key violations were confirmed.
+Those migration/database observations belong to the earlier `fb4225b` VM record
+above; they are not relabeled as a fresh migration run on `aba64f0`. No schema or
+migration changed between those revisions: `aba64f0` corrected dependency definitions,
+checks and documentation only. Together with the final clean-install regression
+on `aba64f0`, they provide the T07 Arch verification record supplied by the user.
+
+Windows evidence on `aba64f0` remains **424 passed, 8 safety-skipped, 432 collected
+in 14.40 s**, with clean-install imports, dependency consistency and real startup/
+health checks passed. These are recorded prior results, not tests rerun for this
+documentation-only acceptance update. Both platforms' suites intentionally skip
+the eight WAL cases; neither is an unqualified all-cases pass.
+
+T07 Windows/Arch verification is complete within this evidence scope and ready
+for maintainer merge review, subject to GitHub conflicts/checks/review requirements.
+This does not merge PR #1, fully close Gate A or establish production readiness.
+Gate A remains conditionally accepted. Existing T03–T05 gaps, production workload,
+sustained/multi-process contention, backup/crash recovery and runtime-policy limits
+remain outstanding. T08–T10 are not authorized.
+
+Retain DELETE + FULL, candidate 5000 ms busy timeout and explicit transactions.
+Never execute WAL on SQLite 3.50.4; a patched Arch runtime alone does not authorize
+changing this branch's journal policy. Existing disposable revision-0001 databases
+must be recreated to receive revised constraints. Existing real databases require
+a separately designed migration/backup strategy: **do not destroy or downgrade
+real data**. Historical T06 evidence is preserved. Only this report and README
+change in the repository for this acceptance update; PR #1's description is also
+updated. Documentation links, whitespace and changed-file scope are checked before
+commit/push. No runtime tests or database operations are performed for this update.

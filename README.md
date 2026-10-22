@@ -1,8 +1,9 @@
 # Network Monitoring & Alert Management System
 
-T01 Project Foundation only. Python 3.11+ and FastAPI, organized as a modular
-monolith. Windows is the primary target; Arch Linux is secondary. Platform
-verification belongs to a later task and is not claimed by this foundation.
+T01 foundation and T02 environment setup. CPython 3.14 and FastAPI, organized as a
+modular monolith. Windows is primary; Arch Linux is secondary. Windows Python
+3.14.3 is the tested baseline; Arch instructions remain unverified.
+See [T02 environment report](docs/T02-environment.md) for evidence and limitations.
 
 ## Setup and run
 
@@ -17,7 +18,8 @@ or on Arch Linux with `source .venv/bin/activate`.
 Use `python3` if that is your Python executable name.
 
 ```text
-python -m pip install -e ".[dev]"
+python -m pip install -r requirements-dev.lock
+python -m pip install --no-build-isolation --no-deps -e ".[dev]"
 python -m uvicorn network_monitoring.main:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
@@ -40,12 +42,14 @@ Arch shell: `export NM_APP_NAME='Network Monitor'`
 ```text
 python -m pytest
 python -m pip check
+python scripts/check_startup.py
 ```
 
 The single smoke test runs application startup/shutdown and checks HTTP status
 and the response body of `/health`, without network monitoring or external services.
-Dependencies and development extras are declared in `pyproject.toml` with bounded
-version ranges; a fully pinned dependency lock is not included.
+Dependencies and development extras have bounded ranges in `pyproject.toml`.
+`requirements-dev.lock` pins the full test/runtime/build environment. Follow the
+two installation commands above in a fresh virtual environment to retain pins.
 
 ## Structure and boundaries
 
@@ -65,5 +69,5 @@ call application use cases. `main.py` wires the layers. Empty layers are intenti
 until their tasks are approved.
 
 HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication, device management,
-ICMP/SNMP/Syslog feasibility, and cross-platform environment verification are
-deferred. T02 must wait for review and explicit authorization.
+ICMP/SNMP/Syslog feasibility are deferred. Arch execution remains unverified.
+T03 must wait for review and explicit authorization.

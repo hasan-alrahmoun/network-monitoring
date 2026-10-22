@@ -1,0 +1,1153 @@
+{
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "os": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.50.4",
+  "sqlalchemy": "2.0.55",
+  "experimental_assumptions": {
+    "writers": 4,
+    "readers": 2,
+    "writes_per_writer": 40,
+    "reads_per_reader": 80,
+    "write_hold_ms": 2,
+    "read_hold_ms": 2,
+    "think_ms": 1,
+    "synthetic_devices": 20,
+    "busy_candidates_ms": [
+      0,
+      50,
+      5000
+    ],
+    "synchronous": "FULL"
+  },
+  "runs": [
+    {
+      "journal": "WAL",
+      "busy_ms": 0,
+      "elapsed_s": 0.3262,
+      "writes": {
+        "attempted": 160,
+        "successful": 26,
+        "failed": 134,
+        "lock_failures": 134,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 0.007,
+          "p50_ms": 0.046,
+          "p95_ms": 2.973,
+          "max_ms": 3.792
+        },
+        "latency_success": {
+          "n": 26,
+          "min_ms": 2.365,
+          "p50_ms": 2.843,
+          "p95_ms": 3.337,
+          "max_ms": 3.792
+        }
+      },
+      "reads": {
+        "attempted": 160,
+        "successful": 160,
+        "failed": 0,
+        "lock_failures": 0,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.058,
+          "p50_ms": 2.464,
+          "p95_ms": 2.839,
+          "max_ms": 2.998
+        },
+        "latency_success": {
+          "n": 160,
+          "min_ms": 2.058,
+          "p50_ms": 2.464,
+          "p95_ms": 2.839,
+          "max_ms": 2.998
+        }
+      },
+      "write_commits_per_s": 79.7,
+      "successful_ops_per_s": 570.14,
+      "workloads": {
+        "icmp": {
+          "attempted": 40,
+          "successful": 4,
+          "failed": 36,
+          "lock_failures": 36,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.008,
+            "p50_ms": 0.045,
+            "p95_ms": 2.54,
+            "max_ms": 2.973
+          },
+          "latency_success": {
+            "n": 4,
+            "min_ms": 2.475,
+            "p50_ms": 2.54,
+            "p95_ms": 2.973,
+            "max_ms": 2.973
+          }
+        },
+        "snmp": {
+          "attempted": 40,
+          "successful": 6,
+          "failed": 34,
+          "lock_failures": 34,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.007,
+            "p50_ms": 0.048,
+            "p95_ms": 2.898,
+            "max_ms": 3.792
+          },
+          "latency_success": {
+            "n": 6,
+            "min_ms": 2.525,
+            "p50_ms": 2.771,
+            "p95_ms": 3.792,
+            "max_ms": 3.792
+          }
+        },
+        "syslog": {
+          "attempted": 40,
+          "successful": 6,
+          "failed": 34,
+          "lock_failures": 34,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.007,
+            "p50_ms": 0.049,
+            "p95_ms": 3.029,
+            "max_ms": 3.082
+          },
+          "latency_success": {
+            "n": 6,
+            "min_ms": 2.5,
+            "p50_ms": 2.739,
+            "p95_ms": 3.082,
+            "max_ms": 3.082
+          }
+        },
+        "state": {
+          "attempted": 40,
+          "successful": 10,
+          "failed": 30,
+          "lock_failures": 30,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.009,
+            "p50_ms": 0.038,
+            "p95_ms": 2.974,
+            "max_ms": 3.337
+          },
+          "latency_success": {
+            "n": 10,
+            "min_ms": 2.365,
+            "p50_ms": 2.843,
+            "p95_ms": 3.337,
+            "max_ms": 3.337
+          }
+        },
+        "read1": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.058,
+            "p50_ms": 2.467,
+            "p95_ms": 2.842,
+            "max_ms": 2.977
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.058,
+            "p50_ms": 2.467,
+            "p95_ms": 2.842,
+            "max_ms": 2.977
+          }
+        },
+        "read2": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.067,
+            "p50_ms": 2.459,
+            "p95_ms": 2.797,
+            "max_ms": 2.998
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.067,
+            "p50_ms": 2.459,
+            "p95_ms": 2.797,
+            "max_ms": 2.998
+          }
+        }
+      },
+      "integrity": {
+        "expected_commits": 26,
+        "actual_commits": 26,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_ids": false,
+        "partial_updates": 0,
+        "state_revisions": 10,
+        "state_commits": 10,
+        "integrity_check": "ok",
+        "recovery_write": true,
+        "injected_rollback": true
+      }
+    },
+    {
+      "journal": "WAL",
+      "busy_ms": 50,
+      "elapsed_s": 0.6859,
+      "writes": {
+        "attempted": 160,
+        "successful": 149,
+        "failed": 11,
+        "lock_failures": 11,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.468,
+          "p50_ms": 3.07,
+          "p95_ms": 107.416,
+          "max_ms": 111.994
+        },
+        "latency_success": {
+          "n": 149,
+          "min_ms": 2.468,
+          "p50_ms": 3.038,
+          "p95_ms": 35.252,
+          "max_ms": 83.082
+        }
+      },
+      "reads": {
+        "attempted": 160,
+        "successful": 160,
+        "failed": 0,
+        "lock_failures": 0,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.048,
+          "p50_ms": 2.519,
+          "p95_ms": 2.671,
+          "max_ms": 2.945
+        },
+        "latency_success": {
+          "n": 160,
+          "min_ms": 2.048,
+          "p50_ms": 2.519,
+          "p95_ms": 2.671,
+          "max_ms": 2.945
+        }
+      },
+      "write_commits_per_s": 217.24,
+      "successful_ops_per_s": 450.52,
+      "workloads": {
+        "icmp": {
+          "attempted": 40,
+          "successful": 38,
+          "failed": 2,
+          "lock_failures": 2,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.468,
+            "p50_ms": 2.943,
+            "p95_ms": 79.485,
+            "max_ms": 110.246
+          },
+          "latency_success": {
+            "n": 38,
+            "min_ms": 2.468,
+            "p50_ms": 2.929,
+            "p95_ms": 50.508,
+            "max_ms": 79.485
+          }
+        },
+        "snmp": {
+          "attempted": 40,
+          "successful": 37,
+          "failed": 3,
+          "lock_failures": 3,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.569,
+            "p50_ms": 3.131,
+            "p95_ms": 107.142,
+            "max_ms": 111.994
+          },
+          "latency_success": {
+            "n": 37,
+            "min_ms": 2.569,
+            "p50_ms": 3.13,
+            "p95_ms": 49.239,
+            "max_ms": 83.082
+          }
+        },
+        "syslog": {
+          "attempted": 40,
+          "successful": 37,
+          "failed": 3,
+          "lock_failures": 3,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.655,
+            "p50_ms": 3.14,
+            "p95_ms": 107.416,
+            "max_ms": 111.321
+          },
+          "latency_success": {
+            "n": 37,
+            "min_ms": 2.655,
+            "p50_ms": 3.135,
+            "p95_ms": 49.715,
+            "max_ms": 64.302
+          }
+        },
+        "state": {
+          "attempted": 40,
+          "successful": 37,
+          "failed": 3,
+          "lock_failures": 3,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.497,
+            "p50_ms": 2.952,
+            "p95_ms": 107.415,
+            "max_ms": 111.187
+          },
+          "latency_success": {
+            "n": 37,
+            "min_ms": 2.497,
+            "p50_ms": 2.941,
+            "p95_ms": 33.7,
+            "max_ms": 49.35
+          }
+        },
+        "read1": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.073,
+            "p50_ms": 2.519,
+            "p95_ms": 2.673,
+            "max_ms": 2.945
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.073,
+            "p50_ms": 2.519,
+            "p95_ms": 2.673,
+            "max_ms": 2.945
+          }
+        },
+        "read2": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.048,
+            "p50_ms": 2.503,
+            "p95_ms": 2.662,
+            "max_ms": 2.757
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.048,
+            "p50_ms": 2.503,
+            "p95_ms": 2.662,
+            "max_ms": 2.757
+          }
+        }
+      },
+      "integrity": {
+        "expected_commits": 149,
+        "actual_commits": 149,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_ids": false,
+        "partial_updates": 0,
+        "state_revisions": 37,
+        "state_commits": 37,
+        "integrity_check": "ok",
+        "recovery_write": true,
+        "injected_rollback": true
+      }
+    },
+    {
+      "journal": "WAL",
+      "busy_ms": 5000,
+      "elapsed_s": 0.8426,
+      "writes": {
+        "attempted": 160,
+        "successful": 160,
+        "failed": 0,
+        "lock_failures": 0,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.337,
+          "p50_ms": 3.019,
+          "p95_ms": 33.638,
+          "max_ms": 659.68
+        },
+        "latency_success": {
+          "n": 160,
+          "min_ms": 2.337,
+          "p50_ms": 3.019,
+          "p95_ms": 33.638,
+          "max_ms": 659.68
+        }
+      },
+      "reads": {
+        "attempted": 160,
+        "successful": 160,
+        "failed": 0,
+        "lock_failures": 0,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.044,
+          "p50_ms": 2.523,
+          "p95_ms": 2.828,
+          "max_ms": 3.061
+        },
+        "latency_success": {
+          "n": 160,
+          "min_ms": 2.044,
+          "p50_ms": 2.523,
+          "p95_ms": 2.828,
+          "max_ms": 3.061
+        }
+      },
+      "write_commits_per_s": 189.89,
+      "successful_ops_per_s": 379.78,
+      "workloads": {
+        "icmp": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.608,
+            "p50_ms": 3.075,
+            "p95_ms": 3.547,
+            "max_ms": 267.906
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 2.608,
+            "p50_ms": 3.075,
+            "p95_ms": 3.547,
+            "max_ms": 267.906
+          }
+        },
+        "snmp": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.337,
+            "p50_ms": 2.985,
+            "p95_ms": 32.767,
+            "max_ms": 80.982
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 2.337,
+            "p50_ms": 2.985,
+            "p95_ms": 32.767,
+            "max_ms": 80.982
+          }
+        },
+        "syslog": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.532,
+            "p50_ms": 3.039,
+            "p95_ms": 48.498,
+            "max_ms": 65.988
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 2.532,
+            "p50_ms": 3.039,
+            "p95_ms": 48.498,
+            "max_ms": 65.988
+          }
+        },
+        "state": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 2.604,
+            "p50_ms": 2.976,
+            "p95_ms": 3.308,
+            "max_ms": 659.68
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 2.604,
+            "p50_ms": 2.976,
+            "p95_ms": 3.308,
+            "max_ms": 659.68
+          }
+        },
+        "read1": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.078,
+            "p50_ms": 2.52,
+            "p95_ms": 2.828,
+            "max_ms": 3.055
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.078,
+            "p50_ms": 2.52,
+            "p95_ms": 2.828,
+            "max_ms": 3.055
+          }
+        },
+        "read2": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.044,
+            "p50_ms": 2.532,
+            "p95_ms": 2.773,
+            "max_ms": 3.061
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.044,
+            "p50_ms": 2.532,
+            "p95_ms": 2.773,
+            "max_ms": 3.061
+          }
+        }
+      },
+      "integrity": {
+        "expected_commits": 160,
+        "actual_commits": 160,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_ids": false,
+        "partial_updates": 0,
+        "state_revisions": 40,
+        "state_commits": 40,
+        "integrity_check": "ok",
+        "recovery_write": true,
+        "injected_rollback": true
+      }
+    },
+    {
+      "journal": "DELETE",
+      "busy_ms": 0,
+      "elapsed_s": 0.4959,
+      "writes": {
+        "attempted": 160,
+        "successful": 32,
+        "failed": 128,
+        "lock_failures": 128,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 0.093,
+          "p50_ms": 0.266,
+          "p95_ms": 26.603,
+          "max_ms": 30.791
+        },
+        "latency_success": {
+          "n": 32,
+          "min_ms": 3.665,
+          "p50_ms": 4.241,
+          "p95_ms": 15.816,
+          "max_ms": 29.84
+        }
+      },
+      "reads": {
+        "attempted": 160,
+        "successful": 155,
+        "failed": 5,
+        "lock_failures": 5,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.19,
+          "p50_ms": 2.675,
+          "p95_ms": 23.659,
+          "max_ms": 31.283
+        },
+        "latency_success": {
+          "n": 155,
+          "min_ms": 2.19,
+          "p50_ms": 2.654,
+          "p95_ms": 13.192,
+          "max_ms": 30.236
+        }
+      },
+      "write_commits_per_s": 64.53,
+      "successful_ops_per_s": 377.08,
+      "workloads": {
+        "icmp": {
+          "attempted": 40,
+          "successful": 11,
+          "failed": 29,
+          "lock_failures": 29,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.094,
+            "p50_ms": 3.25,
+            "p95_ms": 26.612,
+            "max_ms": 29.84
+          },
+          "latency_success": {
+            "n": 11,
+            "min_ms": 3.812,
+            "p50_ms": 4.142,
+            "p95_ms": 29.84,
+            "max_ms": 29.84
+          }
+        },
+        "snmp": {
+          "attempted": 40,
+          "successful": 6,
+          "failed": 34,
+          "lock_failures": 34,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.097,
+            "p50_ms": 0.238,
+            "p95_ms": 26.59,
+            "max_ms": 26.656
+          },
+          "latency_success": {
+            "n": 6,
+            "min_ms": 3.665,
+            "p50_ms": 4.33,
+            "p95_ms": 4.646,
+            "max_ms": 4.646
+          }
+        },
+        "syslog": {
+          "attempted": 40,
+          "successful": 13,
+          "failed": 27,
+          "lock_failures": 27,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.093,
+            "p50_ms": 0.25,
+            "p95_ms": 15.816,
+            "max_ms": 26.663
+          },
+          "latency_success": {
+            "n": 13,
+            "min_ms": 3.74,
+            "p50_ms": 4.232,
+            "p95_ms": 15.816,
+            "max_ms": 15.816
+          }
+        },
+        "state": {
+          "attempted": 40,
+          "successful": 2,
+          "failed": 38,
+          "lock_failures": 38,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 0.1,
+            "p50_ms": 0.227,
+            "p95_ms": 26.603,
+            "max_ms": 30.791
+          },
+          "latency_success": {
+            "n": 2,
+            "min_ms": 4.381,
+            "p50_ms": 4.381,
+            "p95_ms": 4.43,
+            "max_ms": 4.43
+          }
+        },
+        "read1": {
+          "attempted": 80,
+          "successful": 77,
+          "failed": 3,
+          "lock_failures": 3,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.19,
+            "p50_ms": 2.685,
+            "p95_ms": 23.659,
+            "max_ms": 31.283
+          },
+          "latency_success": {
+            "n": 77,
+            "min_ms": 2.19,
+            "p50_ms": 2.685,
+            "p95_ms": 13.192,
+            "max_ms": 30.236
+          }
+        },
+        "read2": {
+          "attempted": 80,
+          "successful": 78,
+          "failed": 2,
+          "lock_failures": 2,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.339,
+            "p50_ms": 2.649,
+            "p95_ms": 18.938,
+            "max_ms": 29.568
+          },
+          "latency_success": {
+            "n": 78,
+            "min_ms": 2.339,
+            "p50_ms": 2.648,
+            "p95_ms": 13.875,
+            "max_ms": 29.568
+          }
+        }
+      },
+      "integrity": {
+        "expected_commits": 32,
+        "actual_commits": 32,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_ids": false,
+        "partial_updates": 0,
+        "state_revisions": 2,
+        "state_commits": 2,
+        "integrity_check": "ok",
+        "recovery_write": true,
+        "injected_rollback": true
+      }
+    },
+    {
+      "journal": "DELETE",
+      "busy_ms": 50,
+      "elapsed_s": 1.9739,
+      "writes": {
+        "attempted": 160,
+        "successful": 146,
+        "failed": 14,
+        "lock_failures": 14,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 4.192,
+          "p50_ms": 8.775,
+          "p95_ms": 203.848,
+          "max_ms": 295.055
+        },
+        "latency_success": {
+          "n": 146,
+          "min_ms": 4.192,
+          "p50_ms": 8.628,
+          "p95_ms": 39.243,
+          "max_ms": 251.563
+        }
+      },
+      "reads": {
+        "attempted": 160,
+        "successful": 160,
+        "failed": 0,
+        "lock_failures": 0,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.391,
+          "p50_ms": 15.311,
+          "p95_ms": 61.623,
+          "max_ms": 202.748
+        },
+        "latency_success": {
+          "n": 160,
+          "min_ms": 2.391,
+          "p50_ms": 15.311,
+          "p95_ms": 61.623,
+          "max_ms": 202.748
+        }
+      },
+      "write_commits_per_s": 73.96,
+      "successful_ops_per_s": 155.02,
+      "workloads": {
+        "icmp": {
+          "attempted": 40,
+          "successful": 35,
+          "failed": 5,
+          "lock_failures": 5,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 6.353,
+            "p50_ms": 9.099,
+            "p95_ms": 231.944,
+            "max_ms": 265.027
+          },
+          "latency_success": {
+            "n": 35,
+            "min_ms": 6.353,
+            "p50_ms": 8.987,
+            "p95_ms": 62.262,
+            "max_ms": 251.563
+          }
+        },
+        "snmp": {
+          "attempted": 40,
+          "successful": 38,
+          "failed": 2,
+          "lock_failures": 2,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 7.146,
+            "p50_ms": 8.981,
+            "p95_ms": 143.959,
+            "max_ms": 232.002
+          },
+          "latency_success": {
+            "n": 38,
+            "min_ms": 7.146,
+            "p50_ms": 8.885,
+            "p95_ms": 39.948,
+            "max_ms": 143.959
+          }
+        },
+        "syslog": {
+          "attempted": 40,
+          "successful": 36,
+          "failed": 4,
+          "lock_failures": 4,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 4.192,
+            "p50_ms": 8.206,
+            "p95_ms": 233.974,
+            "max_ms": 295.055
+          },
+          "latency_success": {
+            "n": 36,
+            "min_ms": 4.192,
+            "p50_ms": 7.725,
+            "p95_ms": 55.221,
+            "max_ms": 162.839
+          }
+        },
+        "state": {
+          "attempted": 40,
+          "successful": 37,
+          "failed": 3,
+          "lock_failures": 3,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 4.348,
+            "p50_ms": 8.127,
+            "p95_ms": 201.352,
+            "max_ms": 248.337
+          },
+          "latency_success": {
+            "n": 37,
+            "min_ms": 4.348,
+            "p50_ms": 8.001,
+            "p95_ms": 25.656,
+            "max_ms": 148.862
+          }
+        },
+        "read1": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.391,
+            "p50_ms": 17.771,
+            "p95_ms": 46.587,
+            "max_ms": 124.749
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.391,
+            "p50_ms": 17.771,
+            "p95_ms": 46.587,
+            "max_ms": 124.749
+          }
+        },
+        "read2": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.469,
+            "p50_ms": 13.697,
+            "p95_ms": 61.623,
+            "max_ms": 202.748
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.469,
+            "p50_ms": 13.697,
+            "p95_ms": 61.623,
+            "max_ms": 202.748
+          }
+        }
+      },
+      "integrity": {
+        "expected_commits": 146,
+        "actual_commits": 146,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_ids": false,
+        "partial_updates": 0,
+        "state_revisions": 37,
+        "state_commits": 37,
+        "integrity_check": "ok",
+        "recovery_write": true,
+        "injected_rollback": true
+      }
+    },
+    {
+      "journal": "DELETE",
+      "busy_ms": 5000,
+      "elapsed_s": 2.2561,
+      "writes": {
+        "attempted": 160,
+        "successful": 160,
+        "failed": 0,
+        "lock_failures": 0,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 5.627,
+          "p50_ms": 8.869,
+          "p95_ms": 25.943,
+          "max_ms": 1655.579
+        },
+        "latency_success": {
+          "n": 160,
+          "min_ms": 5.627,
+          "p50_ms": 8.869,
+          "p95_ms": 25.943,
+          "max_ms": 1655.579
+        }
+      },
+      "reads": {
+        "attempted": 160,
+        "successful": 160,
+        "failed": 0,
+        "lock_failures": 0,
+        "latency_all": {
+          "n": 160,
+          "min_ms": 2.538,
+          "p50_ms": 29.382,
+          "p95_ms": 60.148,
+          "max_ms": 108.062
+        },
+        "latency_success": {
+          "n": 160,
+          "min_ms": 2.538,
+          "p50_ms": 29.382,
+          "p95_ms": 60.148,
+          "max_ms": 108.062
+        }
+      },
+      "write_commits_per_s": 70.92,
+      "successful_ops_per_s": 141.84,
+      "workloads": {
+        "icmp": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 6.543,
+            "p50_ms": 9.663,
+            "p95_ms": 24.938,
+            "max_ms": 569.054
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 6.543,
+            "p50_ms": 9.663,
+            "p95_ms": 24.938,
+            "max_ms": 569.054
+          }
+        },
+        "snmp": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 6.004,
+            "p50_ms": 8.219,
+            "p95_ms": 23.852,
+            "max_ms": 1160.408
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 6.004,
+            "p50_ms": 8.219,
+            "p95_ms": 23.852,
+            "max_ms": 1160.408
+          }
+        },
+        "syslog": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 5.921,
+            "p50_ms": 8.843,
+            "p95_ms": 25.943,
+            "max_ms": 1655.579
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 5.921,
+            "p50_ms": 8.843,
+            "p95_ms": 25.943,
+            "max_ms": 1655.579
+          }
+        },
+        "state": {
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 40,
+            "min_ms": 5.627,
+            "p50_ms": 8.764,
+            "p95_ms": 26.304,
+            "max_ms": 39.564
+          },
+          "latency_success": {
+            "n": 40,
+            "min_ms": 5.627,
+            "p50_ms": 8.764,
+            "p95_ms": 26.304,
+            "max_ms": 39.564
+          }
+        },
+        "read1": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.563,
+            "p50_ms": 29.383,
+            "p95_ms": 46.718,
+            "max_ms": 62.335
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.563,
+            "p50_ms": 29.383,
+            "p95_ms": 46.718,
+            "max_ms": 62.335
+          }
+        },
+        "read2": {
+          "attempted": 80,
+          "successful": 80,
+          "failed": 0,
+          "lock_failures": 0,
+          "permanent_failures": 0,
+          "latency_all": {
+            "n": 80,
+            "min_ms": 2.538,
+            "p50_ms": 29.378,
+            "p95_ms": 60.224,
+            "max_ms": 108.062
+          },
+          "latency_success": {
+            "n": 80,
+            "min_ms": 2.538,
+            "p50_ms": 29.378,
+            "p95_ms": 60.224,
+            "max_ms": 108.062
+          }
+        }
+      },
+      "integrity": {
+        "expected_commits": 160,
+        "actual_commits": 160,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_ids": false,
+        "partial_updates": 0,
+        "state_revisions": 40,
+        "state_commits": 40,
+        "integrity_check": "ok",
+        "recovery_write": true,
+        "injected_rollback": true
+      }
+    }
+  ],
+  "sqlalchemy_check": "commit/rollback verified, explicit BEGIN, NullPool, engine disposed"
+}

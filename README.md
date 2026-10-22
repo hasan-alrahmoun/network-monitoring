@@ -17,6 +17,10 @@ The isolated [T05 Syslog receiver](docs/T05-syslog-feasibility.md) runs with
 `127.0.0.1:5514` by default and reports counts without printing message content.
 `python scripts/check_syslog_loopback.py` performs local UDP validation and a
 100-message burst observation.
+The isolated [T06 SQLite concurrency experiment](docs/T06-sqlite-concurrency.md)
+runs with `python scripts/check_sqlite_concurrency.py` after installing the
+`.[dev,feasibility]` extras. It uses disposable file-backed databases and does not
+configure application persistence. See the report's SQLite-version limitation.
 
 ## Setup and run
 
@@ -82,6 +86,6 @@ call application use cases. `main.py` wires the layers. Empty layers are intenti
 until their tasks are approved.
 
 HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication and device management
-are deferred. T03–T05 provide isolated IPv4 feasibility prototypes;
+are deferred. T03–T06 provide isolated feasibility prototypes;
 production monitoring is deferred. Arch execution remains unverified.
-T06 must wait for review and explicit authorization.
+T07 and any Gate A decision require separate review and authorization.

@@ -7,7 +7,66 @@ import subprocess
 import sys
 from dataclasses import asdict
 
-from network_monitoring.application.snmp import SnmpConfig, SnmpResult, SnmpStatus
+from network_monitoring.application.snmp import COLUMNS, UPTIME, SnmpConfig, SnmpResult, SnmpStatus
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate worker key")
+        result[key] = value
+    return result
+
+
+def _worker_result(data, config: SnmpConfig) -> SnmpResult:
+    """Allowlist the complete wire schema before exposing any worker content."""
+    if type(data) is not dict or set(data) != {
+        "status", "uptime_ticks", "interfaces", "unsupported", "detail"
+    }:
+        raise ValueError("Invalid worker schema")
+    if type(data["status"]) is not str or type(data["detail"]) is not str:
+        raise ValueError("Invalid worker status or detail")
+    status = SnmpStatus(data["status"])
+    uptime, interfaces, unsupported = data["uptime_ticks"], data["interfaces"], data["unsupported"]
+    if uptime is not None and (type(uptime) is not int or not 0 <= uptime <= 2**32 - 1):
+        raise ValueError("Invalid uptime")
+    if type(interfaces) is not dict or type(unsupported) is not list:
+        raise ValueError("Invalid interface or unsupported mapping")
+    if any(type(oid) is not str for oid in unsupported) or len(set(unsupported)) != len(unsupported):
+        raise ValueError("Invalid unsupported OIDs")
+    if status != SnmpStatus.SUCCESS:
+        if uptime is not None or interfaces or unsupported:
+            raise ValueError("Failure result contains data")
+    else:
+        if set(interfaces) != {str(index) for index in config.indices}:
+            raise ValueError("Unexpected interface indices")
+        missing = {UPTIME} if uptime is None else set()
+        for index, row in interfaces.items():
+            if type(row) is not dict or set(row) != set(COLUMNS):
+                raise ValueError("Invalid interface fields")
+            for name, value in row.items():
+                if value is None:
+                    missing.add(f"{COLUMNS[name]}.{index}")
+                elif name == "ifDescr":
+                    if type(value) is not str:
+                        raise ValueError("Invalid interface description")
+                elif type(value) is not int or not (
+                    1 <= value <= 7 if name == "ifOperStatus" else 0 <= value <= 2**64 - 1
+                ):
+                    raise ValueError("Invalid interface integer")
+        if set(unsupported) != missing:
+            raise ValueError("Unsupported OIDs disagree with missing values")
+
+    # Only free-text values survive validation. Keys/OIDs are fixed schema or
+    # caller-selected canonical indices, never arbitrary worker-controlled text.
+    def redact(text):
+        return text.replace(config.community, "[REDACTED]")
+    safe_interfaces = {
+        index: {name: redact(value) if isinstance(value, str) else value for name, value in row.items()}
+        for index, row in interfaces.items()
+    }
+    return SnmpResult(status, uptime, safe_interfaces, tuple(unsupported), redact(data["detail"]))
 
 
 def validate(config: SnmpConfig) -> None:
@@ -44,18 +103,8 @@ class SnmpAdapter:
             )
             if completed.returncode:
                 return SnmpResult(SnmpStatus.EXECUTION_ERROR, detail="SNMP worker failed")
-            # Defensive redaction also covers agent-controlled interface descriptions.
-            data = json.loads(completed.stdout)
-            def redact(value):
-                if isinstance(value, str):
-                    return value.replace(config.community, "[REDACTED]")
-                if isinstance(value, dict):
-                    return {key: redact(item) for key, item in value.items()}
-                if isinstance(value, list):
-                    return [redact(item) for item in value]
-                return value
-            status = SnmpStatus(data.pop("status"))
-            return SnmpResult(status, **redact(data))
+            data = json.loads(completed.stdout, object_pairs_hook=_unique_object)
+            return _worker_result(data, config)
         except subprocess.TimeoutExpired:
             # Not a network timeout: the parent cannot know whether a valid request was sent.
             return SnmpResult(SnmpStatus.EXECUTION_ERROR, detail="SNMP total execution deadline exceeded")

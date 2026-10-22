@@ -218,3 +218,71 @@ This is a feasibility prototype, not production readiness. Real agents may have
 different access policies, packet-size limits, counter support or malformed packet
 behavior. Interface discovery, request splitting, rate computation, SNMPv3,
 IPv6, production cancellation/load and a hard real-time deadline are deferred.
+
+## T04 review corrections: worker JSON validation and secret containment
+
+The parent now treats the worker's decoded JSON as untrusted input. It validates
+the entire schema before constructing `SnmpResult`; malformed worker content
+returns a fixed, secret-safe **EXECUTION_ERROR**, never raw stdout/stderr. A valid
+SNMP MALFORMED_RESPONSE from the worker remains distinct from a malformed worker
+envelope, and all valid SNMP failure classifications remain independent of ICMP.
+
+Validation rules:
+
+- Exactly `status`, `uptime_ticks`, `interfaces`, `unsupported`, and `detail`
+  must appear at the top level. Duplicate JSON keys and unknown/missing fields
+  are rejected. Status must be a recognized string; detail must be a string.
+- Uptime is null or a strict integer in 0..2^32-1. Booleans and floats are not
+  accepted as integers.
+- SUCCESS must contain exactly the requested canonical ifIndex string keys.
+  Each row must have exactly the four supported interface field names.
+  Description is string/null; operational status is integer 1..7/null;
+  counters are integers 0..2^64-1/null.
+- `unsupported` is a list of unique strings, exactly matching the full requested
+  OIDs whose returned values are null, including uptime when missing. Arbitrary
+  OIDs, noncanonical indices, duplicates and mismatched missing values fail.
+  The validated list becomes a tuple, preserving the declared result contract.
+- Non-SUCCESS statuses require null uptime, empty interfaces and no unsupported
+  measurements. Partial measurement data cannot sneak through a failure result.
+
+Secret handling uses a schema allowlist instead of recursively copying arbitrary
+worker dictionaries. Unapproved keys or unexpected nested containers at any
+accepted level cause rejection; no worker-controlled key is echoed in an error.
+After validation, the only free-text values (detail and interface descriptions)
+are redacted by literal string replacement after JSON unescaping. This handles
+Unicode, quotes, backslashes, newlines and regex metacharacters without interpreting
+the community as a pattern. Interface-index keys and fixed schema/OID names are
+structural identifiers and are preserved: if community text happens to equal
+`2`, an authorized ifIndex `2` stays `2`; this does not expose a credential taken
+from an arbitrary worker key. Arbitrary nested JSON is rejected, not supported
+as a new result feature.
+
+Exactly three files changed for this correction:
+
+- `src/network_monitoring/infrastructure/snmp.py`: strict worker-schema validation,
+  duplicate-key rejection and allowlisted output construction/redaction.
+- `tests/test_snmp_worker_result.py`: focused malformed schema, nested secret,
+  Unicode/special-character, numeric-index preservation and failure-state tests.
+- `docs/T04-snmp-feasibility.md`: this correction record.
+
+Actual regression commands, Windows CPython 3.14.3 in existing `.venv-t02`:
+
+```powershell
+.\.venv-t02\Scripts\python.exe -m pytest -W error
+.\.venv-t02\Scripts\python.exe -m pip check
+.\.venv-t02\Scripts\python.exe scripts/check_startup.py
+git diff --check
+```
+
+Observed: **138 passed in 0.98s**, no warnings; **No broken requirements found.**;
+**PASS: Uvicorn startup; GET /health -> 200 {"status": "ok"}**; whitespace check
+exit 0 (Git's LF/CRLF conversion notice is informational). The full suite includes
+existing ICMP tests, retry-policy verification and the real stalled-child deadline
+test. No public contracts, dependency versions, worker GET behavior, retry count,
+process deadline or ICMP implementation changed.
+
+Remaining limits are unchanged: no real-agent verification, no Arch execution,
+SNMPv2c cleartext transport, ambiguous silent community rejection, and OS overhead
+outside a hard real-time deadline. Validation contains malformed worker output;
+it does not authenticate agent data or make the child process a security sandbox.
+No T05 work was performed. Stop for review.

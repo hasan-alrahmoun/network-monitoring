@@ -206,3 +206,44 @@ No actual Arch installation, socket behavior, LAN delivery or burst was verified
 - [ ] Actual Arch execution and authorized LAN verification remain pending.
 - [x] No production background listener, scheduler, database, alerts or dashboard.
 - [x] No ICMP/SNMP modifications; no T06 work. Stop for review.
+
+## Final review correction: enforce burst acceptance
+
+The loopback harness now fails unless its burst observation has exactly **100
+received, 100 accepted, 0 rejected, 0 malformed and 0 unobserved**. Sending for
+**10 seconds or longer** also fails. A successful script exit therefore requires
+the recorded burst counts to meet the acceptance criteria, rather than merely
+printing incomplete reception. Receiver/parser behavior and dependencies are
+unchanged. The historical first unpaced mixed-size observation above (one lost
+packet) remains unchanged.
+
+`tests/test_syslog_loopback_harness.py` injects observations into the real harness
+entry point. It proves that 99 received/accepted with one unobserved packet fails,
+and independently tests each incorrect count and the 10-second boundary. A
+complete observation below 10 seconds passes. These tests use no network traffic
+and do not depend on an actual packet being lost.
+
+Changed files for this correction: `scripts/check_syslog_loopback.py`,
+`tests/test_syslog_loopback_harness.py`, and this document only.
+
+Exact commands executed on Windows CPython 3.14.3:
+
+```powershell
+.\.venv-t02\Scripts\python.exe -m pytest -W error
+.\.venv-t02\Scripts\python.exe scripts/check_syslog_loopback.py
+.\.venv-t02\Scripts\python.exe -m pip check
+.\.venv-t02\Scripts\python.exe scripts/check_startup.py
+git diff --check
+```
+
+Results: **186 passed in 1.00s**, warnings treated as errors. Real paced mixed
+loopback: **7 sent/received, 4 accepted, 3 rejected, 2 malformed, 0 unobserved**,
+send duration **0.0726 s**. Real unpaced burst: **100 sent/received/accepted,
+0 rejected/malformed/unobserved**, send duration **0.0009 s**, receive window
+**1 second**; checker exit **0**. Dependency check: **No broken requirements
+found.** Startup: **PASS: Uvicorn startup; GET /health -> 200 {"status": "ok"}**.
+Whitespace check exit **0**, with an informational LF/CRLF notice.
+
+These remain small local observations, not production-performance evidence.
+Arch/LAN execution remains unverified. No production receiver/parser or T06
+changes were made. Stop for review.

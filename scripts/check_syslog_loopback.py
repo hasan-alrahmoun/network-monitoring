@@ -45,6 +45,9 @@ def main():
         raise RuntimeError("Unexpected mixed loopback counts")
     burst = observe([VALID + f" {i}".encode() for i in range(100)], 1, 0)
     print(json.dumps({"burst_loopback": burst}))
+    if (burst["received"], burst["accepted"], burst["rejected"],
+            burst["malformed"], burst["unobserved"]) != (100, 100, 0, 0, 0):
+        raise RuntimeError("Unexpected burst loopback counts")
     if burst["send_elapsed_s"] >= 10:
         raise RuntimeError("Burst submission exceeded ten seconds")
 

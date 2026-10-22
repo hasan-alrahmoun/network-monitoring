@@ -175,3 +175,103 @@ available. Do not treat an arbitrary public IP as a controlled fixture.
 This is a provisional feasibility result, not production monitoring readiness or
 proof of cross-platform operation. IPv6, concurrent load, cancellation, packet
 capture, Windows 32-bit/ARM, Arch behavior and stricter timing remain unverified.
+
+## T03 review corrections: reply correlation and Windows cleanup
+
+### Exact released library inspection
+
+The Windows environment originally did not contain the Linux-only dependency.
+For this review, installed the already-pinned **icmplib 3.0.4** into `.venv-t02`
+solely for source inspection and deterministic tests. No repository dependency
+declarations or pins changed. This is not Linux execution or a live icmplib probe.
+
+Commands executed from the checkout root:
+
+```powershell
+.\.venv-t02\Scripts\python.exe -m pip show icmplib
+# Initially: Package(s) not found, exit 1.
+.\.venv-t02\Scripts\python.exe -m pip install icmplib==3.0.4
+.\.venv-t02\Scripts\python.exe -c "import inspect, importlib.metadata; from icmplib import ICMPv4Socket, ICMPReply; print(importlib.metadata.version('icmplib')); print(inspect.getsource(ICMPv4Socket.receive)); print(inspect.getsource(ICMPv4Socket.send)); print(inspect.getsource(ICMPv4Socket._parse_reply)); print(inspect.getsource(ICMPReply.raise_for_status))"
+```
+
+Inspection printed version **3.0.4** and the installed release's implementation:
+
+| Check | Responsibility and actual guarantee |
+| --- | --- |
+| Request identifier | `receive(request)` discards parsed replies whose identifier differs from the supplied request. On Linux datagram sockets, `send()` updates the request identifier to the kernel-selected socket port first. No duplicate adapter check added. |
+| Sequence number | `receive(request)` discards replies with a different sequence number. No duplicate adapter check added. |
+| Source address | `receive()` passes the sender into the parsed reply but does not match it to the target. Adapter retains its exact source check. |
+| Reply type | Parser retains the outer ICMP type (including errors quoting the original packet). `receive()` does not require echo type; the adapter's existing `reply.raise_for_status()` rejects non-echo types. No duplicate type check added. |
+| Echo reply code | `raise_for_status()` accepts IPv4 type 0 regardless of code. Adapter now requires **code 0** before accepting the reply. Invalid code becomes `EXECUTION_ERROR`. |
+
+Discarded identifier/sequence mismatches do not themselves raise execution
+errors. If no correlated reply arrives before the library receive timeout, the
+result remains `NO_RESPONSE`. Non-echo ICMP errors, wrong source, and invalid
+echo code remain `EXECUTION_ERROR`. The library does not authenticate replies;
+no payload/checksum or anti-spoofing guarantee beyond its implementation is claimed.
+Its receive loop sets a socket timeout and checks a wall-clock deadline after
+each received packet; unrelated traffic can lead to a final blocking receive
+that extends elapsed time. A strict end-to-end deadline remains unimplemented.
+
+Deterministic release-level tests invoke the **installed** `receive()` with fake
+socket/parser results and prove identifier/sequence/unparseable replies are
+discarded before a matching reply. Another test invokes the released
+`raise_for_status()` on a wrong-type reply. These four inspection tests skip on
+Windows if the optional Linux-only library is absent; all ran in this review.
+Always-running adapter fakes cover source and echo-code rejection. No extra
+Windows dependency is required for normal project installation.
+
+### Windows cleanup policy
+
+Every valid created handle gets exactly one `IcmpCloseHandle()` attempt. Null or
+`INVALID_HANDLE_VALUE` creation failures get no send and no close attempt.
+
+- Successful echo + failed cleanup: propagate the cleanup exception, annotated
+  as an `IcmpCloseHandle` failure; adapter returns `EXECUTION_ERROR` without RTT.
+- Failed probe + failed cleanup: re-raise the original exception and attach a
+  cleanup diagnostic using `BaseException.add_note()`. Original timeout remains
+  `NO_RESPONSE`; original execution/validation failure remains `EXECUTION_ERROR`.
+- Successful cleanup: preserve the original result, without an added diagnostic.
+
+The adapter includes exception notes in `ProbeResult.detail`, including timeout
+results, so diagnostics survive normalization rather than disappearing when the
+exception is converted into a result. The public contract is unchanged. A failed
+close may leave an OS handle unreleased; no retry is made, because cleanup must
+be attempted exactly once. Operational handling of that failure is deferred.
+
+New fake native-API tests cover success/timeout/execution/reply-validation failure
+combined with failed cleanup, successful cleanup, and both invalid-handle forms.
+They assert classifications, diagnostics, RTT absence on failure, and close counts.
+
+### Regression results and changed files
+
+Exact verification commands (existing `.venv-t02`, Windows CPython 3.14.3):
+
+```powershell
+.\.venv-t02\Scripts\python.exe -m pytest -W error
+.\.venv-t02\Scripts\python.exe -m pip check
+.\.venv-t02\Scripts\python.exe scripts/check_startup.py
+.\.venv-t02\Scripts\python.exe scripts/probe_icmp.py 127.0.0.1 --timeout 2
+git diff --check
+```
+
+Initial corrected suite: **41 passed in 0.40s**, no warnings. Dependency check:
+`No broken requirements found.` Startup: `PASS: Uvicorn startup; GET /health ->
+200 {"status": "ok"}`. Live Windows loopback: `SUCCESS`, RTT **0.0 ms**, elapsed
+**0.0021 s**. `git diff --check`: exit 0; Git's LF/CRLF conversion notices are
+informational, not whitespace errors. Final verification after tightening the
+cleanup diagnostic assertion: **41 passed in 0.37s**, no warnings; dependency
+check, real-server startup, loopback (0.0 ms RTT, 0.0021 s elapsed) and whitespace
+check all passed again.
+
+Exactly three repository files changed for this review:
+
+- `src/network_monitoring/infrastructure/icmp.py`: missing echo-code check,
+  preservation of primary errors during cleanup, and visible exception notes.
+- `tests/test_icmp.py`: deterministic reply correlation/validation and cleanup
+  policy regression coverage.
+- `docs/T03-icmp-feasibility.md`: installed-release findings, policy and evidence.
+
+Review checklist: both requested findings addressed; contract and architecture
+preserved; no new dependency declarations; no Linux live execution claimed;
+controlled silent endpoint and Arch verification still pending; T04 not started.

@@ -29,10 +29,15 @@ class IcmpAdapter:
             if not math.isfinite(rtt) or rtt < 0:
                 raise ValueError("Backend returned an invalid RTT")
             return ProbeResult(ProbeStatus.SUCCESS, rtt)
-        except ProbeTimeout:
-            return ProbeResult(ProbeStatus.NO_RESPONSE, detail="ICMP reply timeout")
+        except ProbeTimeout as error:
+            return ProbeResult(ProbeStatus.NO_RESPONSE, detail=_diagnostic(error, "ICMP reply timeout"))
         except Exception as error:
-            return ProbeResult(ProbeStatus.EXECUTION_ERROR, detail=f"{type(error).__name__}: {error}")
+            return ProbeResult(ProbeStatus.EXECUTION_ERROR,
+                               detail=_diagnostic(error, f"{type(error).__name__}: {error}"))
+
+
+def _diagnostic(error: BaseException, message: str) -> str:
+    return "; ".join([message, *getattr(error, "__notes__", ())])
 
 
 class _IpOptions(ctypes.Structure):
@@ -62,6 +67,7 @@ def windows_exchange(target: str, timeout: float, *, dll_name: str = "iphlpapi.d
     handle = api.IcmpCreateFile()
     if handle in (None, ctypes.c_void_p(-1).value):
         raise ctypes.WinError(ctypes.get_last_error())
+    primary_error = None
     try:
         payload = b"network-monitoring-T03"
         request = ctypes.create_string_buffer(payload)
@@ -86,9 +92,20 @@ def windows_exchange(target: str, timeout: float, *, dll_name: str = "iphlpapi.d
         if ctypes.string_at(reply.Data, reply.DataSize) != payload:
             raise ValueError("ICMP reply payload mismatch")
         return float(reply.RoundTripTime)
+    except BaseException as error:
+        primary_error = error
+        raise
     finally:
-        if not api.IcmpCloseHandle(handle):
-            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            if not api.IcmpCloseHandle(handle):
+                raise ctypes.WinError(ctypes.get_last_error())
+        except Exception as cleanup_error:
+            if primary_error is None:
+                cleanup_error.add_note("IcmpCloseHandle cleanup failed after successful probe")
+                raise
+            primary_error.add_note(
+                f"IcmpCloseHandle cleanup failed: {type(cleanup_error).__name__}: {cleanup_error}"
+            )
 
 
 def linux_exchange(target: str, timeout: float) -> float:
@@ -104,6 +121,10 @@ def linux_exchange(target: str, timeout: float) -> float:
         except TimeoutExceeded as error:
             raise ProbeTimeout from error
         reply.raise_for_status()
+        # receive(request) correlates id/sequence; raise_for_status checks type.
+        # icmplib 3.0.4 does not reject nonzero codes on an echo reply.
+        if reply.code != 0:
+            raise ValueError("Invalid ICMP echo reply code")
         if reply.source != target:
             raise ValueError("ICMP reply source mismatch")
         return (reply.time - request.time) * 1000

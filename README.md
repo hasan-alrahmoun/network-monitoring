@@ -4,6 +4,10 @@ T01 foundation and T02 environment setup. CPython 3.14 and FastAPI, organized as
 modular monolith. Windows is primary; Arch Linux is secondary. Windows Python
 3.14.3 is the tested baseline; Arch instructions remain unverified.
 See [T02 environment report](docs/T02-environment.md) for evidence and limitations.
+The isolated [T03 ICMP feasibility prototype](docs/T03-icmp-feasibility.md) is
+available via `python scripts/probe_icmp.py 127.0.0.1 --timeout 2`.
+On Linux, install the lock and then the local `.[dev,feasibility]` extras using
+the same no-build-isolation/no-deps flags below. No probe runs inside FastAPI.
 
 ## Setup and run
 
@@ -69,5 +73,6 @@ call application use cases. `main.py` wires the layers. Empty layers are intenti
 until their tasks are approved.
 
 HTML templates/HTMX, SQLite/SQLAlchemy/Alembic, authentication, device management,
-ICMP/SNMP/Syslog feasibility are deferred. Arch execution remains unverified.
-T03 must wait for review and explicit authorization.
+SNMP/Syslog feasibility are deferred. T03 provides only single-shot IPv4 probes;
+production monitoring is deferred. Arch execution remains unverified.
+T04 must wait for review and explicit authorization.

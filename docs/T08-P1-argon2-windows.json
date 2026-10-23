@@ -1,0 +1,59 @@
+{
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "versions": {
+    "argon2-cffi": "25.1.0",
+    "argon2-cffi-bindings": "26.1.0",
+    "cffi": "2.1.1",
+    "pycparser": "3.12"
+  },
+  "profile": {
+    "algorithm": "argon2id",
+    "version": 19,
+    "memory_kib": 65536,
+    "time_cost": 3,
+    "parallelism": 1,
+    "salt_bytes": 16,
+    "hash_bytes": 32
+  },
+  "sequential": {
+    "hash": {
+      "samples": 20,
+      "median_ms": 94.23349998542108,
+      "p95_ms": 96.55670000938699,
+      "max_ms": 97.06549998372793
+    },
+    "verify": {
+      "samples": 20,
+      "median_ms": 140.58820001082495,
+      "p95_ms": 152.46660000411794,
+      "max_ms": 155.79560003243387
+    }
+  },
+  "two_concurrent_jobs": {
+    "hash": {
+      "wall_ms": 145.79179999418557,
+      "job_ms": [
+        144.6214999887161,
+        131.22999999905005
+      ]
+    },
+    "verify": {
+      "wall_ms": 154.72599997883663,
+      "job_ms": [
+        153.9475999888964,
+        153.69559999089688
+      ]
+    }
+  },
+  "observed_peak_rss_mib": {
+    "before_adapter": 33.78125,
+    "after_sequential": 97.69140625,
+    "after_concurrent": 161.9921875
+  },
+  "memory_method": "OS process peak working set (Windows) or ru_maxrss (Unix)",
+  "no_swap_verified": false,
+  "limitations": "Process memory includes overhead; swapping not measured. Local microbenchmark, not production capacity.",
+  "sequential_p95_target_met": true
+}

@@ -1,5 +1,29 @@
 # T08 security decision record and acceptance plan
 
+## 2026-10-24 owner decision: qualified MVP scope, incomplete acceptance
+
+This continuation supersedes the original planning-only authorization statements
+below. The owner authorized the transaction-time correction and bounded fair
+writer admission, then stopped further performance redesign for the university
+MVP. Functional/security verification in the tested scope passed on both OSes;
+the full section 3.1 performance gate did not pass: 35/36 runs passed, and Arch
+separate-session concurrency 20 repetition 3 p95 293.909902 ms >250 ms remains
+unresolved (T08-P6-EX-ARCH-P95-01). Thresholds and SQLite policies are unchanged.
+
+The owner explicitly authorized independent held-writer failure/recovery checks
+despite that miss. Both passed with bounded generic 503, recovery, integrity/FK
+and session/shutdown invariants. This sequence deviation does not retroactively
+pass performance acceptance. University MVP development readiness is submitted
+for owner review with that exception; Gate A remains conditional/open. Phase B
+HTTPS/browser acceptance remains unverified. No full T08 acceptance or production
+certification is granted. P1 Windows no-swap and prior P4/P5 limitations remain.
+See [qualified status and evidence](T08-P6-MVP-qualified-status.md).
+
+The original plan and prior amendments below are historical; their original
+authorization and unexecuted-check statements describe their respective dates.
+
+---
+
 Status: final review corrections to the conditionally accepted architecture,
 2026-10-23; detailed policies remain subject to independent acceptance.
 This record itself authorizes no implementation. The subsequent user request
@@ -123,7 +147,20 @@ after password verification. On a race, fail the login and require a new attempt
 For every protected request, atomically validate the token, nonrevocation, current
 enabled user and recognized current role, then touch last_seen_at_us. Expire when
 `now >= absolute_expires_at_us` OR `now - last_seen_at_us >= 1,800,000,000` (30 min).
-Equality expires. Capture request time once; never extend absolute expiry.
+Equality expires. Capture session transaction-evaluation time once, immediately
+after the existing BEGIN IMMEDIATE writer reservation succeeds and before
+authorization/expiry predicates or the activity update; never extend absolute
+expiry. Approved T08-P6 transaction-time amendment (2026-10-24): this replaces
+the prior pre-lock request-entry sample for live authenticated session resolution,
+including an existing-session check during login. It prevents writer-lock
+overtaking from misclassifying an earlier request as clock rollback. Keep the
+injectable validated clock; its one evaluation occurs in the native DB worker.
+Failure-only diagnosis reuses that exact sample without reading the clock again.
+Explicit integer evaluation times remain supported for deterministic tests and
+storage operations. Requests expiring while waiting for the writer reservation
+fail at transaction-evaluation time; genuine time behind stored creation or
+last-seen still fails closed. Login proof/issuance, logout and cleanup time
+contracts remain unchanged outside this session-resolution amendment.
 Use a conditional UPDATE with these predicates and require one affected row;
 failure means unauthenticated. Resolve the role in the same short transaction.
 Evaluate the route's required capability before touching activity; a denied
@@ -131,6 +168,35 @@ request must not extend expiry. Commit before returning a principal; no
 sliding-write debounce in T08. Application-layer checks remain required too.
 Clock moving behind last-seen or creation fails closed with a safe diagnostic;
 UTC synchronization is an operational requirement. Test boundary/race cases.
+
+Approved T08-P6 bounded writer-admission amendment (2026-10-24): each application
+SQLite engine owns one FIFO-style writer gate shared by all its existing
+`sqlite_begin_immediate=True` transactions (session insert/touch/revoke/cleanup
+and same-engine bootstrap). Ticket order is defined at gate enqueue, not HTTP
+entry or executor submission. One owner plus waiters is capped at 32. In the
+running application every waiter is native work already counted inside the
+unchanged DatabaseExecutor 32-outstanding-job bound; no extra HTTP/executor queue
+is introduced. Full admission rejects immediately. Waiting tickets have a
+separate five-second monotonic deadline and withdraw safely on expiry, with the
+existing generic storage-failure HTTP mapping. Contended synchronous event-loop
+misuse rejects instead of waiting. Normal writers wait only in native workers;
+the short bookkeeping mutex is never held across SQLite calls.
+
+Acquire the ticket before BEGIN IMMEDIATE and retain it through actual native
+COMMIT/ROLLBACK or connection close, including failed commit/cleanup paths. A
+SQLAlchemy pre-commit event is not transaction completion. Cancelled callers do
+not cancel native work, release the writer ticket or free its executor slot
+early; shutdown drains native work before disposing the engine. Reads keep their
+independent deferred transactions and bypass the gate. NullPool connection
+initialization/PRAGMA verification precedes admission; DELETE/FULL/FK ON and the
+native 5000 ms busy timeout remain unchanged. The admission deadline is distinct
+from that busy timeout and from HTTP deadlines; combined native time is not a
+six-second execution guarantee. Sample live session time only after the actual
+BEGIN succeeds, never on ticket admission. Atomic authorization, expiry/rollback
+checks and commit-before-principal remain unchanged. No fairness is claimed for
+separate engines/processes or independent external writers; SQLite still governs
+their locking. Existing migration/fixture deferred SQL is outside live flagged
+writer admission, not a bypass used by any current application write path.
 
 Touching every authenticated request intentionally creates DELETE-mode write
 contention. Do not conceal lock errors with retries. Return generic 503 on

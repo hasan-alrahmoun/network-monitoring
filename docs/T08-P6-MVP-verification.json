@@ -1,0 +1,2062 @@
+{
+  "recorded_utc": "2026-10-23T23:08:09.955937+00:00",
+  "baseline": "94a1670b03cfdf745762243a9b260c989363c798",
+  "branch": "feature/t08-p6-final-security-acceptance",
+  "decision": {
+    "functional_security": "completed within tested scope; prior limitations retained",
+    "advanced_performance": "INCOMPLETE: 35/36 passed; T08-P6-EX-ARCH-P95-01 unresolved",
+    "deployed_https_browser": "INCOMPLETE and unverified on both platforms",
+    "university_mvp": "qualified development readiness submitted for owner review",
+    "gate_a": "conditional/open",
+    "full_t08_acceptance": false,
+    "production_certified": false
+  },
+  "independent_safety_authorization": "Explicit owner-authorized sequence deviation after the normal-load miss; successful forced-lock checks do not pass the performance gate.",
+  "forced_lock": {
+    "windows": {
+      "kind": "owner_authorized_independent_safety_verification",
+      "authorization": "Explicit sequence deviation: 35/36 performance passes; Arch B/20/3 p95 exception remains unresolved; no retroactive performance acceptance.",
+      "started_utc": "2026-10-23T23:01:31.823915+00:00",
+      "source_manifest": {
+        ".env.example": "847ba54b8236030d6eb67f22917591a8b8dacdad14ebb21f601509e7eef77b67",
+        ".gitignore": "cdfb4c7b4f16094a49a78c7f4c6a4bcbe2cfbb726956f2a0c0f40aa95e38c6b5",
+        ".python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+        "README.md": "1fcf84c1c764a962dff1117118d3228228964b3322c03f5765da7325bc128396",
+        "alembic.ini": "dbe0dc9e40cb0cc3ab64c9f3f8375e52035e427f53504d66fddd6a4d111da301",
+        "docs/Gate-A-conditional-decision.md": "e631f7e32ab5e1ed7e97d961993dc72add43c2b1e9375798297b835302bea6d7",
+        "docs/T02-environment.md": "dd95b8250dc89df191004930f97635e6678a21cec75fdd5d201a0f7db7c866e7",
+        "docs/T03-icmp-feasibility.md": "8a7b7de69c1126bdb82fd74bdb2324395238cef5a76f9a4767f3a982d98e8797",
+        "docs/T04-snmp-feasibility.md": "81176bed1c9bcfb2c9b6085a75c210fe29ce92797a8926c8e62e393bd9dee349",
+        "docs/T05-syslog-feasibility.md": "778bc29e24d02ce8a42697ae019cd020e9d1f1ffb1adbaf4a1ae09137f93138c",
+        "docs/T06-sqlite-concurrency.md": "4a60c37d6fa01d454f85ae5032b501083109f7a3d0ce15f21eaccf1a22bc1967",
+        "docs/T06-sqlite-results.json": "0bd6932b6b63b28fe12bfce289f69ed752c840e81537b6b3f59d6543eca22515",
+        "docs/T07-data-model-migrations.md": "043f6f8b433139f11254376be2ee96e4ea3ee0b2310d64f1550c5ab28d53a752",
+        "docs/T08-P1-arch-proxy-regression.json": "f7e541ec763b62d946861ef5ffff03b6128ec62add07b6ec2e8809ac9627aacc",
+        "docs/T08-P1-arch-verification.json": "016f4d609282cefef72b4731d8ecfd039c5a51a2e1abac1b9a733d24ac89adb3",
+        "docs/T08-P1-argon2-windows.json": "1f88747f4f4eb0e1d302c519d11da2b5453a2abf5ada95b0d94fe61d3076bcc7",
+        "docs/T08-P1-password-security.md": "af40a22686334cf96beef395e466e28942b419a55cffa826b6fbb814220be542",
+        "docs/T08-P1-windows-resource-evidence.json": "f3f836f9e16e698f3a720031adbbad50c70d242a18e35b8650d0545292f96c16",
+        "docs/T08-P2-session-persistence.md": "f7920ba12dc1e04ecdcf0bf490846e9524c321bf055ebbde18399d868670512d",
+        "docs/T08-P2-verification.json": "961913deac89c743bcf16671b19d4cfd26c9ff91f1cb0f0452f560983b6ec3de",
+        "docs/T08-P3-authentication-services.md": "97172a4362c9eb7c577d42563c316861561dbe4251cc6c5910f90a9eb5c320e9",
+        "docs/T08-P3-verification.json": "ddab7064255926e2c79cd4c4750cc4566e118a95fadf1f30102a1357939bce0c",
+        "docs/T08-P4-http-auth-integration.md": "268b2477d264271c5ff9cb7ca474ff7915010444e0ad8c9dabc7f3549845fb85",
+        "docs/T08-P4-verification.json": "937682ad99894250bd91c0171358a487e5e1d54fe59120b8266d650e4800175d",
+        "docs/T08-P5-bootstrap-cleanup.md": "2585b03e0cb95683e8275d05b349c4a62f663ea609ccd983ef273e7741b2b98f",
+        "docs/T08-P5-verification.json": "a18d61f84592e626634e6fbf4cf5799b3eac6b588d3a1668bdceba1794a8d64e",
+        "docs/T08-security-design-and-plan.md": "7104be09b6ceab88f7963c2aa5518ae3aa4c1a4f7ca4f15e739c2ff95899dc3b",
+        "migrations/env.py": "06b05ed58db041d1ec9a3433e4694cc48f383c649935f42aed195f0760b1f1a2",
+        "migrations/script.py.mako": "3abe04d7f732c935cbb3393d34ceb0385ad4da5d1910728f4464a30febe1a3ec",
+        "migrations/versions/0001_initial_t07_persistence_schema.py": "dc1b284e010d931689b8b1600fdb7723a31e9a25a1bb43a9770819f51973981b",
+        "migrations/versions/0002_auth_sessions.py": "69f5a95c4796ece3889241f7f9b6018ee7b689d01db89d568e5b38f8630cae67",
+        "pyproject.toml": "2dd87007e4f9bd9704ef18c5d8e6031bf788bfcf82b3ac70166102a91ae149e4",
+        "requirements-dev.lock": "fc08b4d149012ae5e2398575033e2b19091cff3a19ab99cc332bc26a2a250168",
+        "scripts/benchmark_argon2.py": "9646ca42513cb10d37a93c24ad44c7ffbbc762e9ec54306c30874f3f6f5db972",
+        "scripts/bootstrap_admin.py": "05443350f1c932b6bf76a0af16a633ecc6964fde6191e7297b2c747b1115aca3",
+        "scripts/check_auth_contention.py": "3c5e2f9d904bb1e2ed74e1fe5d1e5b585c1fad2c1cfb2ca839c5b08b27cea26f",
+        "scripts/check_dev_dependencies.py": "b9e533b53dc5cf0db87acd1ead8b80a04e2228ecf7e14e5e09cd50ad56756bd1",
+        "scripts/check_sqlite_concurrency.py": "882f3032eb3ad821caaaff8e69f78f1dad2dce4f4aadc2efcec95aa3a22c79e8",
+        "scripts/check_startup.py": "2a225fed04cef5210fed0d294901bc3c2eca31896b9206240184bcc828ef2f2c",
+        "scripts/check_syslog_loopback.py": "eb436d987c836a859865866c2f45bed9b6b20fe288e7d693e0a168ff17b0fd88",
+        "scripts/check_t07.py": "189cf688a6da53b09341e2d3292e1437af4c96b75ae4d11ff2777281fd560ca0",
+        "scripts/cleanup_auth_sessions.py": "2b080e01e0babdcbfb7ca125d7a44cdd4c07b8ad15aeeeb3695d5e542f728138",
+        "scripts/diagnose_auth_contention.py": "fc3e074f4d5755bc0f035245732795bf1cf276a1a059cafa26abe02efc1991ef",
+        "scripts/diagnose_auth_latency.py": "09551d6a45f1fb1411b3094410cf302ec155709c5505c47ead19f03ec2927cd1",
+        "scripts/probe_icmp.py": "5a8b94820e92652ea34709dd179cee06844762dbf141352a695ec19cbcfa0dd9",
+        "scripts/probe_snmp.py": "cf9557e35b9f17e17a0d7e5eaddf447d45a5b575dc017a5650f1bf2c34091dce",
+        "scripts/receive_syslog.py": "77d5e9b7b62d6a8270aaf5c5937d0ea928542f37520b9621e9a80a01c2a45ead",
+        "src/network_monitoring/__init__.py": "e5ae37376dc2422c80a845da8caea386692b5cce299179a75f8d60730587a852",
+        "src/network_monitoring/application/__init__.py": "77c7e037554d1eebe8deaf120d9fa29892529276939c5d849f0e0f7980b92654",
+        "src/network_monitoring/application/auth.py": "6d4c5276701488007f28aaf1673a8f76335d4b7171a12bfe30412fbd211a9fed",
+        "src/network_monitoring/application/auth_ports.py": "545e14389698530b41685bf31d97cc550e1b1865e3fa8c80e37d66b377ef5c5d",
+        "src/network_monitoring/application/icmp.py": "c8e8ea45e2eb642fb6e471152c7bca3c344561fa0dcb90d8ac0d88378a3307d3",
+        "src/network_monitoring/application/login_admission.py": "cd87e623f1e6de6222aa132e2a7559100dc10ad897d42d8c92b02275baaee889",
+        "src/network_monitoring/application/security.py": "6d64c7d117c590076b0d888d2df900937f710f908a8746724868221f3818810a",
+        "src/network_monitoring/application/snmp.py": "5051c04a44a24d71f83b645169837a55db1fef2a16bc33399fa3784de4dd4fc6",
+        "src/network_monitoring/application/syslog.py": "9360379a773f57d7c78aa972b3eed3d534634f6095df4f20e96fe9e980060eab",
+        "src/network_monitoring/domain/__init__.py": "36f06ccc053c73ade57a11dc7e2b139d09a40037ac15d3ab9555fd18cbbcd4b7",
+        "src/network_monitoring/domain/permissions.py": "17e60c5e026a9c6d55458b893de4455971522cac66d76d0534062d037f11b440",
+        "src/network_monitoring/infrastructure/__init__.py": "c982ecace1d4c3f4b1bd494fdf4c669edf11024c3d3d551faf9d7ac99d98dac1",
+        "src/network_monitoring/infrastructure/auth/__init__.py": "cff2b813e1da56efb65633d8a5a44af001c8ba654cf81654ae222a7b11eb202d",
+        "src/network_monitoring/infrastructure/auth/adapters.py": "e77668fbecd45e74b7d70f44dc4c3ccb738d911af982ff0609761e14f7633248",
+        "src/network_monitoring/infrastructure/auth/crypto.py": "2462d35e19d642fa940dd08c6fce73312bdbad0a75f1ae0d930714247933501b",
+        "src/network_monitoring/infrastructure/auth/database_work.py": "35deb3971c7d6c7c6c1cd90c2bae8cb8ad0a8dee4414637a867cb21b5c6a1b70",
+        "src/network_monitoring/infrastructure/auth/maintenance.py": "79498f02499bf65717c03f94d294191286a4f5ad658de2148322a8bd471fd5c2",
+        "src/network_monitoring/infrastructure/auth/runtime.py": "f33a21941909f3296d20d71c6ab9e2a6dd60e9a9d575cc350fb68ed486f53347",
+        "src/network_monitoring/infrastructure/icmp.py": "11588e9d6e37a106639161677047c277763bbc480aadbf9069a36f0b2b6fad11",
+        "src/network_monitoring/infrastructure/persistence/__init__.py": "a2bfe2f60eb2392053f8de8626f9dbd413548fe45f7092fe652772c8c3bace89",
+        "src/network_monitoring/infrastructure/persistence/database.py": "04fefa9f7528a72e84689c94ce682e465d4ed8066ec02f217e6b3a51efb5cb94",
+        "src/network_monitoring/infrastructure/persistence/models.py": "f13fa2aad6386b5f6a887230d781a90acc1488e5dd18d6160a424df5e1118120",
+        "src/network_monitoring/infrastructure/persistence/sessions.py": "41beec6d1b8c64f42bc14d52f3313ba932560d4d77fba9f833fe4f2c9b915b15",
+        "src/network_monitoring/infrastructure/persistence/writer_admission.py": "1e1e1e0a5c1d3da89f35a6b3f7b2c9728544bd9c749721472a194dd37db8ab6f",
+        "src/network_monitoring/infrastructure/security/__init__.py": "a6f5f92ba8b80d77e7cc742a217ba26f2761a42daf122d97131d4e44918c2d0b",
+        "src/network_monitoring/infrastructure/security/config.py": "dd8e158518c99f485fbc98f822c65ac4e2b54bd0cb2cfba1d60e057e53f074f8",
+        "src/network_monitoring/infrastructure/security/hash_executor.py": "d5300333029b6c0c867710d58f630fd3c2e570a5445f60386d84eef332c871aa",
+        "src/network_monitoring/infrastructure/security/passwords.py": "5f9fecbdee62b38ba7e26e98e4dd359532ba84e25cfa4d69b43bcfc5e037dcdc",
+        "src/network_monitoring/infrastructure/snmp.py": "d53e5e2c34167d4274561e61195d035320bcfba85028a61b8c6117fe9be959f2",
+        "src/network_monitoring/infrastructure/snmp_worker.py": "71d474c5ec7314ddac871984fdf421511e4335fa9fab065f78a702f760ecca44",
+        "src/network_monitoring/infrastructure/sqlite_feasibility.py": "9a0eec02747e22ae5c0581b4e69ee14e14df7bfc51b539cb97e9ff14896dd26d",
+        "src/network_monitoring/infrastructure/syslog.py": "5047aa570268f716228830b33da9538d7ecf3e409e99605271194ac4975e493c",
+        "src/network_monitoring/main.py": "4de1687716e8ac01f13718aac57eae0ce3d6b252105cf594329a4adf6f6dd7bc",
+        "src/network_monitoring/presentation/__init__.py": "6d475e9a7aa0dccaabcc392a015d8b2a4c1478f94986a7d974e9bc6e541d7d1e",
+        "src/network_monitoring/presentation/auth.py": "b8459c94d2e8fbbc04abe300965a25ab90c650d70a16ae2950b86e01002997f2",
+        "src/network_monitoring/presentation/login_page.py": "effe2c3bca1d8f8dca5c599533ffcf255bf9d159060d23ee682ba2004891f271",
+        "src/network_monitoring/presentation/routes.py": "bb279494b39e3083c679b5fca389d72c774380fcda5ae5613efe8b3ce26d393c",
+        "src/network_monitoring/presentation/security.py": "2d39774c02bbe1c5cff53b0356f4cafb1aa3a7d0b5bba1eec4142ee9039b20d3",
+        "src/network_monitoring/serve.py": "527d699d78ea205df75063f90429982dff7cf93284f451985b8ac6c213d9dc20",
+        "tests/conftest.py": "e4714d7e72f7f3f2bdb561166f79f1fd185b203d5fccff2d119e10585e202274",
+        "tests/test_auth_contention_harness.py": "0d42db2de3bcf68ae835d5f24496dfd5f2faef609d74c1df62bff807073d3c36",
+        "tests/test_auth_database_work.py": "629ae0cd9b664af061748943497c21c90f28174f6cac4330be003357778ef544",
+        "tests/test_auth_services.py": "74ef804083a9891866bfc3eef6e807c9874d3c9d75efa35371750f81d77b2d95",
+        "tests/test_bootstrap_admin.py": "87a0d849f5aacf31f6f034d59be0a47251a873a729d68cdb978a2c13aede5ed1",
+        "tests/test_cleanup_auth_sessions.py": "6f6cf0cf685e9c2a3f49fdb3005d437d0b5818ae17f8a995c8c56032eb3b8549",
+        "tests/test_development_dependencies.py": "976ff959112a5df191cfbd07ba95ffb5487bb484d7c1f3e42a690052a0d00887",
+        "tests/test_http_auth.py": "b13cb13470022bab802fa1e57ce9eb32ba034f9fcf1b548d8fc931cb00fc77af",
+        "tests/test_icmp.py": "57bdd1be1e377c8cc0bd11f4181a324ec7c7e891de9877e0cc6dbc4d0b43a81a",
+        "tests/test_persistence.py": "dcddfc8a86ac5341125dae0850988a88a11ee6d1f4d04c5409352d9dfe32e70a",
+        "tests/test_security_config.py": "6c5ba0cab16af12b1f0c49e46878ea7a4479a593ed85de56857e74b71a5cec6e",
+        "tests/test_security_passwords.py": "f67fa178a94f6574438524fb375e581f4c08d314edcab93ca71f2a5a5b51495f",
+        "tests/test_security_resources.py": "64fb2b1ee79f398b8d7c3805c078614010a046a09125a1c5fefad6ea589d92b9",
+        "tests/test_session_persistence.py": "528c532af48c6de1c436b8f6dc0f53ab02657f8a8ed07ebf58034f3d9425a4db",
+        "tests/test_session_transaction_time.py": "a4e7fc6bbc5abd7f76521c2084792d1bc1e4863edd18eea0269dfb80fbfeec76",
+        "tests/test_smoke.py": "5d3f9e97dcf58b5b2f63ad5a93332f6ed220fe0c2af6b6a0a00a46fdcb8abce1",
+        "tests/test_snmp.py": "a8f28a88a13de93017ad021a6777b13f7c603c98559fc3bbea635ba9e511ce2d",
+        "tests/test_snmp_worker_result.py": "8d37ade0543a94efb45d92c72cd11b6dd2ba696a417e2b270d925c781e11eaf8",
+        "tests/test_sqlite_feasibility.py": "7f870e527c571a8faaef3abffa77a69c4a9882345d8c1005edbf7dd3a517706f",
+        "tests/test_sqlite_test_safety.py": "8c4e87656a6aedc005ff1c5c47c2181ee5da4ac569d12136fc9a861367b5918e",
+        "tests/test_syslog.py": "32e39dda701d1c638654f3ebb7592772d3e26ec8dcdf6523ddfe98e1e99ca517",
+        "tests/test_syslog_loopback_harness.py": "6e1ae2a670945efbf949071b9a27a31d616ccfcc0f6d1995e78a06faa898337c",
+        "tests/test_writer_admission.py": "c57f5c4b4c0fa412bad57bb76415d7b82ff395c34126abe593ecfdb0278457c8"
+      },
+      "environment": {
+        "python": "3.14.3",
+        "sqlite": "3.50.4",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "cpu_logical": 20,
+        "load_driver": {
+          "package": "httpx2",
+          "version": "2.16.0",
+          "http1": true,
+          "http2": false,
+          "retries": 0,
+          "follow_redirects": false,
+          "trust_env": false,
+          "connections_per_client": 1,
+          "request_deadline_s": 6,
+          "run_deadline_s": 120
+        },
+        "versions": {
+          "uvicorn": "0.54.0",
+          "httpcore2": "2.16.0",
+          "anyio": "4.15.1",
+          "h11": "0.16.0",
+          "SQLAlchemy": "2.0.55",
+          "alembic": "1.20.1",
+          "argon2-cffi": "25.1.0"
+        },
+        "temp_filesystem": "local platform temporary directory; disposable SQLite file per run",
+        "hardware": {
+          "cpu": [],
+          "disks": [],
+          "ram_bytes": null
+        }
+      },
+      "experiment": {
+        "profile": "A",
+        "concurrency": 1,
+        "repetition": 1,
+        "started_utc": "2026-10-23T23:01:32.778910+00:00",
+        "forced_lock": true,
+        "server_ready": {
+          "threads": {
+            "other": 2
+          },
+          "db_reservations": 0,
+          "db_capacity": 32,
+          "db_worker_limit": 32,
+          "cpu_s": 0.734375,
+          "memory": {
+            "working_set_bytes": 97546240,
+            "peak_working_set_bytes": 164532224
+          },
+          "hash_reservations": 0,
+          "pool": "NullPool"
+        },
+        "warmup_successes": 100,
+        "activity_reset": "forward-only P2 touch at one UTC instant after warmup",
+        "server_before": {
+          "threads": {
+            "other": 2,
+            "db": 1
+          },
+          "db_reservations": 0,
+          "db_capacity": 32,
+          "db_worker_limit": 32,
+          "cpu_s": 1.25,
+          "memory": {
+            "working_set_bytes": 98738176,
+            "peak_working_set_bytes": 164532224
+          },
+          "hash_reservations": 0,
+          "pool": "NullPool"
+        },
+        "forced_response": {
+          "latency_ms": 5501.663400000325,
+          "status": 503,
+          "category": "generic_503"
+        },
+        "recovery_response": {
+          "latency_ms": 12.393300000439922,
+          "status": 200,
+          "identity_correct": true
+        },
+        "activity_before_lock": [
+          {
+            "session_index": 0,
+            "user_id": 1,
+            "created_at_us": 1792796493010416,
+            "last_seen_at_us": 1792796494821390,
+            "absolute_expires_at_us": 1792839693010416,
+            "revoked_at_us": null
+          }
+        ],
+        "activity_after_recovery": [
+          {
+            "session_index": 0,
+            "user_id": 1,
+            "created_at_us": 1792796493010416,
+            "last_seen_at_us": 1792796500333791,
+            "absolute_expires_at_us": 1792839693010416,
+            "revoked_at_us": null
+          }
+        ],
+        "server_after": {
+          "native_connections": 3,
+          "sqlite_busy_locked": 1,
+          "threads": {
+            "other": 2,
+            "db": 1
+          },
+          "db_reservations": 0,
+          "db_capacity": 32,
+          "db_worker_limit": 32,
+          "cpu_s": 1.25,
+          "memory": {
+            "working_set_bytes": 98783232,
+            "peak_working_set_bytes": 164532224
+          },
+          "hash_reservations": 0,
+          "pool": "NullPool"
+        },
+        "shutdown": {
+          "stopped": true,
+          "db_reservations": 0,
+          "db_closed": true,
+          "hash_closed": true
+        },
+        "database": {
+          "before": [
+            {
+              "session_index": 0,
+              "user_id": 1,
+              "created_at_us": 1792796493010416,
+              "last_seen_at_us": 1792796494821390,
+              "absolute_expires_at_us": 1792839693010416,
+              "revoked_at_us": null
+            }
+          ],
+          "after": [
+            {
+              "session_index": 0,
+              "user_id": 1,
+              "created_at_us": 1792796493010416,
+              "last_seen_at_us": 1792796500333791,
+              "absolute_expires_at_us": 1792839693010416,
+              "revoked_at_us": null
+            }
+          ],
+          "counts": {
+            "sessions": 1,
+            "users": 2,
+            "roles": 2
+          },
+          "invariants_ok": true,
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": 0,
+          "pragmas": {
+            "journal_mode": "delete",
+            "synchronous": 2,
+            "foreign_keys": 1,
+            "busy_timeout": 5000
+          }
+        },
+        "passed": true,
+        "fixture_disposed": true
+      },
+      "source_unchanged": true,
+      "finished_utc": "2026-10-23T23:01:40.652662+00:00"
+    },
+    "arch": {
+      "kind": "owner_authorized_independent_safety_verification",
+      "authorization": "Explicit sequence deviation: 35/36 performance passes; Arch B/20/3 p95 exception remains unresolved; no retroactive performance acceptance.",
+      "started_utc": "2026-10-23T23:02:09.818758+00:00",
+      "source_manifest": {
+        ".env.example": "847ba54b8236030d6eb67f22917591a8b8dacdad14ebb21f601509e7eef77b67",
+        ".gitignore": "cdfb4c7b4f16094a49a78c7f4c6a4bcbe2cfbb726956f2a0c0f40aa95e38c6b5",
+        ".python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+        "README.md": "1fcf84c1c764a962dff1117118d3228228964b3322c03f5765da7325bc128396",
+        "alembic.ini": "dbe0dc9e40cb0cc3ab64c9f3f8375e52035e427f53504d66fddd6a4d111da301",
+        "docs/Gate-A-conditional-decision.md": "e631f7e32ab5e1ed7e97d961993dc72add43c2b1e9375798297b835302bea6d7",
+        "docs/T02-environment.md": "dd95b8250dc89df191004930f97635e6678a21cec75fdd5d201a0f7db7c866e7",
+        "docs/T03-icmp-feasibility.md": "8a7b7de69c1126bdb82fd74bdb2324395238cef5a76f9a4767f3a982d98e8797",
+        "docs/T04-snmp-feasibility.md": "81176bed1c9bcfb2c9b6085a75c210fe29ce92797a8926c8e62e393bd9dee349",
+        "docs/T05-syslog-feasibility.md": "778bc29e24d02ce8a42697ae019cd020e9d1f1ffb1adbaf4a1ae09137f93138c",
+        "docs/T06-sqlite-concurrency.md": "4a60c37d6fa01d454f85ae5032b501083109f7a3d0ce15f21eaccf1a22bc1967",
+        "docs/T06-sqlite-results.json": "0bd6932b6b63b28fe12bfce289f69ed752c840e81537b6b3f59d6543eca22515",
+        "docs/T07-data-model-migrations.md": "043f6f8b433139f11254376be2ee96e4ea3ee0b2310d64f1550c5ab28d53a752",
+        "docs/T08-P1-arch-proxy-regression.json": "f7e541ec763b62d946861ef5ffff03b6128ec62add07b6ec2e8809ac9627aacc",
+        "docs/T08-P1-arch-verification.json": "016f4d609282cefef72b4731d8ecfd039c5a51a2e1abac1b9a733d24ac89adb3",
+        "docs/T08-P1-argon2-windows.json": "1f88747f4f4eb0e1d302c519d11da2b5453a2abf5ada95b0d94fe61d3076bcc7",
+        "docs/T08-P1-password-security.md": "af40a22686334cf96beef395e466e28942b419a55cffa826b6fbb814220be542",
+        "docs/T08-P1-windows-resource-evidence.json": "f3f836f9e16e698f3a720031adbbad50c70d242a18e35b8650d0545292f96c16",
+        "docs/T08-P2-session-persistence.md": "f7920ba12dc1e04ecdcf0bf490846e9524c321bf055ebbde18399d868670512d",
+        "docs/T08-P2-verification.json": "961913deac89c743bcf16671b19d4cfd26c9ff91f1cb0f0452f560983b6ec3de",
+        "docs/T08-P3-authentication-services.md": "97172a4362c9eb7c577d42563c316861561dbe4251cc6c5910f90a9eb5c320e9",
+        "docs/T08-P3-verification.json": "ddab7064255926e2c79cd4c4750cc4566e118a95fadf1f30102a1357939bce0c",
+        "docs/T08-P4-http-auth-integration.md": "268b2477d264271c5ff9cb7ca474ff7915010444e0ad8c9dabc7f3549845fb85",
+        "docs/T08-P4-verification.json": "937682ad99894250bd91c0171358a487e5e1d54fe59120b8266d650e4800175d",
+        "docs/T08-P5-bootstrap-cleanup.md": "2585b03e0cb95683e8275d05b349c4a62f663ea609ccd983ef273e7741b2b98f",
+        "docs/T08-P5-verification.json": "a18d61f84592e626634e6fbf4cf5799b3eac6b588d3a1668bdceba1794a8d64e",
+        "docs/T08-security-design-and-plan.md": "7104be09b6ceab88f7963c2aa5518ae3aa4c1a4f7ca4f15e739c2ff95899dc3b",
+        "migrations/env.py": "06b05ed58db041d1ec9a3433e4694cc48f383c649935f42aed195f0760b1f1a2",
+        "migrations/script.py.mako": "3abe04d7f732c935cbb3393d34ceb0385ad4da5d1910728f4464a30febe1a3ec",
+        "migrations/versions/0001_initial_t07_persistence_schema.py": "dc1b284e010d931689b8b1600fdb7723a31e9a25a1bb43a9770819f51973981b",
+        "migrations/versions/0002_auth_sessions.py": "69f5a95c4796ece3889241f7f9b6018ee7b689d01db89d568e5b38f8630cae67",
+        "pyproject.toml": "2dd87007e4f9bd9704ef18c5d8e6031bf788bfcf82b3ac70166102a91ae149e4",
+        "requirements-dev.lock": "fc08b4d149012ae5e2398575033e2b19091cff3a19ab99cc332bc26a2a250168",
+        "scripts/benchmark_argon2.py": "9646ca42513cb10d37a93c24ad44c7ffbbc762e9ec54306c30874f3f6f5db972",
+        "scripts/bootstrap_admin.py": "05443350f1c932b6bf76a0af16a633ecc6964fde6191e7297b2c747b1115aca3",
+        "scripts/check_auth_contention.py": "3c5e2f9d904bb1e2ed74e1fe5d1e5b585c1fad2c1cfb2ca839c5b08b27cea26f",
+        "scripts/check_dev_dependencies.py": "b9e533b53dc5cf0db87acd1ead8b80a04e2228ecf7e14e5e09cd50ad56756bd1",
+        "scripts/check_sqlite_concurrency.py": "882f3032eb3ad821caaaff8e69f78f1dad2dce4f4aadc2efcec95aa3a22c79e8",
+        "scripts/check_startup.py": "2a225fed04cef5210fed0d294901bc3c2eca31896b9206240184bcc828ef2f2c",
+        "scripts/check_syslog_loopback.py": "eb436d987c836a859865866c2f45bed9b6b20fe288e7d693e0a168ff17b0fd88",
+        "scripts/check_t07.py": "189cf688a6da53b09341e2d3292e1437af4c96b75ae4d11ff2777281fd560ca0",
+        "scripts/cleanup_auth_sessions.py": "2b080e01e0babdcbfb7ca125d7a44cdd4c07b8ad15aeeeb3695d5e542f728138",
+        "scripts/diagnose_auth_contention.py": "fc3e074f4d5755bc0f035245732795bf1cf276a1a059cafa26abe02efc1991ef",
+        "scripts/diagnose_auth_latency.py": "09551d6a45f1fb1411b3094410cf302ec155709c5505c47ead19f03ec2927cd1",
+        "scripts/probe_icmp.py": "5a8b94820e92652ea34709dd179cee06844762dbf141352a695ec19cbcfa0dd9",
+        "scripts/probe_snmp.py": "cf9557e35b9f17e17a0d7e5eaddf447d45a5b575dc017a5650f1bf2c34091dce",
+        "scripts/receive_syslog.py": "77d5e9b7b62d6a8270aaf5c5937d0ea928542f37520b9621e9a80a01c2a45ead",
+        "src/network_monitoring/__init__.py": "e5ae37376dc2422c80a845da8caea386692b5cce299179a75f8d60730587a852",
+        "src/network_monitoring/application/__init__.py": "77c7e037554d1eebe8deaf120d9fa29892529276939c5d849f0e0f7980b92654",
+        "src/network_monitoring/application/auth.py": "6d4c5276701488007f28aaf1673a8f76335d4b7171a12bfe30412fbd211a9fed",
+        "src/network_monitoring/application/auth_ports.py": "545e14389698530b41685bf31d97cc550e1b1865e3fa8c80e37d66b377ef5c5d",
+        "src/network_monitoring/application/icmp.py": "c8e8ea45e2eb642fb6e471152c7bca3c344561fa0dcb90d8ac0d88378a3307d3",
+        "src/network_monitoring/application/login_admission.py": "cd87e623f1e6de6222aa132e2a7559100dc10ad897d42d8c92b02275baaee889",
+        "src/network_monitoring/application/security.py": "6d64c7d117c590076b0d888d2df900937f710f908a8746724868221f3818810a",
+        "src/network_monitoring/application/snmp.py": "5051c04a44a24d71f83b645169837a55db1fef2a16bc33399fa3784de4dd4fc6",
+        "src/network_monitoring/application/syslog.py": "9360379a773f57d7c78aa972b3eed3d534634f6095df4f20e96fe9e980060eab",
+        "src/network_monitoring/domain/__init__.py": "36f06ccc053c73ade57a11dc7e2b139d09a40037ac15d3ab9555fd18cbbcd4b7",
+        "src/network_monitoring/domain/permissions.py": "17e60c5e026a9c6d55458b893de4455971522cac66d76d0534062d037f11b440",
+        "src/network_monitoring/infrastructure/__init__.py": "c982ecace1d4c3f4b1bd494fdf4c669edf11024c3d3d551faf9d7ac99d98dac1",
+        "src/network_monitoring/infrastructure/auth/__init__.py": "cff2b813e1da56efb65633d8a5a44af001c8ba654cf81654ae222a7b11eb202d",
+        "src/network_monitoring/infrastructure/auth/adapters.py": "e77668fbecd45e74b7d70f44dc4c3ccb738d911af982ff0609761e14f7633248",
+        "src/network_monitoring/infrastructure/auth/crypto.py": "2462d35e19d642fa940dd08c6fce73312bdbad0a75f1ae0d930714247933501b",
+        "src/network_monitoring/infrastructure/auth/database_work.py": "35deb3971c7d6c7c6c1cd90c2bae8cb8ad0a8dee4414637a867cb21b5c6a1b70",
+        "src/network_monitoring/infrastructure/auth/maintenance.py": "79498f02499bf65717c03f94d294191286a4f5ad658de2148322a8bd471fd5c2",
+        "src/network_monitoring/infrastructure/auth/runtime.py": "f33a21941909f3296d20d71c6ab9e2a6dd60e9a9d575cc350fb68ed486f53347",
+        "src/network_monitoring/infrastructure/icmp.py": "11588e9d6e37a106639161677047c277763bbc480aadbf9069a36f0b2b6fad11",
+        "src/network_monitoring/infrastructure/persistence/__init__.py": "a2bfe2f60eb2392053f8de8626f9dbd413548fe45f7092fe652772c8c3bace89",
+        "src/network_monitoring/infrastructure/persistence/database.py": "04fefa9f7528a72e84689c94ce682e465d4ed8066ec02f217e6b3a51efb5cb94",
+        "src/network_monitoring/infrastructure/persistence/models.py": "f13fa2aad6386b5f6a887230d781a90acc1488e5dd18d6160a424df5e1118120",
+        "src/network_monitoring/infrastructure/persistence/sessions.py": "41beec6d1b8c64f42bc14d52f3313ba932560d4d77fba9f833fe4f2c9b915b15",
+        "src/network_monitoring/infrastructure/persistence/writer_admission.py": "1e1e1e0a5c1d3da89f35a6b3f7b2c9728544bd9c749721472a194dd37db8ab6f",
+        "src/network_monitoring/infrastructure/security/__init__.py": "a6f5f92ba8b80d77e7cc742a217ba26f2761a42daf122d97131d4e44918c2d0b",
+        "src/network_monitoring/infrastructure/security/config.py": "dd8e158518c99f485fbc98f822c65ac4e2b54bd0cb2cfba1d60e057e53f074f8",
+        "src/network_monitoring/infrastructure/security/hash_executor.py": "d5300333029b6c0c867710d58f630fd3c2e570a5445f60386d84eef332c871aa",
+        "src/network_monitoring/infrastructure/security/passwords.py": "5f9fecbdee62b38ba7e26e98e4dd359532ba84e25cfa4d69b43bcfc5e037dcdc",
+        "src/network_monitoring/infrastructure/snmp.py": "d53e5e2c34167d4274561e61195d035320bcfba85028a61b8c6117fe9be959f2",
+        "src/network_monitoring/infrastructure/snmp_worker.py": "71d474c5ec7314ddac871984fdf421511e4335fa9fab065f78a702f760ecca44",
+        "src/network_monitoring/infrastructure/sqlite_feasibility.py": "9a0eec02747e22ae5c0581b4e69ee14e14df7bfc51b539cb97e9ff14896dd26d",
+        "src/network_monitoring/infrastructure/syslog.py": "5047aa570268f716228830b33da9538d7ecf3e409e99605271194ac4975e493c",
+        "src/network_monitoring/main.py": "4de1687716e8ac01f13718aac57eae0ce3d6b252105cf594329a4adf6f6dd7bc",
+        "src/network_monitoring/presentation/__init__.py": "6d475e9a7aa0dccaabcc392a015d8b2a4c1478f94986a7d974e9bc6e541d7d1e",
+        "src/network_monitoring/presentation/auth.py": "b8459c94d2e8fbbc04abe300965a25ab90c650d70a16ae2950b86e01002997f2",
+        "src/network_monitoring/presentation/login_page.py": "effe2c3bca1d8f8dca5c599533ffcf255bf9d159060d23ee682ba2004891f271",
+        "src/network_monitoring/presentation/routes.py": "bb279494b39e3083c679b5fca389d72c774380fcda5ae5613efe8b3ce26d393c",
+        "src/network_monitoring/presentation/security.py": "2d39774c02bbe1c5cff53b0356f4cafb1aa3a7d0b5bba1eec4142ee9039b20d3",
+        "src/network_monitoring/serve.py": "527d699d78ea205df75063f90429982dff7cf93284f451985b8ac6c213d9dc20",
+        "tests/conftest.py": "e4714d7e72f7f3f2bdb561166f79f1fd185b203d5fccff2d119e10585e202274",
+        "tests/test_auth_contention_harness.py": "0d42db2de3bcf68ae835d5f24496dfd5f2faef609d74c1df62bff807073d3c36",
+        "tests/test_auth_database_work.py": "629ae0cd9b664af061748943497c21c90f28174f6cac4330be003357778ef544",
+        "tests/test_auth_services.py": "74ef804083a9891866bfc3eef6e807c9874d3c9d75efa35371750f81d77b2d95",
+        "tests/test_bootstrap_admin.py": "87a0d849f5aacf31f6f034d59be0a47251a873a729d68cdb978a2c13aede5ed1",
+        "tests/test_cleanup_auth_sessions.py": "6f6cf0cf685e9c2a3f49fdb3005d437d0b5818ae17f8a995c8c56032eb3b8549",
+        "tests/test_development_dependencies.py": "976ff959112a5df191cfbd07ba95ffb5487bb484d7c1f3e42a690052a0d00887",
+        "tests/test_http_auth.py": "b13cb13470022bab802fa1e57ce9eb32ba034f9fcf1b548d8fc931cb00fc77af",
+        "tests/test_icmp.py": "57bdd1be1e377c8cc0bd11f4181a324ec7c7e891de9877e0cc6dbc4d0b43a81a",
+        "tests/test_persistence.py": "dcddfc8a86ac5341125dae0850988a88a11ee6d1f4d04c5409352d9dfe32e70a",
+        "tests/test_security_config.py": "6c5ba0cab16af12b1f0c49e46878ea7a4479a593ed85de56857e74b71a5cec6e",
+        "tests/test_security_passwords.py": "f67fa178a94f6574438524fb375e581f4c08d314edcab93ca71f2a5a5b51495f",
+        "tests/test_security_resources.py": "64fb2b1ee79f398b8d7c3805c078614010a046a09125a1c5fefad6ea589d92b9",
+        "tests/test_session_persistence.py": "528c532af48c6de1c436b8f6dc0f53ab02657f8a8ed07ebf58034f3d9425a4db",
+        "tests/test_session_transaction_time.py": "a4e7fc6bbc5abd7f76521c2084792d1bc1e4863edd18eea0269dfb80fbfeec76",
+        "tests/test_smoke.py": "5d3f9e97dcf58b5b2f63ad5a93332f6ed220fe0c2af6b6a0a00a46fdcb8abce1",
+        "tests/test_snmp.py": "a8f28a88a13de93017ad021a6777b13f7c603c98559fc3bbea635ba9e511ce2d",
+        "tests/test_snmp_worker_result.py": "8d37ade0543a94efb45d92c72cd11b6dd2ba696a417e2b270d925c781e11eaf8",
+        "tests/test_sqlite_feasibility.py": "7f870e527c571a8faaef3abffa77a69c4a9882345d8c1005edbf7dd3a517706f",
+        "tests/test_sqlite_test_safety.py": "8c4e87656a6aedc005ff1c5c47c2181ee5da4ac569d12136fc9a861367b5918e",
+        "tests/test_syslog.py": "32e39dda701d1c638654f3ebb7592772d3e26ec8dcdf6523ddfe98e1e99ca517",
+        "tests/test_syslog_loopback_harness.py": "6e1ae2a670945efbf949071b9a27a31d616ccfcc0f6d1995e78a06faa898337c",
+        "tests/test_writer_admission.py": "c57f5c4b4c0fa412bad57bb76415d7b82ff395c34126abe593ecfdb0278457c8"
+      },
+      "environment": {
+        "python": "3.14.8",
+        "sqlite": "3.54.0",
+        "platform": "Linux-7.2.9-arch1-1-x86_64-with-glibc2.44",
+        "cpu_logical": 2,
+        "load_driver": {
+          "package": "httpx2",
+          "version": "2.16.0",
+          "http1": true,
+          "http2": false,
+          "retries": 0,
+          "follow_redirects": false,
+          "trust_env": false,
+          "connections_per_client": 1,
+          "request_deadline_s": 6,
+          "run_deadline_s": 120
+        },
+        "versions": {
+          "uvicorn": "0.54.0",
+          "httpcore2": "2.16.0",
+          "anyio": "4.15.1",
+          "h11": "0.16.0",
+          "SQLAlchemy": "2.0.55",
+          "alembic": "1.20.1",
+          "argon2-cffi": "25.1.0"
+        },
+        "temp_filesystem": "local platform temporary directory; disposable SQLite file per run",
+        "hardware": {
+          "cpu": [
+            "model name\t: 13th Gen Intel(R) Core(TM) i7-13650HX"
+          ],
+          "memory": [
+            "MemTotal:        7532284 kB",
+            "MemAvailable:    5711784 kB",
+            "SwapTotal:       3765756 kB"
+          ],
+          "storage": [
+            {
+              "device": "sr0",
+              "rotational": "0",
+              "model": "VMware IDE CDR10"
+            },
+            {
+              "device": "sda",
+              "rotational": "1",
+              "model": "VMware Virtual S"
+            },
+            {
+              "device": "zram0",
+              "rotational": "0",
+              "model": "not exposed"
+            }
+          ]
+        }
+      },
+      "experiment": {
+        "profile": "A",
+        "concurrency": 1,
+        "repetition": 1,
+        "started_utc": "2026-10-23T23:02:09.824041+00:00",
+        "forced_lock": true,
+        "server_ready": {
+          "threads": {
+            "other": 2
+          },
+          "db_reservations": 0,
+          "db_capacity": 32,
+          "db_worker_limit": 32,
+          "cpu_s": 0.570202791,
+          "memory": {
+            "peak_rss_bytes": 162279424
+          },
+          "hash_reservations": 0,
+          "pool": "NullPool"
+        },
+        "warmup_successes": 100,
+        "activity_reset": "forward-only P2 touch at one UTC instant after warmup",
+        "server_before": {
+          "threads": {
+            "other": 2,
+            "db": 2
+          },
+          "db_reservations": 0,
+          "db_capacity": 32,
+          "db_worker_limit": 32,
+          "cpu_s": 1.17371779,
+          "memory": {
+            "peak_rss_bytes": 162279424
+          },
+          "hash_reservations": 0,
+          "pool": "NullPool"
+        },
+        "forced_response": {
+          "latency_ms": 5087.229608998314,
+          "status": 503,
+          "category": "generic_503"
+        },
+        "recovery_response": {
+          "latency_ms": 49.36721500052954,
+          "status": 200,
+          "identity_correct": true
+        },
+        "activity_before_lock": [
+          {
+            "session_index": 0,
+            "user_id": 1,
+            "created_at_us": 1792796530137379,
+            "last_seen_at_us": 1792796535793381,
+            "absolute_expires_at_us": 1792839730137379,
+            "revoked_at_us": null
+          }
+        ],
+        "activity_after_recovery": [
+          {
+            "session_index": 0,
+            "user_id": 1,
+            "created_at_us": 1792796530137379,
+            "last_seen_at_us": 1792796540894061,
+            "absolute_expires_at_us": 1792839730137379,
+            "revoked_at_us": null
+          }
+        ],
+        "server_after": {
+          "native_connections": 3,
+          "sqlite_busy_locked": 1,
+          "threads": {
+            "other": 2,
+            "db": 2
+          },
+          "db_reservations": 0,
+          "db_capacity": 32,
+          "db_worker_limit": 32,
+          "cpu_s": 1.222370608,
+          "memory": {
+            "peak_rss_bytes": 162279424
+          },
+          "hash_reservations": 0,
+          "pool": "NullPool"
+        },
+        "shutdown": {
+          "stopped": true,
+          "db_reservations": 0,
+          "db_closed": true,
+          "hash_closed": true
+        },
+        "database": {
+          "before": [
+            {
+              "session_index": 0,
+              "user_id": 1,
+              "created_at_us": 1792796530137379,
+              "last_seen_at_us": 1792796535793381,
+              "absolute_expires_at_us": 1792839730137379,
+              "revoked_at_us": null
+            }
+          ],
+          "after": [
+            {
+              "session_index": 0,
+              "user_id": 1,
+              "created_at_us": 1792796530137379,
+              "last_seen_at_us": 1792796540894061,
+              "absolute_expires_at_us": 1792839730137379,
+              "revoked_at_us": null
+            }
+          ],
+          "counts": {
+            "sessions": 1,
+            "users": 2,
+            "roles": 2
+          },
+          "invariants_ok": true,
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": 0,
+          "pragmas": {
+            "journal_mode": "delete",
+            "synchronous": 2,
+            "foreign_keys": 1,
+            "busy_timeout": 5000
+          }
+        },
+        "passed": true,
+        "fixture_disposed": true
+      },
+      "source_unchanged": true,
+      "finished_utc": "2026-10-23T23:02:21.219459+00:00"
+    }
+  },
+  "focused_verification": {
+    "windows": {
+      "started_utc": "2026-10-23T23:04:47.120169+00:00",
+      "source_manifest": {
+        ".env.example": "847ba54b8236030d6eb67f22917591a8b8dacdad14ebb21f601509e7eef77b67",
+        ".gitignore": "cdfb4c7b4f16094a49a78c7f4c6a4bcbe2cfbb726956f2a0c0f40aa95e38c6b5",
+        ".python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+        "README.md": "35fd28572a82c26490b51cb511be4e9e513cca7fae954e36c2adec21549d9d95",
+        "alembic.ini": "dbe0dc9e40cb0cc3ab64c9f3f8375e52035e427f53504d66fddd6a4d111da301",
+        "docs/Gate-A-conditional-decision.md": "e631f7e32ab5e1ed7e97d961993dc72add43c2b1e9375798297b835302bea6d7",
+        "docs/T02-environment.md": "dd95b8250dc89df191004930f97635e6678a21cec75fdd5d201a0f7db7c866e7",
+        "docs/T03-icmp-feasibility.md": "8a7b7de69c1126bdb82fd74bdb2324395238cef5a76f9a4767f3a982d98e8797",
+        "docs/T04-snmp-feasibility.md": "81176bed1c9bcfb2c9b6085a75c210fe29ce92797a8926c8e62e393bd9dee349",
+        "docs/T05-syslog-feasibility.md": "778bc29e24d02ce8a42697ae019cd020e9d1f1ffb1adbaf4a1ae09137f93138c",
+        "docs/T06-sqlite-concurrency.md": "4a60c37d6fa01d454f85ae5032b501083109f7a3d0ce15f21eaccf1a22bc1967",
+        "docs/T06-sqlite-results.json": "0bd6932b6b63b28fe12bfce289f69ed752c840e81537b6b3f59d6543eca22515",
+        "docs/T07-data-model-migrations.md": "043f6f8b433139f11254376be2ee96e4ea3ee0b2310d64f1550c5ab28d53a752",
+        "docs/T08-P1-arch-proxy-regression.json": "f7e541ec763b62d946861ef5ffff03b6128ec62add07b6ec2e8809ac9627aacc",
+        "docs/T08-P1-arch-verification.json": "016f4d609282cefef72b4731d8ecfd039c5a51a2e1abac1b9a733d24ac89adb3",
+        "docs/T08-P1-argon2-windows.json": "1f88747f4f4eb0e1d302c519d11da2b5453a2abf5ada95b0d94fe61d3076bcc7",
+        "docs/T08-P1-password-security.md": "af40a22686334cf96beef395e466e28942b419a55cffa826b6fbb814220be542",
+        "docs/T08-P1-windows-resource-evidence.json": "f3f836f9e16e698f3a720031adbbad50c70d242a18e35b8650d0545292f96c16",
+        "docs/T08-P2-session-persistence.md": "f7920ba12dc1e04ecdcf0bf490846e9524c321bf055ebbde18399d868670512d",
+        "docs/T08-P2-verification.json": "961913deac89c743bcf16671b19d4cfd26c9ff91f1cb0f0452f560983b6ec3de",
+        "docs/T08-P3-authentication-services.md": "97172a4362c9eb7c577d42563c316861561dbe4251cc6c5910f90a9eb5c320e9",
+        "docs/T08-P3-verification.json": "ddab7064255926e2c79cd4c4750cc4566e118a95fadf1f30102a1357939bce0c",
+        "docs/T08-P4-http-auth-integration.md": "268b2477d264271c5ff9cb7ca474ff7915010444e0ad8c9dabc7f3549845fb85",
+        "docs/T08-P4-verification.json": "937682ad99894250bd91c0171358a487e5e1d54fe59120b8266d650e4800175d",
+        "docs/T08-P5-bootstrap-cleanup.md": "2585b03e0cb95683e8275d05b349c4a62f663ea609ccd983ef273e7741b2b98f",
+        "docs/T08-P5-verification.json": "a18d61f84592e626634e6fbf4cf5799b3eac6b588d3a1668bdceba1794a8d64e",
+        "docs/T08-security-design-and-plan.md": "edf22d23b867e47507b0ac9043abeae5262a8e62a32c054df1488f88c343e1a8",
+        "migrations/env.py": "06b05ed58db041d1ec9a3433e4694cc48f383c649935f42aed195f0760b1f1a2",
+        "migrations/script.py.mako": "3abe04d7f732c935cbb3393d34ceb0385ad4da5d1910728f4464a30febe1a3ec",
+        "migrations/versions/0001_initial_t07_persistence_schema.py": "dc1b284e010d931689b8b1600fdb7723a31e9a25a1bb43a9770819f51973981b",
+        "migrations/versions/0002_auth_sessions.py": "69f5a95c4796ece3889241f7f9b6018ee7b689d01db89d568e5b38f8630cae67",
+        "pyproject.toml": "2dd87007e4f9bd9704ef18c5d8e6031bf788bfcf82b3ac70166102a91ae149e4",
+        "requirements-dev.lock": "fc08b4d149012ae5e2398575033e2b19091cff3a19ab99cc332bc26a2a250168",
+        "scripts/benchmark_argon2.py": "9646ca42513cb10d37a93c24ad44c7ffbbc762e9ec54306c30874f3f6f5db972",
+        "scripts/bootstrap_admin.py": "05443350f1c932b6bf76a0af16a633ecc6964fde6191e7297b2c747b1115aca3",
+        "scripts/check_auth_contention.py": "3c5e2f9d904bb1e2ed74e1fe5d1e5b585c1fad2c1cfb2ca839c5b08b27cea26f",
+        "scripts/check_dev_dependencies.py": "b9e533b53dc5cf0db87acd1ead8b80a04e2228ecf7e14e5e09cd50ad56756bd1",
+        "scripts/check_sqlite_concurrency.py": "882f3032eb3ad821caaaff8e69f78f1dad2dce4f4aadc2efcec95aa3a22c79e8",
+        "scripts/check_startup.py": "2a225fed04cef5210fed0d294901bc3c2eca31896b9206240184bcc828ef2f2c",
+        "scripts/check_syslog_loopback.py": "eb436d987c836a859865866c2f45bed9b6b20fe288e7d693e0a168ff17b0fd88",
+        "scripts/check_t07.py": "189cf688a6da53b09341e2d3292e1437af4c96b75ae4d11ff2777281fd560ca0",
+        "scripts/cleanup_auth_sessions.py": "2b080e01e0babdcbfb7ca125d7a44cdd4c07b8ad15aeeeb3695d5e542f728138",
+        "scripts/probe_icmp.py": "5a8b94820e92652ea34709dd179cee06844762dbf141352a695ec19cbcfa0dd9",
+        "scripts/probe_snmp.py": "cf9557e35b9f17e17a0d7e5eaddf447d45a5b575dc017a5650f1bf2c34091dce",
+        "scripts/receive_syslog.py": "77d5e9b7b62d6a8270aaf5c5937d0ea928542f37520b9621e9a80a01c2a45ead",
+        "src/network_monitoring/__init__.py": "e5ae37376dc2422c80a845da8caea386692b5cce299179a75f8d60730587a852",
+        "src/network_monitoring/application/__init__.py": "77c7e037554d1eebe8deaf120d9fa29892529276939c5d849f0e0f7980b92654",
+        "src/network_monitoring/application/auth.py": "6d4c5276701488007f28aaf1673a8f76335d4b7171a12bfe30412fbd211a9fed",
+        "src/network_monitoring/application/auth_ports.py": "545e14389698530b41685bf31d97cc550e1b1865e3fa8c80e37d66b377ef5c5d",
+        "src/network_monitoring/application/icmp.py": "c8e8ea45e2eb642fb6e471152c7bca3c344561fa0dcb90d8ac0d88378a3307d3",
+        "src/network_monitoring/application/login_admission.py": "cd87e623f1e6de6222aa132e2a7559100dc10ad897d42d8c92b02275baaee889",
+        "src/network_monitoring/application/security.py": "6d64c7d117c590076b0d888d2df900937f710f908a8746724868221f3818810a",
+        "src/network_monitoring/application/snmp.py": "5051c04a44a24d71f83b645169837a55db1fef2a16bc33399fa3784de4dd4fc6",
+        "src/network_monitoring/application/syslog.py": "9360379a773f57d7c78aa972b3eed3d534634f6095df4f20e96fe9e980060eab",
+        "src/network_monitoring/domain/__init__.py": "36f06ccc053c73ade57a11dc7e2b139d09a40037ac15d3ab9555fd18cbbcd4b7",
+        "src/network_monitoring/domain/permissions.py": "17e60c5e026a9c6d55458b893de4455971522cac66d76d0534062d037f11b440",
+        "src/network_monitoring/infrastructure/__init__.py": "c982ecace1d4c3f4b1bd494fdf4c669edf11024c3d3d551faf9d7ac99d98dac1",
+        "src/network_monitoring/infrastructure/auth/__init__.py": "cff2b813e1da56efb65633d8a5a44af001c8ba654cf81654ae222a7b11eb202d",
+        "src/network_monitoring/infrastructure/auth/adapters.py": "e77668fbecd45e74b7d70f44dc4c3ccb738d911af982ff0609761e14f7633248",
+        "src/network_monitoring/infrastructure/auth/crypto.py": "2462d35e19d642fa940dd08c6fce73312bdbad0a75f1ae0d930714247933501b",
+        "src/network_monitoring/infrastructure/auth/database_work.py": "35deb3971c7d6c7c6c1cd90c2bae8cb8ad0a8dee4414637a867cb21b5c6a1b70",
+        "src/network_monitoring/infrastructure/auth/maintenance.py": "79498f02499bf65717c03f94d294191286a4f5ad658de2148322a8bd471fd5c2",
+        "src/network_monitoring/infrastructure/auth/runtime.py": "f33a21941909f3296d20d71c6ab9e2a6dd60e9a9d575cc350fb68ed486f53347",
+        "src/network_monitoring/infrastructure/icmp.py": "11588e9d6e37a106639161677047c277763bbc480aadbf9069a36f0b2b6fad11",
+        "src/network_monitoring/infrastructure/persistence/__init__.py": "a2bfe2f60eb2392053f8de8626f9dbd413548fe45f7092fe652772c8c3bace89",
+        "src/network_monitoring/infrastructure/persistence/database.py": "04fefa9f7528a72e84689c94ce682e465d4ed8066ec02f217e6b3a51efb5cb94",
+        "src/network_monitoring/infrastructure/persistence/models.py": "f13fa2aad6386b5f6a887230d781a90acc1488e5dd18d6160a424df5e1118120",
+        "src/network_monitoring/infrastructure/persistence/sessions.py": "41beec6d1b8c64f42bc14d52f3313ba932560d4d77fba9f833fe4f2c9b915b15",
+        "src/network_monitoring/infrastructure/persistence/writer_admission.py": "1e1e1e0a5c1d3da89f35a6b3f7b2c9728544bd9c749721472a194dd37db8ab6f",
+        "src/network_monitoring/infrastructure/security/__init__.py": "a6f5f92ba8b80d77e7cc742a217ba26f2761a42daf122d97131d4e44918c2d0b",
+        "src/network_monitoring/infrastructure/security/config.py": "dd8e158518c99f485fbc98f822c65ac4e2b54bd0cb2cfba1d60e057e53f074f8",
+        "src/network_monitoring/infrastructure/security/hash_executor.py": "d5300333029b6c0c867710d58f630fd3c2e570a5445f60386d84eef332c871aa",
+        "src/network_monitoring/infrastructure/security/passwords.py": "5f9fecbdee62b38ba7e26e98e4dd359532ba84e25cfa4d69b43bcfc5e037dcdc",
+        "src/network_monitoring/infrastructure/snmp.py": "d53e5e2c34167d4274561e61195d035320bcfba85028a61b8c6117fe9be959f2",
+        "src/network_monitoring/infrastructure/snmp_worker.py": "71d474c5ec7314ddac871984fdf421511e4335fa9fab065f78a702f760ecca44",
+        "src/network_monitoring/infrastructure/sqlite_feasibility.py": "9a0eec02747e22ae5c0581b4e69ee14e14df7bfc51b539cb97e9ff14896dd26d",
+        "src/network_monitoring/infrastructure/syslog.py": "5047aa570268f716228830b33da9538d7ecf3e409e99605271194ac4975e493c",
+        "src/network_monitoring/main.py": "4de1687716e8ac01f13718aac57eae0ce3d6b252105cf594329a4adf6f6dd7bc",
+        "src/network_monitoring/presentation/__init__.py": "6d475e9a7aa0dccaabcc392a015d8b2a4c1478f94986a7d974e9bc6e541d7d1e",
+        "src/network_monitoring/presentation/auth.py": "b8459c94d2e8fbbc04abe300965a25ab90c650d70a16ae2950b86e01002997f2",
+        "src/network_monitoring/presentation/login_page.py": "effe2c3bca1d8f8dca5c599533ffcf255bf9d159060d23ee682ba2004891f271",
+        "src/network_monitoring/presentation/routes.py": "bb279494b39e3083c679b5fca389d72c774380fcda5ae5613efe8b3ce26d393c",
+        "src/network_monitoring/presentation/security.py": "2d39774c02bbe1c5cff53b0356f4cafb1aa3a7d0b5bba1eec4142ee9039b20d3",
+        "src/network_monitoring/serve.py": "527d699d78ea205df75063f90429982dff7cf93284f451985b8ac6c213d9dc20",
+        "tests/conftest.py": "e4714d7e72f7f3f2bdb561166f79f1fd185b203d5fccff2d119e10585e202274",
+        "tests/test_auth_contention_harness.py": "0d42db2de3bcf68ae835d5f24496dfd5f2faef609d74c1df62bff807073d3c36",
+        "tests/test_auth_database_work.py": "629ae0cd9b664af061748943497c21c90f28174f6cac4330be003357778ef544",
+        "tests/test_auth_services.py": "74ef804083a9891866bfc3eef6e807c9874d3c9d75efa35371750f81d77b2d95",
+        "tests/test_bootstrap_admin.py": "87a0d849f5aacf31f6f034d59be0a47251a873a729d68cdb978a2c13aede5ed1",
+        "tests/test_cleanup_auth_sessions.py": "6f6cf0cf685e9c2a3f49fdb3005d437d0b5818ae17f8a995c8c56032eb3b8549",
+        "tests/test_development_dependencies.py": "976ff959112a5df191cfbd07ba95ffb5487bb484d7c1f3e42a690052a0d00887",
+        "tests/test_http_auth.py": "b13cb13470022bab802fa1e57ce9eb32ba034f9fcf1b548d8fc931cb00fc77af",
+        "tests/test_icmp.py": "57bdd1be1e377c8cc0bd11f4181a324ec7c7e891de9877e0cc6dbc4d0b43a81a",
+        "tests/test_persistence.py": "dcddfc8a86ac5341125dae0850988a88a11ee6d1f4d04c5409352d9dfe32e70a",
+        "tests/test_security_config.py": "6c5ba0cab16af12b1f0c49e46878ea7a4479a593ed85de56857e74b71a5cec6e",
+        "tests/test_security_passwords.py": "f67fa178a94f6574438524fb375e581f4c08d314edcab93ca71f2a5a5b51495f",
+        "tests/test_security_resources.py": "64fb2b1ee79f398b8d7c3805c078614010a046a09125a1c5fefad6ea589d92b9",
+        "tests/test_session_persistence.py": "528c532af48c6de1c436b8f6dc0f53ab02657f8a8ed07ebf58034f3d9425a4db",
+        "tests/test_session_transaction_time.py": "a4e7fc6bbc5abd7f76521c2084792d1bc1e4863edd18eea0269dfb80fbfeec76",
+        "tests/test_smoke.py": "5d3f9e97dcf58b5b2f63ad5a93332f6ed220fe0c2af6b6a0a00a46fdcb8abce1",
+        "tests/test_snmp.py": "a8f28a88a13de93017ad021a6777b13f7c603c98559fc3bbea635ba9e511ce2d",
+        "tests/test_snmp_worker_result.py": "8d37ade0543a94efb45d92c72cd11b6dd2ba696a417e2b270d925c781e11eaf8",
+        "tests/test_sqlite_feasibility.py": "7f870e527c571a8faaef3abffa77a69c4a9882345d8c1005edbf7dd3a517706f",
+        "tests/test_sqlite_test_safety.py": "8c4e87656a6aedc005ff1c5c47c2181ee5da4ac569d12136fc9a861367b5918e",
+        "tests/test_syslog.py": "32e39dda701d1c638654f3ebb7592772d3e26ec8dcdf6523ddfe98e1e99ca517",
+        "tests/test_syslog_loopback_harness.py": "6e1ae2a670945efbf949071b9a27a31d616ccfcc0f6d1995e78a06faa898337c",
+        "tests/test_writer_admission.py": "c57f5c4b4c0fa412bad57bb76415d7b82ff395c34126abe593ecfdb0278457c8"
+      },
+      "python": "3.14.3",
+      "sqlite": "3.50.4",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "outer_command_deadline_s": 120,
+      "commands": [
+        {
+          "name": "writer-transaction-harness",
+          "args": [
+            "C:\\Users\\ASUS\\Documents\\ChatGPT\\netwoek-monitoring\\.venv-t08-p1\\Scripts\\python.exe",
+            "-W",
+            "error",
+            "-m",
+            "pytest",
+            "tests/test_writer_admission.py",
+            "tests/test_session_transaction_time.py",
+            "tests/test_auth_contention_harness.py",
+            "-W",
+            "error",
+            "-q"
+          ],
+          "exit": 0,
+          "elapsed_s": 2.8520723999999973,
+          "output": "...................................................                      [100%]\n51 passed in 2.17s\n"
+        },
+        {
+          "name": "real-startup-health-shutdown",
+          "args": [
+            "C:\\Users\\ASUS\\Documents\\ChatGPT\\netwoek-monitoring\\.venv-t08-p1\\Scripts\\python.exe",
+            "-W",
+            "error",
+            "scripts/check_startup.py"
+          ],
+          "exit": 0,
+          "elapsed_s": 1.8740931000002092,
+          "output": "PASS: Uvicorn startup; GET /health -> 200 {\"status\": \"ok\"}\n"
+        }
+      ],
+      "source_unchanged": true,
+      "finished_utc": "2026-10-23T23:04:51.894296+00:00"
+    },
+    "arch": {
+      "started_utc": "2026-10-23T23:05:35.657272+00:00",
+      "source_manifest": {
+        ".env.example": "847ba54b8236030d6eb67f22917591a8b8dacdad14ebb21f601509e7eef77b67",
+        ".gitignore": "cdfb4c7b4f16094a49a78c7f4c6a4bcbe2cfbb726956f2a0c0f40aa95e38c6b5",
+        ".python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+        "README.md": "35fd28572a82c26490b51cb511be4e9e513cca7fae954e36c2adec21549d9d95",
+        "alembic.ini": "dbe0dc9e40cb0cc3ab64c9f3f8375e52035e427f53504d66fddd6a4d111da301",
+        "docs/Gate-A-conditional-decision.md": "e631f7e32ab5e1ed7e97d961993dc72add43c2b1e9375798297b835302bea6d7",
+        "docs/T02-environment.md": "dd95b8250dc89df191004930f97635e6678a21cec75fdd5d201a0f7db7c866e7",
+        "docs/T03-icmp-feasibility.md": "8a7b7de69c1126bdb82fd74bdb2324395238cef5a76f9a4767f3a982d98e8797",
+        "docs/T04-snmp-feasibility.md": "81176bed1c9bcfb2c9b6085a75c210fe29ce92797a8926c8e62e393bd9dee349",
+        "docs/T05-syslog-feasibility.md": "778bc29e24d02ce8a42697ae019cd020e9d1f1ffb1adbaf4a1ae09137f93138c",
+        "docs/T06-sqlite-concurrency.md": "4a60c37d6fa01d454f85ae5032b501083109f7a3d0ce15f21eaccf1a22bc1967",
+        "docs/T06-sqlite-results.json": "0bd6932b6b63b28fe12bfce289f69ed752c840e81537b6b3f59d6543eca22515",
+        "docs/T07-data-model-migrations.md": "043f6f8b433139f11254376be2ee96e4ea3ee0b2310d64f1550c5ab28d53a752",
+        "docs/T08-P1-arch-proxy-regression.json": "f7e541ec763b62d946861ef5ffff03b6128ec62add07b6ec2e8809ac9627aacc",
+        "docs/T08-P1-arch-verification.json": "016f4d609282cefef72b4731d8ecfd039c5a51a2e1abac1b9a733d24ac89adb3",
+        "docs/T08-P1-argon2-windows.json": "1f88747f4f4eb0e1d302c519d11da2b5453a2abf5ada95b0d94fe61d3076bcc7",
+        "docs/T08-P1-password-security.md": "af40a22686334cf96beef395e466e28942b419a55cffa826b6fbb814220be542",
+        "docs/T08-P1-windows-resource-evidence.json": "f3f836f9e16e698f3a720031adbbad50c70d242a18e35b8650d0545292f96c16",
+        "docs/T08-P2-session-persistence.md": "f7920ba12dc1e04ecdcf0bf490846e9524c321bf055ebbde18399d868670512d",
+        "docs/T08-P2-verification.json": "961913deac89c743bcf16671b19d4cfd26c9ff91f1cb0f0452f560983b6ec3de",
+        "docs/T08-P3-authentication-services.md": "97172a4362c9eb7c577d42563c316861561dbe4251cc6c5910f90a9eb5c320e9",
+        "docs/T08-P3-verification.json": "ddab7064255926e2c79cd4c4750cc4566e118a95fadf1f30102a1357939bce0c",
+        "docs/T08-P4-http-auth-integration.md": "268b2477d264271c5ff9cb7ca474ff7915010444e0ad8c9dabc7f3549845fb85",
+        "docs/T08-P4-verification.json": "937682ad99894250bd91c0171358a487e5e1d54fe59120b8266d650e4800175d",
+        "docs/T08-P5-bootstrap-cleanup.md": "2585b03e0cb95683e8275d05b349c4a62f663ea609ccd983ef273e7741b2b98f",
+        "docs/T08-P5-verification.json": "a18d61f84592e626634e6fbf4cf5799b3eac6b588d3a1668bdceba1794a8d64e",
+        "docs/T08-security-design-and-plan.md": "edf22d23b867e47507b0ac9043abeae5262a8e62a32c054df1488f88c343e1a8",
+        "migrations/env.py": "06b05ed58db041d1ec9a3433e4694cc48f383c649935f42aed195f0760b1f1a2",
+        "migrations/script.py.mako": "3abe04d7f732c935cbb3393d34ceb0385ad4da5d1910728f4464a30febe1a3ec",
+        "migrations/versions/0001_initial_t07_persistence_schema.py": "dc1b284e010d931689b8b1600fdb7723a31e9a25a1bb43a9770819f51973981b",
+        "migrations/versions/0002_auth_sessions.py": "69f5a95c4796ece3889241f7f9b6018ee7b689d01db89d568e5b38f8630cae67",
+        "pyproject.toml": "2dd87007e4f9bd9704ef18c5d8e6031bf788bfcf82b3ac70166102a91ae149e4",
+        "requirements-dev.lock": "fc08b4d149012ae5e2398575033e2b19091cff3a19ab99cc332bc26a2a250168",
+        "scripts/benchmark_argon2.py": "9646ca42513cb10d37a93c24ad44c7ffbbc762e9ec54306c30874f3f6f5db972",
+        "scripts/bootstrap_admin.py": "05443350f1c932b6bf76a0af16a633ecc6964fde6191e7297b2c747b1115aca3",
+        "scripts/check_auth_contention.py": "3c5e2f9d904bb1e2ed74e1fe5d1e5b585c1fad2c1cfb2ca839c5b08b27cea26f",
+        "scripts/check_dev_dependencies.py": "b9e533b53dc5cf0db87acd1ead8b80a04e2228ecf7e14e5e09cd50ad56756bd1",
+        "scripts/check_sqlite_concurrency.py": "882f3032eb3ad821caaaff8e69f78f1dad2dce4f4aadc2efcec95aa3a22c79e8",
+        "scripts/check_startup.py": "2a225fed04cef5210fed0d294901bc3c2eca31896b9206240184bcc828ef2f2c",
+        "scripts/check_syslog_loopback.py": "eb436d987c836a859865866c2f45bed9b6b20fe288e7d693e0a168ff17b0fd88",
+        "scripts/check_t07.py": "189cf688a6da53b09341e2d3292e1437af4c96b75ae4d11ff2777281fd560ca0",
+        "scripts/cleanup_auth_sessions.py": "2b080e01e0babdcbfb7ca125d7a44cdd4c07b8ad15aeeeb3695d5e542f728138",
+        "scripts/probe_icmp.py": "5a8b94820e92652ea34709dd179cee06844762dbf141352a695ec19cbcfa0dd9",
+        "scripts/probe_snmp.py": "cf9557e35b9f17e17a0d7e5eaddf447d45a5b575dc017a5650f1bf2c34091dce",
+        "scripts/receive_syslog.py": "77d5e9b7b62d6a8270aaf5c5937d0ea928542f37520b9621e9a80a01c2a45ead",
+        "src/network_monitoring/__init__.py": "e5ae37376dc2422c80a845da8caea386692b5cce299179a75f8d60730587a852",
+        "src/network_monitoring/application/__init__.py": "77c7e037554d1eebe8deaf120d9fa29892529276939c5d849f0e0f7980b92654",
+        "src/network_monitoring/application/auth.py": "6d4c5276701488007f28aaf1673a8f76335d4b7171a12bfe30412fbd211a9fed",
+        "src/network_monitoring/application/auth_ports.py": "545e14389698530b41685bf31d97cc550e1b1865e3fa8c80e37d66b377ef5c5d",
+        "src/network_monitoring/application/icmp.py": "c8e8ea45e2eb642fb6e471152c7bca3c344561fa0dcb90d8ac0d88378a3307d3",
+        "src/network_monitoring/application/login_admission.py": "cd87e623f1e6de6222aa132e2a7559100dc10ad897d42d8c92b02275baaee889",
+        "src/network_monitoring/application/security.py": "6d64c7d117c590076b0d888d2df900937f710f908a8746724868221f3818810a",
+        "src/network_monitoring/application/snmp.py": "5051c04a44a24d71f83b645169837a55db1fef2a16bc33399fa3784de4dd4fc6",
+        "src/network_monitoring/application/syslog.py": "9360379a773f57d7c78aa972b3eed3d534634f6095df4f20e96fe9e980060eab",
+        "src/network_monitoring/domain/__init__.py": "36f06ccc053c73ade57a11dc7e2b139d09a40037ac15d3ab9555fd18cbbcd4b7",
+        "src/network_monitoring/domain/permissions.py": "17e60c5e026a9c6d55458b893de4455971522cac66d76d0534062d037f11b440",
+        "src/network_monitoring/infrastructure/__init__.py": "c982ecace1d4c3f4b1bd494fdf4c669edf11024c3d3d551faf9d7ac99d98dac1",
+        "src/network_monitoring/infrastructure/auth/__init__.py": "cff2b813e1da56efb65633d8a5a44af001c8ba654cf81654ae222a7b11eb202d",
+        "src/network_monitoring/infrastructure/auth/adapters.py": "e77668fbecd45e74b7d70f44dc4c3ccb738d911af982ff0609761e14f7633248",
+        "src/network_monitoring/infrastructure/auth/crypto.py": "2462d35e19d642fa940dd08c6fce73312bdbad0a75f1ae0d930714247933501b",
+        "src/network_monitoring/infrastructure/auth/database_work.py": "35deb3971c7d6c7c6c1cd90c2bae8cb8ad0a8dee4414637a867cb21b5c6a1b70",
+        "src/network_monitoring/infrastructure/auth/maintenance.py": "79498f02499bf65717c03f94d294191286a4f5ad658de2148322a8bd471fd5c2",
+        "src/network_monitoring/infrastructure/auth/runtime.py": "f33a21941909f3296d20d71c6ab9e2a6dd60e9a9d575cc350fb68ed486f53347",
+        "src/network_monitoring/infrastructure/icmp.py": "11588e9d6e37a106639161677047c277763bbc480aadbf9069a36f0b2b6fad11",
+        "src/network_monitoring/infrastructure/persistence/__init__.py": "a2bfe2f60eb2392053f8de8626f9dbd413548fe45f7092fe652772c8c3bace89",
+        "src/network_monitoring/infrastructure/persistence/database.py": "04fefa9f7528a72e84689c94ce682e465d4ed8066ec02f217e6b3a51efb5cb94",
+        "src/network_monitoring/infrastructure/persistence/models.py": "f13fa2aad6386b5f6a887230d781a90acc1488e5dd18d6160a424df5e1118120",
+        "src/network_monitoring/infrastructure/persistence/sessions.py": "41beec6d1b8c64f42bc14d52f3313ba932560d4d77fba9f833fe4f2c9b915b15",
+        "src/network_monitoring/infrastructure/persistence/writer_admission.py": "1e1e1e0a5c1d3da89f35a6b3f7b2c9728544bd9c749721472a194dd37db8ab6f",
+        "src/network_monitoring/infrastructure/security/__init__.py": "a6f5f92ba8b80d77e7cc742a217ba26f2761a42daf122d97131d4e44918c2d0b",
+        "src/network_monitoring/infrastructure/security/config.py": "dd8e158518c99f485fbc98f822c65ac4e2b54bd0cb2cfba1d60e057e53f074f8",
+        "src/network_monitoring/infrastructure/security/hash_executor.py": "d5300333029b6c0c867710d58f630fd3c2e570a5445f60386d84eef332c871aa",
+        "src/network_monitoring/infrastructure/security/passwords.py": "5f9fecbdee62b38ba7e26e98e4dd359532ba84e25cfa4d69b43bcfc5e037dcdc",
+        "src/network_monitoring/infrastructure/snmp.py": "d53e5e2c34167d4274561e61195d035320bcfba85028a61b8c6117fe9be959f2",
+        "src/network_monitoring/infrastructure/snmp_worker.py": "71d474c5ec7314ddac871984fdf421511e4335fa9fab065f78a702f760ecca44",
+        "src/network_monitoring/infrastructure/sqlite_feasibility.py": "9a0eec02747e22ae5c0581b4e69ee14e14df7bfc51b539cb97e9ff14896dd26d",
+        "src/network_monitoring/infrastructure/syslog.py": "5047aa570268f716228830b33da9538d7ecf3e409e99605271194ac4975e493c",
+        "src/network_monitoring/main.py": "4de1687716e8ac01f13718aac57eae0ce3d6b252105cf594329a4adf6f6dd7bc",
+        "src/network_monitoring/presentation/__init__.py": "6d475e9a7aa0dccaabcc392a015d8b2a4c1478f94986a7d974e9bc6e541d7d1e",
+        "src/network_monitoring/presentation/auth.py": "b8459c94d2e8fbbc04abe300965a25ab90c650d70a16ae2950b86e01002997f2",
+        "src/network_monitoring/presentation/login_page.py": "effe2c3bca1d8f8dca5c599533ffcf255bf9d159060d23ee682ba2004891f271",
+        "src/network_monitoring/presentation/routes.py": "bb279494b39e3083c679b5fca389d72c774380fcda5ae5613efe8b3ce26d393c",
+        "src/network_monitoring/presentation/security.py": "2d39774c02bbe1c5cff53b0356f4cafb1aa3a7d0b5bba1eec4142ee9039b20d3",
+        "src/network_monitoring/serve.py": "527d699d78ea205df75063f90429982dff7cf93284f451985b8ac6c213d9dc20",
+        "tests/conftest.py": "e4714d7e72f7f3f2bdb561166f79f1fd185b203d5fccff2d119e10585e202274",
+        "tests/test_auth_contention_harness.py": "0d42db2de3bcf68ae835d5f24496dfd5f2faef609d74c1df62bff807073d3c36",
+        "tests/test_auth_database_work.py": "629ae0cd9b664af061748943497c21c90f28174f6cac4330be003357778ef544",
+        "tests/test_auth_services.py": "74ef804083a9891866bfc3eef6e807c9874d3c9d75efa35371750f81d77b2d95",
+        "tests/test_bootstrap_admin.py": "87a0d849f5aacf31f6f034d59be0a47251a873a729d68cdb978a2c13aede5ed1",
+        "tests/test_cleanup_auth_sessions.py": "6f6cf0cf685e9c2a3f49fdb3005d437d0b5818ae17f8a995c8c56032eb3b8549",
+        "tests/test_development_dependencies.py": "976ff959112a5df191cfbd07ba95ffb5487bb484d7c1f3e42a690052a0d00887",
+        "tests/test_http_auth.py": "b13cb13470022bab802fa1e57ce9eb32ba034f9fcf1b548d8fc931cb00fc77af",
+        "tests/test_icmp.py": "57bdd1be1e377c8cc0bd11f4181a324ec7c7e891de9877e0cc6dbc4d0b43a81a",
+        "tests/test_persistence.py": "dcddfc8a86ac5341125dae0850988a88a11ee6d1f4d04c5409352d9dfe32e70a",
+        "tests/test_security_config.py": "6c5ba0cab16af12b1f0c49e46878ea7a4479a593ed85de56857e74b71a5cec6e",
+        "tests/test_security_passwords.py": "f67fa178a94f6574438524fb375e581f4c08d314edcab93ca71f2a5a5b51495f",
+        "tests/test_security_resources.py": "64fb2b1ee79f398b8d7c3805c078614010a046a09125a1c5fefad6ea589d92b9",
+        "tests/test_session_persistence.py": "528c532af48c6de1c436b8f6dc0f53ab02657f8a8ed07ebf58034f3d9425a4db",
+        "tests/test_session_transaction_time.py": "a4e7fc6bbc5abd7f76521c2084792d1bc1e4863edd18eea0269dfb80fbfeec76",
+        "tests/test_smoke.py": "5d3f9e97dcf58b5b2f63ad5a93332f6ed220fe0c2af6b6a0a00a46fdcb8abce1",
+        "tests/test_snmp.py": "a8f28a88a13de93017ad021a6777b13f7c603c98559fc3bbea635ba9e511ce2d",
+        "tests/test_snmp_worker_result.py": "8d37ade0543a94efb45d92c72cd11b6dd2ba696a417e2b270d925c781e11eaf8",
+        "tests/test_sqlite_feasibility.py": "7f870e527c571a8faaef3abffa77a69c4a9882345d8c1005edbf7dd3a517706f",
+        "tests/test_sqlite_test_safety.py": "8c4e87656a6aedc005ff1c5c47c2181ee5da4ac569d12136fc9a861367b5918e",
+        "tests/test_syslog.py": "32e39dda701d1c638654f3ebb7592772d3e26ec8dcdf6523ddfe98e1e99ca517",
+        "tests/test_syslog_loopback_harness.py": "6e1ae2a670945efbf949071b9a27a31d616ccfcc0f6d1995e78a06faa898337c",
+        "tests/test_writer_admission.py": "c57f5c4b4c0fa412bad57bb76415d7b82ff395c34126abe593ecfdb0278457c8"
+      },
+      "python": "3.14.8",
+      "sqlite": "3.54.0",
+      "platform": "Linux-7.2.9-arch1-1-x86_64-with-glibc2.44",
+      "outer_command_deadline_s": 120,
+      "commands": [
+        {
+          "name": "writer-transaction-harness",
+          "args": [
+            "/home/hasan/t08-p6-verify.BzAL8q1l/venv/bin/python",
+            "-W",
+            "error",
+            "-m",
+            "pytest",
+            "tests/test_writer_admission.py",
+            "tests/test_session_transaction_time.py",
+            "tests/test_auth_contention_harness.py",
+            "-W",
+            "error",
+            "-q"
+          ],
+          "exit": 0,
+          "elapsed_s": 2.2416876670031343,
+          "output": "...................................................                      [100%]\n51 passed in 1.80s\n"
+        },
+        {
+          "name": "real-startup-health-shutdown",
+          "args": [
+            "/home/hasan/t08-p6-verify.BzAL8q1l/venv/bin/python",
+            "-W",
+            "error",
+            "scripts/check_startup.py"
+          ],
+          "exit": 0,
+          "elapsed_s": 1.2989856240019435,
+          "output": "PASS: Uvicorn startup; GET /health -> 200 {\"status\": \"ok\"}\n"
+        }
+      ],
+      "source_unchanged": true,
+      "finished_utc": "2026-10-23T23:05:39.202843+00:00"
+    }
+  },
+  "prior_full_regressions": {
+    "windows": {
+      "python": "3.14.3",
+      "sqlite": "3.50.4",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "command": {
+        "name": "safe-regression",
+        "args": [
+          "C:\\Users\\ASUS\\Documents\\ChatGPT\\netwoek-monitoring\\.venv-t08-p1\\Scripts\\python.exe",
+          "-W",
+          "error",
+          "scripts/check_t07.py"
+        ],
+        "exit": 0,
+        "elapsed_s": 72.42387409999992,
+        "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.7.0\nrootdir: C:\\Users\\ASUS\\Documents\\ChatGPT\\netwoek-monitoring\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1\ncollected 976 items\n\ntests\\test_auth_contention_harness.py ................                   [  1%]\ntests\\test_auth_database_work.py ........                                [  2%]\ntests\\test_auth_services.py ............................................ [  6%]\n..............................                                           [ 10%]\ntests\\test_bootstrap_admin.py .......................................... [ 14%]\n                                                                         [ 14%]\ntests\\test_cleanup_auth_sessions.py .................................... [ 18%]\n......                                                                   [ 18%]\ntests\\test_development_dependencies.py .                                 [ 18%]\ntests\\test_http_auth.py ................................................ [ 23%]\n.............................................                            [ 28%]\ntests\\test_icmp.py ........................................              [ 32%]\ntests\\test_persistence.py .............................................. [ 37%]\n........................................................................ [ 44%]\n........................................................................ [ 51%]\n.....................................                                    [ 55%]\ntests\\test_security_config.py .......................................... [ 59%]\n.                                                                        [ 60%]\ntests\\test_security_passwords.py ....................................... [ 64%]\n.........                                                                [ 64%]\ntests\\test_security_resources.py ................                        [ 66%]\ntests\\test_session_persistence.py ...................................... [ 70%]\n........................................................................ [ 77%]\n.................                                                        [ 79%]\ntests\\test_session_transaction_time.py ....................              [ 81%]\ntests\\test_smoke.py .                                                    [ 81%]\ntests\\test_snmp.py ..................................                    [ 85%]\ntests\\test_snmp_worker_result.py ....................................... [ 89%]\n........................                                                 [ 91%]\ntests\\test_sqlite_feasibility.py s.s.ss..s.s.s.s..                       [ 93%]\ntests\\test_sqlite_test_safety.py .                                       [ 93%]\ntests\\test_syslog.py .......................................             [ 97%]\ntests\\test_syslog_loopback_harness.py .........                          [ 98%]\ntests\\test_writer_admission.py ...............                           [100%]\n\n=========================== short test summary info ===========================\nSKIPPED [6] tests\\test_sqlite_feasibility.py: WAL prohibited on SQLite 3.50.4; DELETE-only T07 regression\nSKIPPED [2] tests\\test_sqlite_feasibility.py:43: WAL prohibited on SQLite 3.50.4; DELETE-only T07 regression\n================== 968 passed, 8 skipped in 71.56s (0:01:11) ==================\n"
+      },
+      "evidence": "docs/T08-P6-fair-writer-verification.json",
+      "applicable": true,
+      "reason": "All retained runtime, dependency, migration, official harness and regression-test bytes unchanged; only two unused diagnostic scripts removed and README/security-plan documentation updated."
+    },
+    "arch": {
+      "python": "3.14.8",
+      "sqlite": "3.54.0",
+      "platform": "Linux-7.2.9-arch1-1-x86_64-with-glibc2.44",
+      "command": {
+        "name": "safe-regression",
+        "args": [
+          "/home/hasan/t08-p6-verify.BzAL8q1l/venv/bin/python",
+          "-W",
+          "error",
+          "scripts/check_t07.py"
+        ],
+        "exit": 0,
+        "elapsed_s": 66.78472176099967,
+        "output": "============================= test session starts ==============================\nplatform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0\nrootdir: /home/hasan/t08-p6-verify.BzAL8q1l/project\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1\ncollected 976 items\n\ntests/test_auth_contention_harness.py ................                   [  1%]\ntests/test_auth_database_work.py ........                                [  2%]\ntests/test_auth_services.py ............................................ [  6%]\n..............................                                           [ 10%]\ntests/test_bootstrap_admin.py .......................................... [ 14%]\n                                                                         [ 14%]\ntests/test_cleanup_auth_sessions.py .................................... [ 18%]\n......                                                                   [ 18%]\ntests/test_development_dependencies.py .                                 [ 18%]\ntests/test_http_auth.py ................................................ [ 23%]\n.............................................                            [ 28%]\ntests/test_icmp.py ........................................              [ 32%]\ntests/test_persistence.py .............................................. [ 37%]\n........................................................................ [ 44%]\n........................................................................ [ 51%]\n.....................................                                    [ 55%]\ntests/test_security_config.py .......................................... [ 59%]\n.                                                                        [ 60%]\ntests/test_security_passwords.py ....................................... [ 64%]\n.........                                                                [ 64%]\ntests/test_security_resources.py ................                        [ 66%]\ntests/test_session_persistence.py ...................................... [ 70%]\n........................................................................ [ 77%]\n.................                                                        [ 79%]\ntests/test_session_transaction_time.py ....................              [ 81%]\ntests/test_smoke.py .                                                    [ 81%]\ntests/test_snmp.py ..................................                    [ 85%]\ntests/test_snmp_worker_result.py ....................................... [ 89%]\n........................                                                 [ 91%]\ntests/test_sqlite_feasibility.py s.s.ss..s.s.s.s..                       [ 93%]\ntests/test_sqlite_test_safety.py .                                       [ 93%]\ntests/test_syslog.py .......................................             [ 97%]\ntests/test_syslog_loopback_harness.py .........                          [ 98%]\ntests/test_writer_admission.py ...............                           [100%]\n\n=========================== short test summary info ============================\nSKIPPED [6] tests/test_sqlite_feasibility.py: WAL prohibited on SQLite 3.50.4; DELETE-only T07 regression\nSKIPPED [2] tests/test_sqlite_feasibility.py:43: WAL prohibited on SQLite 3.50.4; DELETE-only T07 regression\n================== 968 passed, 8 skipped in 65.89s (0:01:05) ===================\n"
+      },
+      "evidence": "docs/T08-P6-fair-writer-verification.json",
+      "applicable": true,
+      "reason": "All retained runtime, dependency, migration, official harness and regression-test bytes unchanged; only two unused diagnostic scripts removed and README/security-plan documentation updated."
+    }
+  },
+  "final_source_manifest": {
+    ".env.example": "847ba54b8236030d6eb67f22917591a8b8dacdad14ebb21f601509e7eef77b67",
+    ".gitignore": "cdfb4c7b4f16094a49a78c7f4c6a4bcbe2cfbb726956f2a0c0f40aa95e38c6b5",
+    ".python-version": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+    "README.md": "35fd28572a82c26490b51cb511be4e9e513cca7fae954e36c2adec21549d9d95",
+    "alembic.ini": "dbe0dc9e40cb0cc3ab64c9f3f8375e52035e427f53504d66fddd6a4d111da301",
+    "docs/Gate-A-conditional-decision.md": "e631f7e32ab5e1ed7e97d961993dc72add43c2b1e9375798297b835302bea6d7",
+    "docs/T02-environment.md": "dd95b8250dc89df191004930f97635e6678a21cec75fdd5d201a0f7db7c866e7",
+    "docs/T03-icmp-feasibility.md": "8a7b7de69c1126bdb82fd74bdb2324395238cef5a76f9a4767f3a982d98e8797",
+    "docs/T04-snmp-feasibility.md": "81176bed1c9bcfb2c9b6085a75c210fe29ce92797a8926c8e62e393bd9dee349",
+    "docs/T05-syslog-feasibility.md": "778bc29e24d02ce8a42697ae019cd020e9d1f1ffb1adbaf4a1ae09137f93138c",
+    "docs/T06-sqlite-concurrency.md": "4a60c37d6fa01d454f85ae5032b501083109f7a3d0ce15f21eaccf1a22bc1967",
+    "docs/T06-sqlite-results.json": "0bd6932b6b63b28fe12bfce289f69ed752c840e81537b6b3f59d6543eca22515",
+    "docs/T07-data-model-migrations.md": "043f6f8b433139f11254376be2ee96e4ea3ee0b2310d64f1550c5ab28d53a752",
+    "docs/T08-P1-arch-proxy-regression.json": "f7e541ec763b62d946861ef5ffff03b6128ec62add07b6ec2e8809ac9627aacc",
+    "docs/T08-P1-arch-verification.json": "016f4d609282cefef72b4731d8ecfd039c5a51a2e1abac1b9a733d24ac89adb3",
+    "docs/T08-P1-argon2-windows.json": "1f88747f4f4eb0e1d302c519d11da2b5453a2abf5ada95b0d94fe61d3076bcc7",
+    "docs/T08-P1-password-security.md": "af40a22686334cf96beef395e466e28942b419a55cffa826b6fbb814220be542",
+    "docs/T08-P1-windows-resource-evidence.json": "f3f836f9e16e698f3a720031adbbad50c70d242a18e35b8650d0545292f96c16",
+    "docs/T08-P2-session-persistence.md": "f7920ba12dc1e04ecdcf0bf490846e9524c321bf055ebbde18399d868670512d",
+    "docs/T08-P2-verification.json": "961913deac89c743bcf16671b19d4cfd26c9ff91f1cb0f0452f560983b6ec3de",
+    "docs/T08-P3-authentication-services.md": "97172a4362c9eb7c577d42563c316861561dbe4251cc6c5910f90a9eb5c320e9",
+    "docs/T08-P3-verification.json": "ddab7064255926e2c79cd4c4750cc4566e118a95fadf1f30102a1357939bce0c",
+    "docs/T08-P4-http-auth-integration.md": "268b2477d264271c5ff9cb7ca474ff7915010444e0ad8c9dabc7f3549845fb85",
+    "docs/T08-P4-verification.json": "937682ad99894250bd91c0171358a487e5e1d54fe59120b8266d650e4800175d",
+    "docs/T08-P5-bootstrap-cleanup.md": "2585b03e0cb95683e8275d05b349c4a62f663ea609ccd983ef273e7741b2b98f",
+    "docs/T08-P5-verification.json": "a18d61f84592e626634e6fbf4cf5799b3eac6b588d3a1668bdceba1794a8d64e",
+    "docs/T08-security-design-and-plan.md": "edf22d23b867e47507b0ac9043abeae5262a8e62a32c054df1488f88c343e1a8",
+    "migrations/env.py": "06b05ed58db041d1ec9a3433e4694cc48f383c649935f42aed195f0760b1f1a2",
+    "migrations/script.py.mako": "3abe04d7f732c935cbb3393d34ceb0385ad4da5d1910728f4464a30febe1a3ec",
+    "migrations/versions/0001_initial_t07_persistence_schema.py": "dc1b284e010d931689b8b1600fdb7723a31e9a25a1bb43a9770819f51973981b",
+    "migrations/versions/0002_auth_sessions.py": "69f5a95c4796ece3889241f7f9b6018ee7b689d01db89d568e5b38f8630cae67",
+    "pyproject.toml": "2dd87007e4f9bd9704ef18c5d8e6031bf788bfcf82b3ac70166102a91ae149e4",
+    "requirements-dev.lock": "fc08b4d149012ae5e2398575033e2b19091cff3a19ab99cc332bc26a2a250168",
+    "scripts/benchmark_argon2.py": "9646ca42513cb10d37a93c24ad44c7ffbbc762e9ec54306c30874f3f6f5db972",
+    "scripts/bootstrap_admin.py": "05443350f1c932b6bf76a0af16a633ecc6964fde6191e7297b2c747b1115aca3",
+    "scripts/check_auth_contention.py": "3c5e2f9d904bb1e2ed74e1fe5d1e5b585c1fad2c1cfb2ca839c5b08b27cea26f",
+    "scripts/check_dev_dependencies.py": "b9e533b53dc5cf0db87acd1ead8b80a04e2228ecf7e14e5e09cd50ad56756bd1",
+    "scripts/check_sqlite_concurrency.py": "882f3032eb3ad821caaaff8e69f78f1dad2dce4f4aadc2efcec95aa3a22c79e8",
+    "scripts/check_startup.py": "2a225fed04cef5210fed0d294901bc3c2eca31896b9206240184bcc828ef2f2c",
+    "scripts/check_syslog_loopback.py": "eb436d987c836a859865866c2f45bed9b6b20fe288e7d693e0a168ff17b0fd88",
+    "scripts/check_t07.py": "189cf688a6da53b09341e2d3292e1437af4c96b75ae4d11ff2777281fd560ca0",
+    "scripts/cleanup_auth_sessions.py": "2b080e01e0babdcbfb7ca125d7a44cdd4c07b8ad15aeeeb3695d5e542f728138",
+    "scripts/probe_icmp.py": "5a8b94820e92652ea34709dd179cee06844762dbf141352a695ec19cbcfa0dd9",
+    "scripts/probe_snmp.py": "cf9557e35b9f17e17a0d7e5eaddf447d45a5b575dc017a5650f1bf2c34091dce",
+    "scripts/receive_syslog.py": "77d5e9b7b62d6a8270aaf5c5937d0ea928542f37520b9621e9a80a01c2a45ead",
+    "src/network_monitoring/__init__.py": "e5ae37376dc2422c80a845da8caea386692b5cce299179a75f8d60730587a852",
+    "src/network_monitoring/application/__init__.py": "77c7e037554d1eebe8deaf120d9fa29892529276939c5d849f0e0f7980b92654",
+    "src/network_monitoring/application/auth.py": "6d4c5276701488007f28aaf1673a8f76335d4b7171a12bfe30412fbd211a9fed",
+    "src/network_monitoring/application/auth_ports.py": "545e14389698530b41685bf31d97cc550e1b1865e3fa8c80e37d66b377ef5c5d",
+    "src/network_monitoring/application/icmp.py": "c8e8ea45e2eb642fb6e471152c7bca3c344561fa0dcb90d8ac0d88378a3307d3",
+    "src/network_monitoring/application/login_admission.py": "cd87e623f1e6de6222aa132e2a7559100dc10ad897d42d8c92b02275baaee889",
+    "src/network_monitoring/application/security.py": "6d64c7d117c590076b0d888d2df900937f710f908a8746724868221f3818810a",
+    "src/network_monitoring/application/snmp.py": "5051c04a44a24d71f83b645169837a55db1fef2a16bc33399fa3784de4dd4fc6",
+    "src/network_monitoring/application/syslog.py": "9360379a773f57d7c78aa972b3eed3d534634f6095df4f20e96fe9e980060eab",
+    "src/network_monitoring/domain/__init__.py": "36f06ccc053c73ade57a11dc7e2b139d09a40037ac15d3ab9555fd18cbbcd4b7",
+    "src/network_monitoring/domain/permissions.py": "17e60c5e026a9c6d55458b893de4455971522cac66d76d0534062d037f11b440",
+    "src/network_monitoring/infrastructure/__init__.py": "c982ecace1d4c3f4b1bd494fdf4c669edf11024c3d3d551faf9d7ac99d98dac1",
+    "src/network_monitoring/infrastructure/auth/__init__.py": "cff2b813e1da56efb65633d8a5a44af001c8ba654cf81654ae222a7b11eb202d",
+    "src/network_monitoring/infrastructure/auth/adapters.py": "e77668fbecd45e74b7d70f44dc4c3ccb738d911af982ff0609761e14f7633248",
+    "src/network_monitoring/infrastructure/auth/crypto.py": "2462d35e19d642fa940dd08c6fce73312bdbad0a75f1ae0d930714247933501b",
+    "src/network_monitoring/infrastructure/auth/database_work.py": "35deb3971c7d6c7c6c1cd90c2bae8cb8ad0a8dee4414637a867cb21b5c6a1b70",
+    "src/network_monitoring/infrastructure/auth/maintenance.py": "79498f02499bf65717c03f94d294191286a4f5ad658de2148322a8bd471fd5c2",
+    "src/network_monitoring/infrastructure/auth/runtime.py": "f33a21941909f3296d20d71c6ab9e2a6dd60e9a9d575cc350fb68ed486f53347",
+    "src/network_monitoring/infrastructure/icmp.py": "11588e9d6e37a106639161677047c277763bbc480aadbf9069a36f0b2b6fad11",
+    "src/network_monitoring/infrastructure/persistence/__init__.py": "a2bfe2f60eb2392053f8de8626f9dbd413548fe45f7092fe652772c8c3bace89",
+    "src/network_monitoring/infrastructure/persistence/database.py": "04fefa9f7528a72e84689c94ce682e465d4ed8066ec02f217e6b3a51efb5cb94",
+    "src/network_monitoring/infrastructure/persistence/models.py": "f13fa2aad6386b5f6a887230d781a90acc1488e5dd18d6160a424df5e1118120",
+    "src/network_monitoring/infrastructure/persistence/sessions.py": "41beec6d1b8c64f42bc14d52f3313ba932560d4d77fba9f833fe4f2c9b915b15",
+    "src/network_monitoring/infrastructure/persistence/writer_admission.py": "1e1e1e0a5c1d3da89f35a6b3f7b2c9728544bd9c749721472a194dd37db8ab6f",
+    "src/network_monitoring/infrastructure/security/__init__.py": "a6f5f92ba8b80d77e7cc742a217ba26f2761a42daf122d97131d4e44918c2d0b",
+    "src/network_monitoring/infrastructure/security/config.py": "dd8e158518c99f485fbc98f822c65ac4e2b54bd0cb2cfba1d60e057e53f074f8",
+    "src/network_monitoring/infrastructure/security/hash_executor.py": "d5300333029b6c0c867710d58f630fd3c2e570a5445f60386d84eef332c871aa",
+    "src/network_monitoring/infrastructure/security/passwords.py": "5f9fecbdee62b38ba7e26e98e4dd359532ba84e25cfa4d69b43bcfc5e037dcdc",
+    "src/network_monitoring/infrastructure/snmp.py": "d53e5e2c34167d4274561e61195d035320bcfba85028a61b8c6117fe9be959f2",
+    "src/network_monitoring/infrastructure/snmp_worker.py": "71d474c5ec7314ddac871984fdf421511e4335fa9fab065f78a702f760ecca44",
+    "src/network_monitoring/infrastructure/sqlite_feasibility.py": "9a0eec02747e22ae5c0581b4e69ee14e14df7bfc51b539cb97e9ff14896dd26d",
+    "src/network_monitoring/infrastructure/syslog.py": "5047aa570268f716228830b33da9538d7ecf3e409e99605271194ac4975e493c",
+    "src/network_monitoring/main.py": "4de1687716e8ac01f13718aac57eae0ce3d6b252105cf594329a4adf6f6dd7bc",
+    "src/network_monitoring/presentation/__init__.py": "6d475e9a7aa0dccaabcc392a015d8b2a4c1478f94986a7d974e9bc6e541d7d1e",
+    "src/network_monitoring/presentation/auth.py": "b8459c94d2e8fbbc04abe300965a25ab90c650d70a16ae2950b86e01002997f2",
+    "src/network_monitoring/presentation/login_page.py": "effe2c3bca1d8f8dca5c599533ffcf255bf9d159060d23ee682ba2004891f271",
+    "src/network_monitoring/presentation/routes.py": "bb279494b39e3083c679b5fca389d72c774380fcda5ae5613efe8b3ce26d393c",
+    "src/network_monitoring/presentation/security.py": "2d39774c02bbe1c5cff53b0356f4cafb1aa3a7d0b5bba1eec4142ee9039b20d3",
+    "src/network_monitoring/serve.py": "527d699d78ea205df75063f90429982dff7cf93284f451985b8ac6c213d9dc20",
+    "tests/conftest.py": "e4714d7e72f7f3f2bdb561166f79f1fd185b203d5fccff2d119e10585e202274",
+    "tests/test_auth_contention_harness.py": "0d42db2de3bcf68ae835d5f24496dfd5f2faef609d74c1df62bff807073d3c36",
+    "tests/test_auth_database_work.py": "629ae0cd9b664af061748943497c21c90f28174f6cac4330be003357778ef544",
+    "tests/test_auth_services.py": "74ef804083a9891866bfc3eef6e807c9874d3c9d75efa35371750f81d77b2d95",
+    "tests/test_bootstrap_admin.py": "87a0d849f5aacf31f6f034d59be0a47251a873a729d68cdb978a2c13aede5ed1",
+    "tests/test_cleanup_auth_sessions.py": "6f6cf0cf685e9c2a3f49fdb3005d437d0b5818ae17f8a995c8c56032eb3b8549",
+    "tests/test_development_dependencies.py": "976ff959112a5df191cfbd07ba95ffb5487bb484d7c1f3e42a690052a0d00887",
+    "tests/test_http_auth.py": "b13cb13470022bab802fa1e57ce9eb32ba034f9fcf1b548d8fc931cb00fc77af",
+    "tests/test_icmp.py": "57bdd1be1e377c8cc0bd11f4181a324ec7c7e891de9877e0cc6dbc4d0b43a81a",
+    "tests/test_persistence.py": "dcddfc8a86ac5341125dae0850988a88a11ee6d1f4d04c5409352d9dfe32e70a",
+    "tests/test_security_config.py": "6c5ba0cab16af12b1f0c49e46878ea7a4479a593ed85de56857e74b71a5cec6e",
+    "tests/test_security_passwords.py": "f67fa178a94f6574438524fb375e581f4c08d314edcab93ca71f2a5a5b51495f",
+    "tests/test_security_resources.py": "64fb2b1ee79f398b8d7c3805c078614010a046a09125a1c5fefad6ea589d92b9",
+    "tests/test_session_persistence.py": "528c532af48c6de1c436b8f6dc0f53ab02657f8a8ed07ebf58034f3d9425a4db",
+    "tests/test_session_transaction_time.py": "a4e7fc6bbc5abd7f76521c2084792d1bc1e4863edd18eea0269dfb80fbfeec76",
+    "tests/test_smoke.py": "5d3f9e97dcf58b5b2f63ad5a93332f6ed220fe0c2af6b6a0a00a46fdcb8abce1",
+    "tests/test_snmp.py": "a8f28a88a13de93017ad021a6777b13f7c603c98559fc3bbea635ba9e511ce2d",
+    "tests/test_snmp_worker_result.py": "8d37ade0543a94efb45d92c72cd11b6dd2ba696a417e2b270d925c781e11eaf8",
+    "tests/test_sqlite_feasibility.py": "7f870e527c571a8faaef3abffa77a69c4a9882345d8c1005edbf7dd3a517706f",
+    "tests/test_sqlite_test_safety.py": "8c4e87656a6aedc005ff1c5c47c2181ee5da4ac569d12136fc9a861367b5918e",
+    "tests/test_syslog.py": "32e39dda701d1c638654f3ebb7592772d3e26ec8dcdf6523ddfe98e1e99ca517",
+    "tests/test_syslog_loopback_harness.py": "6e1ae2a670945efbf949071b9a27a31d616ccfcc0f6d1995e78a06faa898337c",
+    "tests/test_writer_admission.py": "c57f5c4b4c0fa412bad57bb76415d7b82ff395c34126abe593ecfdb0278457c8"
+  },
+  "final_source_count": 107,
+  "both_platforms_identical_source_hashes": true,
+  "changes_since_full_regressions": {
+    "removed_diagnostic_only_scripts": {
+      "scripts/diagnose_auth_contention.py": "fc3e074f4d5755bc0f035245732795bf1cf276a1a059cafa26abe02efc1991ef",
+      "scripts/diagnose_auth_latency.py": "09551d6a45f1fb1411b3094410cf302ec155709c5505c47ead19f03ec2927cd1"
+    },
+    "modified_documentation": [
+      "README.md",
+      "docs/T08-security-design-and-plan.md"
+    ],
+    "retained_runtime_tests_harness_dependencies_migrations_unchanged": true
+  },
+  "official_runs": [
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 1,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 5.811400000311551,
+        "p95_ms": 6.941399999959685,
+        "p99_ms": 7.681300000513147,
+        "max_ms": 9.050399999978254
+      },
+      "requests_per_second": 168.2609418954952,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 1,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 5.886500000087835,
+        "p95_ms": 7.448399999702815,
+        "p99_ms": 9.13109999964945,
+        "max_ms": 11.915300000509887
+      },
+      "requests_per_second": 163.8032761965826,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 1,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 6.104199999754201,
+        "p95_ms": 7.434799999828101,
+        "p99_ms": 8.075300000200514,
+        "max_ms": 8.999300000141375
+      },
+      "requests_per_second": 159.55965619618286,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 5,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 22.547100000338105,
+        "p95_ms": 81.50610000029701,
+        "p99_ms": 107.17280000062601,
+        "max_ms": 154.132199999367
+      },
+      "requests_per_second": 154.78123491124103,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 5,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 24.207600000409002,
+        "p95_ms": 79.03530000021419,
+        "p99_ms": 95.7512000004499,
+        "max_ms": 128.4075000003213
+      },
+      "requests_per_second": 156.91125836711134,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 5,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 24.021799999900395,
+        "p95_ms": 77.44070000080683,
+        "p99_ms": 96.49760000047536,
+        "max_ms": 137.55250000031083
+      },
+      "requests_per_second": 157.7060631184048,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 20,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 123.9544999998543,
+        "p95_ms": 188.4466000001339,
+        "p99_ms": 225.25260000020353,
+        "max_ms": 257.65580000006594
+      },
+      "requests_per_second": 163.3401599175301,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 20,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 120.22800000067946,
+        "p95_ms": 178.68950000047334,
+        "p99_ms": 204.1945000000851,
+        "max_ms": 227.09839999970427
+      },
+      "requests_per_second": 167.41232394771365,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "A",
+      "concurrency": 20,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 118.65639999996347,
+        "p95_ms": 189.20559999969555,
+        "p99_ms": 219.6336999995765,
+        "max_ms": 256.03679999949236
+      },
+      "requests_per_second": 168.11094421242183,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 1,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 5.912300000090909,
+        "p95_ms": 7.433699999637611,
+        "p99_ms": 8.433899999545247,
+        "max_ms": 11.92449999962264
+      },
+      "requests_per_second": 162.58205272326916,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 1,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 5.822200000693556,
+        "p95_ms": 7.218099999590777,
+        "p99_ms": 8.01919999958045,
+        "max_ms": 11.457999999947788
+      },
+      "requests_per_second": 166.13531332513344,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 1,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 5.807200000162993,
+        "p95_ms": 7.151300000259653,
+        "p99_ms": 7.678900000428257,
+        "max_ms": 9.115800000472518
+      },
+      "requests_per_second": 166.96058129129403,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 5,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 22.85719999963476,
+        "p95_ms": 90.91960000023391,
+        "p99_ms": 111.77479999969364,
+        "max_ms": 151.4882999999827
+      },
+      "requests_per_second": 150.6493900138407,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 5,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 23.532300000624673,
+        "p95_ms": 77.62179999917862,
+        "p99_ms": 107.80689999955939,
+        "max_ms": 123.91519999982847
+      },
+      "requests_per_second": 158.49538178534826,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 5,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 21.568899999692803,
+        "p95_ms": 77.91989999986981,
+        "p99_ms": 96.60499999972672,
+        "max_ms": 138.6010999995051
+      },
+      "requests_per_second": 160.91456371580256,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 20,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 124.42310000005818,
+        "p95_ms": 203.08589999967808,
+        "p99_ms": 224.63319999951636,
+        "max_ms": 248.41319999995903
+      },
+      "requests_per_second": 161.25188221259637,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 20,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 120.9846000001562,
+        "p95_ms": 186.36009999954695,
+        "p99_ms": 210.23590000004333,
+        "max_ms": 231.73179999957938
+      },
+      "requests_per_second": 165.95558845900885,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "windows",
+      "profile": "B",
+      "concurrency": 20,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 123.46090000028198,
+        "p95_ms": 198.99509999959264,
+        "p99_ms": 234.7116000000824,
+        "max_ms": 280.46420000009675
+      },
+      "requests_per_second": 159.12460336400872,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 1,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 49.315519998344826,
+        "p95_ms": 52.78879600155051,
+        "p99_ms": 54.26283199994941,
+        "max_ms": 59.02402699939557
+      },
+      "requests_per_second": 20.24074383793185,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 1,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 47.66939100227319,
+        "p95_ms": 52.2456990001956,
+        "p99_ms": 54.37415999767836,
+        "max_ms": 58.5343409984489
+      },
+      "requests_per_second": 20.770185161284015,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 1,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 48.59724199923221,
+        "p95_ms": 52.90743799923803,
+        "p99_ms": 55.11649199979729,
+        "max_ms": 57.128735999867786
+      },
+      "requests_per_second": 20.478795601780902,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 5,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 49.05755800064071,
+        "p95_ms": 63.5386030007794,
+        "p99_ms": 72.85302099990076,
+        "max_ms": 81.21281700005056
+      },
+      "requests_per_second": 98.03645367259206,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 5,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 47.93153499849723,
+        "p95_ms": 63.833413001702866,
+        "p99_ms": 72.15210699723684,
+        "max_ms": 99.72746199855465
+      },
+      "requests_per_second": 99.16430217476837,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 5,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 47.08251799820573,
+        "p95_ms": 59.0163009983371,
+        "p99_ms": 69.25264299934497,
+        "max_ms": 78.78257099946495
+      },
+      "requests_per_second": 102.01800847266453,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 20,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 101.67311799887102,
+        "p95_ms": 193.04449199989904,
+        "p99_ms": 228.55583499767818,
+        "max_ms": 244.19910900178365
+      },
+      "requests_per_second": 171.4459320142434,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 20,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 137.83118199717137,
+        "p95_ms": 241.8407590012066,
+        "p99_ms": 265.57602799948654,
+        "max_ms": 289.4634969998151
+      },
+      "requests_per_second": 136.65635598010746,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "A",
+      "concurrency": 20,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 95.49618000164628,
+        "p95_ms": 164.15701799996896,
+        "p99_ms": 193.54151800143882,
+        "max_ms": 258.0901549990813
+      },
+      "requests_per_second": 191.77462828566632,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 1,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 48.501264998776605,
+        "p95_ms": 52.41645999922184,
+        "p99_ms": 55.079324996768264,
+        "max_ms": 57.06146299780812
+      },
+      "requests_per_second": 20.48151451536223,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 1,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 48.97638799957349,
+        "p95_ms": 53.044388001580955,
+        "p99_ms": 54.49061400213395,
+        "max_ms": 60.90607199803344
+      },
+      "requests_per_second": 20.310500437419314,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 1,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 48.60248499971931,
+        "p95_ms": 52.26146899804007,
+        "p99_ms": 53.382300000521354,
+        "max_ms": 61.20569099948625
+      },
+      "requests_per_second": 20.485855025553654,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 5,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 47.155550000752555,
+        "p95_ms": 57.02729099721182,
+        "p99_ms": 65.64800100022694,
+        "max_ms": 74.21491000059177
+      },
+      "requests_per_second": 102.31692675961362,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 5,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 48.76759100079653,
+        "p95_ms": 62.22711999726016,
+        "p99_ms": 68.2518670000718,
+        "max_ms": 76.68927200211328
+      },
+      "requests_per_second": 98.07326061683705,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 5,
+      "repetition": 3,
+      "passed": true,
+      "overall": {
+        "p50_ms": 49.94382199947722,
+        "p95_ms": 66.99583799854736,
+        "p99_ms": 76.84117799726664,
+        "max_ms": 88.97697499924107
+      },
+      "requests_per_second": 95.33197342614133,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 20,
+      "repetition": 1,
+      "passed": true,
+      "overall": {
+        "p50_ms": 124.64994899710291,
+        "p95_ms": 249.60310499955085,
+        "p99_ms": 311.629323001398,
+        "max_ms": 384.1764980024891
+      },
+      "requests_per_second": 143.04182951703908,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 20,
+      "repetition": 2,
+      "passed": true,
+      "overall": {
+        "p50_ms": 107.1910239988938,
+        "p95_ms": 162.26837200156297,
+        "p99_ms": 185.35143799817888,
+        "max_ms": 199.47278300242033
+      },
+      "requests_per_second": 176.70864701654264,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": true,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    },
+    {
+      "platform": "arch",
+      "profile": "B",
+      "concurrency": 20,
+      "repetition": 3,
+      "passed": false,
+      "overall": {
+        "p50_ms": 204.32060500024818,
+        "p95_ms": 293.90990200045053,
+        "p99_ms": 323.582326000178,
+        "max_ms": 367.9172150004888
+      },
+      "requests_per_second": 105.0869568243402,
+      "gates": {
+        "completed_1000": true,
+        "no_deadline_failure": true,
+        "p95_le_250ms": false,
+        "p99_le_1000ms": true,
+        "busy_le_1": true,
+        "zero_other_failures": true,
+        "session_invariants": true,
+        "integrity_ok": true,
+        "foreign_keys_ok": true
+      }
+    }
+  ],
+  "measured_requests": 36000,
+  "official_passed_runs": 35,
+  "official_failed_runs": 1,
+  "exception": {
+    "id": "T08-P6-EX-ARCH-P95-01",
+    "status": "unresolved",
+    "platform": "arch",
+    "profile": "B",
+    "concurrency": 20,
+    "repetition": 3,
+    "p95_ms": 293.90990200045053,
+    "original_threshold_ms": 250
+  },
+  "limitations": [
+    "P1-EX-WIN-NOSWAP-01 unresolved",
+    "P4 total HTTP connections not bounded",
+    "P4 cancelled session insertion may commit without token delivery",
+    "P5 role-insert/COMMIT fault-injection coverage gap",
+    "P5 real terminal hidden-input observations incomplete",
+    "Phase B HTTPS/browser unverified",
+    "Trusted file writers, single process and operational loopback-proxy trust remain"
+  ],
+  "historical_evidence_sha256": {
+    "docs/T08-P6-503-diagnostic.json": "cf91b246e359a6e66381b06545fd3ffb45f4f708e4a48a31166ce44f16231dd6",
+    "docs/T08-P6-benchmark-arch-fair-writer.json": "983bfb81377f2dcf8fdd4ce0fb62f609454954b41be3423f58aa23a960d239d7",
+    "docs/T08-P6-benchmark-arch-transaction-time.json": "041a8ac7b900e68689fae929f41dffb69c4dea2e0a4e0984a5a5a96ab73ec312",
+    "docs/T08-P6-benchmark-arch.json": "48501c1737c2c40d87c0676b0b774fac029e0a8ea1b2ca86c3539589fa437bdf",
+    "docs/T08-P6-benchmark-windows-fair-writer.json": "52d1b40fb4aacca361027b7ece4ff597502672134677b65e67c4f7d69d47dca6",
+    "docs/T08-P6-benchmark-windows-transaction-time.json": "c83ad41c8c8e98dd0b12904ec53f9e15ee7415c188a710fb0c3754e62e9d5e7f",
+    "docs/T08-P6-benchmark-windows.json": "ac0cccb736919b8cddc22d9a80ff58d8ba8b4e1cb581e197536ac4c69658b9ed",
+    "docs/T08-P6-fair-writer-diagnostic.json": "a404e5e6fe87b6cc7171ffa1a074ca080b3c0cf2f476a860fc4432d66a00a029",
+    "docs/T08-P6-fair-writer-verification.json": "529df7bc975132cfc9a32e1a7a42f6a7b5de2ce6c4ac269d47b20750c6c94c22",
+    "docs/T08-P6-forced-lock-arch.json": "fa588877e85297142337c81fc1f50bdd098129981169e9ef9f8285e454c05f73",
+    "docs/T08-P6-forced-lock-windows.json": "934ba24ec0485463caf78bd9311ca58f88712d8069e85c76740a5013b8bb29ef",
+    "docs/T08-P6-p99-diagnostic.json": "adf6e765fda0a96490d530e8798cde81ac8cac9b1d4c25f2d7394f48026e737d",
+    "docs/T08-P6-transaction-time-diagnostic.json": "dfde383a703086e61329492c84a8d25d077276d99321f91fd758e837f38835a4",
+    "docs/T08-P6-transaction-time-verification.json": "723f644e3f99f5abd6d12c4cfb2d0e89e92bf4c452d163316c416a14e6b26e07",
+    "docs/T08-P6-verification.json": "8bda78126f2d9d9d004733d9c26c1abf94f5123075fbf067d89c5ff56a7cbdbf"
+  },
+  "proposed_changed_files": [
+    "README.md",
+    "docs/T08-P6-503-diagnostic.json",
+    "docs/T08-P6-503-diagnostic.md",
+    "docs/T08-P6-MVP-qualified-status.md",
+    "docs/T08-P6-MVP-verification.json",
+    "docs/T08-P6-benchmark-arch-fair-writer.json",
+    "docs/T08-P6-benchmark-arch-transaction-time.json",
+    "docs/T08-P6-benchmark-arch.json",
+    "docs/T08-P6-benchmark-windows-fair-writer.json",
+    "docs/T08-P6-benchmark-windows-transaction-time.json",
+    "docs/T08-P6-benchmark-windows.json",
+    "docs/T08-P6-fair-writer-admission.md",
+    "docs/T08-P6-fair-writer-diagnostic.json",
+    "docs/T08-P6-fair-writer-verification.json",
+    "docs/T08-P6-forced-lock-arch.json",
+    "docs/T08-P6-forced-lock-windows.json",
+    "docs/T08-P6-p99-diagnostic.json",
+    "docs/T08-P6-p99-investigation.md",
+    "docs/T08-P6-phase-a.md",
+    "docs/T08-P6-phase-b-readiness.md",
+    "docs/T08-P6-transaction-time-correction.md",
+    "docs/T08-P6-transaction-time-diagnostic.json",
+    "docs/T08-P6-transaction-time-verification.json",
+    "docs/T08-P6-verification.json",
+    "docs/T08-security-design-and-plan.md",
+    "scripts/check_auth_contention.py",
+    "src/network_monitoring/application/auth.py",
+    "src/network_monitoring/application/auth_ports.py",
+    "src/network_monitoring/infrastructure/auth/adapters.py",
+    "src/network_monitoring/infrastructure/persistence/database.py",
+    "src/network_monitoring/infrastructure/persistence/sessions.py",
+    "src/network_monitoring/infrastructure/persistence/writer_admission.py",
+    "tests/test_auth_contention_harness.py",
+    "tests/test_session_transaction_time.py",
+    "tests/test_writer_admission.py"
+  ],
+  "proposed_changed_file_count": 35,
+  "final_review": {
+    "no_runtime_changes_this_task": true,
+    "no_performance_matrix_rerun": true,
+    "no_performance_tuning": true,
+    "diagnostic_scripts_archived_privately_not_proposed": true,
+    "no_sqlite_retry_cache_debounce_capacity_threshold_changes": true,
+    "no_tls_tool_install_trust_hosts_changes": true,
+    "no_merge_t09_t10": true
+  }
+}

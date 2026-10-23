@@ -33,9 +33,11 @@ Migrations are explicit, outside startup:
 T08 P1-P3 supply password/resource services, session persistence (revision 0002)
 and authentication use cases. P4 integrates HTTP authentication under the
 [approved proxy-trust amendment](docs/T08-security-design-and-plan.md) and
-[P4 integration report](docs/T08-P4-http-auth-integration.md). P4 remains subject
-to independent review. No bootstrap/cleanup CLI, P6 deployment/contention
-acceptance or production-readiness claim is included. Gate A stays conditional;
+[P4 integration report](docs/T08-P4-http-auth-integration.md). P1-P4 have qualified
+acceptance. P5 adds explicit offline bootstrap/cleanup tools; see the
+[P5 report](docs/T08-P5-bootstrap-cleanup.md) for verification and review status.
+P6 deployment/contention acceptance remains outstanding. No production-readiness
+claim is included. Gate A stays conditional/open;
 P1-EX-WIN-NOSWAP-01 remains unresolved.
 
 ## Setup and run
@@ -56,12 +58,13 @@ python -m pip install --no-build-isolation --no-deps -e ".[dev]"
 python scripts/check_dev_dependencies.py
 # Configure the required settings described below before these commands.
 python -m alembic -x database=ABSOLUTE_PRIVATE_DATABASE_PATH upgrade head
+python scripts/bootstrap_admin.py --database ABSOLUTE_PRIVATE_DATABASE_PATH
 python -m network_monitoring.serve --no-proxy-headers --port 8000
 ```
 
 For local-development mode, open <http://127.0.0.1:8000/auth/login> to sign in
 with an already provisioned account, or <http://127.0.0.1:8000/health> for
-`{"status":"ok"}`. No default account exists; P5 provisioning is not implemented.
+`{"status":"ok"}`. No default account exists; bootstrap explicitly as above.
 Documentation URLs are absent unless NM_AUTH_DOCS=true in local-development.
 Stop with Ctrl+C. The public health response confirms only request-serving,
 not authentication/deployment acceptance or monitored-device state.
@@ -98,6 +101,68 @@ no wildcard or automatic proxy trust is supported. Follow section 9.1 of the
 design for Caddy's unchanged strip/replace rules and trusted local TLS procedure.
 Only validated forwarding from an approved original peer supplies external
 scheme/Host/client identity. Loopback IP does not cryptographically identify Caddy.
+
+## Offline account bootstrap and session cleanup
+
+Run these tools from the project root in the locked environment. Select an
+**absolute filesystem path** with `--database`; neither CLI uses NM_DATABASE_PATH
+as a fallback, accepts a database URL, migrates or creates a missing database.
+Migrate explicitly to revision `0002` first, then bootstrap, then start HTTP.
+Stop if the existing revision or security schema differs; investigate using a
+backup and the documented migration procedure rather than forcing a revision.
+
+```text
+python -m alembic -x database=ABSOLUTE_PRIVATE_DATABASE_PATH upgrade head
+python scripts/bootstrap_admin.py --database ABSOLUTE_PRIVATE_DATABASE_PATH
+python scripts/cleanup_auth_sessions.py --database ABSOLUTE_PRIVATE_DATABASE_PATH --batches 10
+```
+
+Bootstrap prompts for username and two hidden password entries in an interactive
+terminal. No password arguments, environment input, stdin fallback, default
+credentials or HTTP-startup seeding exist. Username case and whitespace are
+preserved: 1..128 Unicode code points, <=512 UTF-8 bytes, no control characters
+or unencodable input. New passwords allow spaces/Unicode without normalization:
+15..128 code points, <=512 UTF-8 bytes, no NUL or unencodable input. A mismatch
+or invalid input writes nothing. Never put credentials in shell commands,
+environment variables, URLs, transcripts or issue reports.
+
+The tool hashes using the unchanged P1 Argon2id profile before its dedicated
+`BEGIN IMMEDIATE` transaction. It rechecks that **no user exists**, including
+disabled users, finds/creates Administrator and Viewer, and commits one enabled
+Administrator atomically. Concurrent invocations cannot create two first users.
+Any existing user closes this exception; recovery, reset, registration, role
+changes and general user management remain unsupported and outside T08 P5.
+
+Cleanup uses P2's exact revoked/absolute/idle eligibility and one captured UTC
+microsecond timestamp. Expiration equality is eligible; active rows stay intact.
+Each batch commits separately, deleting <=100 rows; `--batches` accepts only
+canonical integers 1..10 (default 10). At most 1000 rows are deleted per
+invocation. Repeat explicitly if necessary. Expiry enforcement does not depend
+on cleanup. There is no scheduler, daemon, startup cleanup or HTTP endpoint.
+Cleanup removes logout replay recognition for deleted rows (later replay 401).
+
+Use only trusted application/maintenance OS accounts with database read/write
+access and directory access sufficient for DELETE journals. Restrict directory,
+database and backup permissions/ACLs; avoid shared/network filesystems and
+untrusted writers. These tools are not an OS privilege or database-tampering
+boundary. Do not delete or replace a database while processes use it. SQLite
+update triggers do not prevent a privileged writer deleting/reinserting rows.
+
+Exit statuses: 0 success; 2 invalid arguments/input or no hidden terminal;
+3 bootstrap refused because a user exists; 4 database/operation unavailable;
+5 bootstrap password service unavailable; 130 interrupted. Diagnostics omit
+credentials, hashes, SQL and native exception details. Verify the selected file,
+revision, permissions and competing locks before an **explicit** retry. No hidden
+retries or timeout increases exist. Bootstrap failures roll back its entire write
+transaction; cleanup failure/interruption can leave earlier batches committed.
+After an ambiguous interruption, inspect account state before retrying bootstrap;
+never remove an existing user to reopen bootstrap. Keep system UTC synchronized.
+
+DELETE/FULL, FK ON, NullPool and 5000 ms busy timeout remain unchanged. Maintenance
+can contend with HTTP session writes; use a quiet maintenance window and expect
+handled failures. P4's DB executor does not bound total HTTP connections, and a
+cancelled session insertion may commit without token delivery. Formal P6 real
+HTTP contention and deployed TLS/browser acceptance remain outstanding.
 
 ## Checks
 
@@ -138,7 +203,8 @@ call application use cases. `main.py` wires the layers. Empty layers are intenti
 until their tasks are approved.
 
 HTTP login/logout, current principal and CSRF endpoints are integrated in P4;
-business/device management endpoints and P5 CLIs remain absent. Test-only
+business/device management endpoints remain absent. P5 CLIs are explicit offline
+operations with qualified acceptance. Test-only
 capability routes never ship in the production route inventory. T03-T06 remain
 isolated feasibility prototypes. Historical T07 platform evidence remains
 historical; current P4 evidence and outstanding P6 gates are recorded separately

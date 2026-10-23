@@ -30,12 +30,13 @@ pass; final Arch VM results are user-supplied (Python 3.14.8 / SQLite 3.54.0).
 Migrations are explicit, outside startup:
 `python -m alembic -x database=DISPOSABLE_PATH.sqlite upgrade head`.
 
-T08 **P1 only** adds isolated password, configuration and resource-control services,
-not yet wired into FastAPI. See the [design and acceptance plan](docs/T08-security-design-and-plan.md)
-and [P1 implementation evidence](docs/T08-P1-password-security.md).
-No sessions, revision 0002, authentication routes, login UI or bootstrap exist yet.
-Run the separate Argon2 benchmark with `python scripts/benchmark_argon2.py`;
-it outputs timing and process-memory observations without credentials.
+T08 P1-P3 supply password/resource services, session persistence (revision 0002)
+and authentication use cases. P4 integrates HTTP authentication under the
+[approved proxy-trust amendment](docs/T08-security-design-and-plan.md) and
+[P4 integration report](docs/T08-P4-http-auth-integration.md). P4 remains subject
+to independent review. No bootstrap/cleanup CLI, P6 deployment/contention
+acceptance or production-readiness claim is included. Gate A stays conditional;
+P1-EX-WIN-NOSWAP-01 remains unresolved.
 
 ## Setup and run
 
@@ -53,22 +54,50 @@ Use `python3` if that is your Python executable name.
 python -m pip install -r requirements-dev.lock
 python -m pip install --no-build-isolation --no-deps -e ".[dev]"
 python scripts/check_dev_dependencies.py
-python -m uvicorn network_monitoring.main:create_app --factory --host 127.0.0.1 --port 8000
+# Configure the required settings described below before these commands.
+python -m alembic -x database=ABSOLUTE_PRIVATE_DATABASE_PATH upgrade head
+python -m network_monitoring.serve --no-proxy-headers --port 8000
 ```
 
-Open <http://127.0.0.1:8000/health> for `{"status":"ok"}` or
-<http://127.0.0.1:8000/docs> for API documentation. Stop with Ctrl+C.
-The health response confirms only that the app can serve requests.
+For local-development mode, open <http://127.0.0.1:8000/auth/login> to sign in
+with an already provisioned account, or <http://127.0.0.1:8000/health> for
+`{"status":"ok"}`. No default account exists; P5 provisioning is not implemented.
+Documentation URLs are absent unless NM_AUTH_DOCS=true in local-development.
+Stop with Ctrl+C. The public health response confirms only request-serving,
+not authentication/deployment acceptance or monitored-device state.
 
 ## Configuration
 
-`.env.example` documents the optional `NM_APP_NAME` setting and contains no
-secrets. The application reads process environment variables; it does not
-automatically load `.env` files. For example, before starting the app:
+The application reads process environment variables and does not automatically
+load .env files. `.env.example` contains no secret values. Startup requires a
+privately generated persistent secret and an explicitly migrated SQLite file:
 
-PowerShell: `$env:NM_APP_NAME = 'Network Monitor'`
+```text
+NM_AUTH_MODE=local-development
+NM_AUTH_ORIGIN=http://127.0.0.1:8000
+NM_AUTH_BIND=127.0.0.1
+NM_AUTH_DOCS=false
+NM_AUTH_WORKERS=1
+WEB_CONCURRENCY=1
+NM_AUTH_TRUSTED_PROXIES=
+NM_DATABASE_PATH=ABSOLUTE_PRIVATE_DATABASE_PATH
+```
 
-Arch shell: `export NM_APP_NAME='Network Monitor'`
+Set NM_AUTH_SECRET privately to canonical unpadded base64url of 32..128
+cryptographically random bytes. Do not put secrets in command arguments, this
+README or version control. Reuse the configured secret across restarts; no
+application default/generation exists. Protect the database and its directory
+with OS permissions. Migrations remain explicit, never application startup work.
+NM_APP_NAME remains optional. Match the origin's port to the launcher port.
+
+Deployed mode requires HTTPS external origin, docs=false, a loopback backend and
+explicit canonical proxy IPs. Use the same supported launcher with
+--no-proxy-headers. It sets one worker, disables upstream proxy rewriting and
+access logs. A direct Uvicorn app-factory launch is unsupported and fails startup;
+no wildcard or automatic proxy trust is supported. Follow section 9.1 of the
+design for Caddy's unchanged strip/replace rules and trusted local TLS procedure.
+Only validated forwarding from an approved original peer supplies external
+scheme/Host/client identity. Loopback IP does not cryptographically identify Caddy.
 
 ## Checks
 
@@ -108,12 +137,9 @@ domain and define ports; infrastructure will implement adapters; presentation wi
 call application use cases. `main.py` wires the layers. Empty layers are intentional
 until their tasks are approved.
 
-HTML templates/HTMX, authentication and device management are deferred.
-T07 provides storage infrastructure only. T03–T06 provide isolated feasibility prototypes;
-production monitoring is deferred. Both Windows and the user-verified Arch VM
-record 424 passing tests and 8 intentional WAL safety-skips; see the T07 report
-for commit provenance, historical evidence and remaining Gate A limitations.
-The assistant conditionally accepted the Windows SQLite approach for storage-layer
-design following verification of `8a51bd6`. The user subsequently explicitly
-authorized T07 in the 2026-10-22 continuation request. Full Gate A closure and
-production readiness have not been granted. T08–T10 remain outside this work.
+HTTP login/logout, current principal and CSRF endpoints are integrated in P4;
+business/device management endpoints and P5 CLIs remain absent. Test-only
+capability routes never ship in the production route inventory. T03-T06 remain
+isolated feasibility prototypes. Historical T07 platform evidence remains
+historical; current P4 evidence and outstanding P6 gates are recorded separately
+in the P4 report. Conditional Gate A and P1-EX-WIN-NOSWAP-01 are unchanged.

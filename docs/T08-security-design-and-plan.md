@@ -150,6 +150,13 @@ Python/SQLite/dependency versions, server thread capacity (fix at 32 for this
 experiment), load-driver version and settings. No proxy, TLS, hashing or login
 admission activity is included in this isolated session contention measurement.
 
+Approved P4-REV-01 correction (2026-10-23): the authentication DB execution pool
+has 32-worker capacity and at most 32 admitted outstanding jobs, with nonblocking
+rejection rather than an additional waiting backlog. This is the 32-thread DB
+service capacity for this experiment; record other lifecycle/hash threads
+separately rather than claiming a 32-thread total-process limit. Keep one app
+worker and every matrix, workload and acceptance threshold below unchanged.
+
 Use a real loopback HTTP server and independent SQLAlchemy connections; no shared
 SQLite connection or solely in-process HTTP transport. Before each run, prepare a
 fresh disposable revision-0002 file with enabled Administrator/Viewer fixtures,
@@ -332,6 +339,23 @@ may record outcome codes and known user ID; throttle keys are not logged.
 No redirect destination input is supported in T08, avoiding open redirects.
 No authentication result implies ICMP/SNMP/device state.
 
+Approved P4-REV-01 DB scheduling boundary: every HTTP authentication SQLite
+offload, including /auth/me's separate username read, uses one lifespan-owned
+32-worker executor with at most 32 total admitted jobs. Reserve capacity atomically
+before submission without waiting; saturation is generic 503, without a new
+Retry-After policy. Keep P1 attempt accounting and P2 transactions/settings intact.
+Caller cancellation cannot release a running or queued native job's reservation;
+retain it until actual completion, consume abandoned exceptions without logging
+their arguments, stop admission on shutdown and drain before engine disposal.
+No repository rewrite, retries, authorization cache or debounce is permitted.
+
+This job bound does not bound total TCP connections, idle requests, response
+buffers or unrelated HTTP work. Broader connection/request admission remains a
+separate deployment-availability review item; this correction does not introduce
+an arbitrary Uvicorn concurrency limit or claim complete HTTP overload protection.
+Per-call admission also does not make an entire HTTP request one transaction:
+/auth/me may commit its authorized touch before a later display read returns 503.
+
 ## 6. Route and permission inventory
 
 | Route | Access and behavior |
@@ -430,6 +454,39 @@ timeout. A pass does not prove zero future contention or production capacity.
 
 ### 9.1 Reproducible deployed-HTTPS procedure (Windows and Arch)
 
+#### Approved original-peer trust amendment, 2026-10-23
+
+The user explicitly approved moving proxy-header trust enforcement into the P4
+application boundary. Uvicorn proxy processing rewrites ASGI client/scheme before
+application middleware executes and does not preserve the original socket peer.
+It therefore must be disabled using --no-proxy-headers in the supported launcher.
+The application must preserve the original ASGI peer before normalization, reject
+untrusted deployed peers, then independently validate forwarded metadata. Never
+infer proxy trust from a forwarded client address or asserted HTTPS alone.
+
+Only one X-Forwarded-Proto=https, one X-Forwarded-Host matching the configured
+external authority and one X-Forwarded-For containing a canonical individual IP
+are accepted from an explicitly trusted peer. Missing, duplicate, malformed,
+contradictory or additional security-relevant forwarding metadata is rejected.
+Forwarded and X-Forwarded-Port remain stripped by Caddy; local-development mode
+accepts no proxy metadata. The validated forwarded client is used for admission
+only after peer trust is established. Cookie/authorization context comes from
+this validated boundary, never arbitrary headers.
+
+Loopback source IP is an operational trust assumption, not cryptographic proof
+of Caddy identity. Restrict backend/host access to trusted processes. A malicious
+local process able to impersonate a trusted loopback peer remains outside that
+identity guarantee. The existing Caddy strip/replace rules below are unchanged.
+
+Required tests cover valid trusted forwarding, untrusted actual peers with forged
+scheme/client headers, direct HTTP, missing/duplicate/conflicting metadata,
+invalid client IP/Host/scheme, separate original and forwarded identities,
+limiter source accounting and launcher refusal of proxy rewriting/multiple
+workers. Run injected-ASGI tests and real loopback socket-source checks on both
+platforms, identifying each as such. Neither replaces P6's trusted TLS/browser
+procedure or formal HTTP contention gate.
+
+
 This is a future acceptance procedure, not executed evidence. On each OS use a
 disposable VM/test environment, the same implementation commit, one app worker,
 a disposable DELETE database, browser, mkcert and Caddy; record exact versions.
@@ -448,8 +505,16 @@ or create certificates during this documentation task.
    allowed external Host `localhost:8443`, authentication secret supplied privately,
    docs disabled and trusted proxy peer exactly `127.0.0.1` (not wildcard or all
    private networks). Start the backend on `127.0.0.1:8000`, one worker, with
-   Uvicorn `--proxy-headers --forwarded-allow-ips 127.0.0.1`. No application source
-   change is needed for testing beyond the planned configuration support. Use
+   the supported launcher with Uvicorn proxy rewriting disabled:
+
+   ```text
+   python -m network_monitoring.serve --no-proxy-headers --port 8000
+   ```
+
+   Supply the validated settings above and NM_DATABASE_PATH pointing to an
+   explicitly migrated database. The launcher binds the configured loopback
+   address with one worker, disables access logging and enforces proxy_headers=False.
+   Use
    isolated fixtures or the narrow bootstrap, never committed/default credentials.
 3. Run Caddy using the following test configuration from that private directory.
    It binds loopback, disables automatic HTTP redirects, terminates TLS using the

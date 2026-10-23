@@ -9,12 +9,16 @@ from .security import CredentialInputError, parse_credentials
 
 class Authentication:
     def __init__(self, store: AuthStore, passwords: PasswordVerifier,
-                 admission: AdmissionPort, proofs: Proofs, *, clock=lambda: time_ns() // 1000):
+                 admission: AdmissionPort, proofs: Proofs, *, clock=lambda: time_ns() // 1000,
+                 db_work=asyncio.to_thread):
         self.store = store
         self.passwords = passwords
         self.admission = admission
         self.proofs = proofs
         self.clock = clock
+        # P4 always injects its lifespan-owned bounded DB scheduler. The default
+        # preserves standalone P3 composition; authentication policy is unchanged.
+        self._db_work = db_work
 
     def _now(self):
         now = self.clock()
@@ -52,7 +56,7 @@ class Authentication:
             else:
                 if principal is not None:
                     raise AuthFailure('already_authenticated')
-        account = await asyncio.to_thread(self.store.account, credentials.username)
+        account = await self._db_work(self.store.account, credentials.username)
         matched = await self.passwords.verify(credentials.password,
             account.password_hash if account else None, enabled=account.enabled if account else False)
         if not matched or account is None:
@@ -62,7 +66,7 @@ class Authentication:
         if now > 2**63-1 - 43_200_000_000:
             raise AuthFailure('invalid_clock')
         material = self.proofs.new_session()
-        inserted = await asyncio.to_thread(self.store.insert, self.proofs.digest(material.token),
+        inserted = await self._db_work(self.store.insert, self.proofs.digest(material.token),
             account.user_id, account.password_hash, now)
         if not inserted:
             raise AuthFailure('invalid_credentials')
@@ -76,7 +80,7 @@ class Authentication:
         captured = self._now() if now is None else now
         if type(captured) is not int or not 0 <= captured <= 2**63-1:
             raise AuthFailure('invalid_clock')
-        result = await asyncio.to_thread(self.store.resolve, digest, captured, allowed)
+        result = await self._db_work(self.store.resolve, digest, captured, allowed)
         if result.principal is None:
             raise AuthFailure(result.failure)
         self.authorize(result.principal, capability)
@@ -105,7 +109,7 @@ class Authentication:
         digest = self.proofs.digest(token)
         if not self.proofs.verify_session(token, proof):
             raise AuthFailure('csrf_invalid')
-        result = await asyncio.to_thread(self.store.revoke, digest, self._now())
+        result = await self._db_work(self.store.revoke, digest, self._now())
         if result == 'missing':
             raise AuthFailure('unauthenticated')
         if result == 'clock_invalid':
@@ -116,4 +120,4 @@ class Authentication:
 
     async def cleanup(self, *, batches=10):
         # Explicit offline coordination primitive, never called by resolve/GET.
-        return await asyncio.to_thread(self.store.cleanup, self._now(), batches=batches)
+        return await self._db_work(self.store.cleanup, self._now(), batches=batches)

@@ -53,9 +53,16 @@ class StoreAdapter:
         return self._call(self.sessions.insert, digest, user_id, expected_hash, now)
 
     def resolve(self, digest, now, allowed_roles):
-        touched = self._call(self.sessions.touch, digest, now, allowed_roles=allowed_roles)
+        evaluated = None
+        def sample():
+            nonlocal evaluated
+            evaluated = now() if callable(now) else now
+            return evaluated
+        touched = self._call(self.sessions.touch, digest, sample, allowed_roles=allowed_roles)
         if touched is not None:
             return Resolution(Principal(*touched))
+        # Reuse the transaction sample for diagnosis; never read the clock twice.
+        now = evaluated
         # Failure-only diagnosis. This subsequent read can NEVER grant a principal
         # or authenticate from a snapshot; a concurrent change still fails closed.
         def diagnose():

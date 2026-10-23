@@ -49,7 +49,7 @@ class Authentication:
         self._admit(self.admission.credentials(peer, credentials.username))
         if existing_session is not None:
             try:
-                principal = await self.resolve(existing_session, now=now)
+                principal = await self.resolve(existing_session)
             except AuthFailure as exc:
                 if exc.code not in {'invalid_session', 'unauthenticated'}:
                     raise
@@ -77,10 +77,12 @@ class Authentication:
         allowed = roles_for(capability)
         if not allowed:
             raise AuthFailure('access_denied')
-        captured = self._now() if now is None else now
-        if type(captured) is not int or not 0 <= captured <= 2**63-1:
+        # Live resolution samples once under the store's writer reservation.
+        # Explicit timestamps remain deterministic fixed-time test inputs.
+        if now is not None and (type(now) is not int or not 0 <= now <= 2**63-1):
             raise AuthFailure('invalid_clock')
-        result = await self._db_work(self.store.resolve, digest, captured, allowed)
+        evaluation_time = self._now if now is None else now
+        result = await self._db_work(self.store.resolve, digest, evaluation_time, allowed)
         if result.principal is None:
             raise AuthFailure(result.failure)
         self.authorize(result.principal, capability)

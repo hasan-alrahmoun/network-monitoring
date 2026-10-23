@@ -36,8 +36,12 @@ and authentication use cases. P4 integrates HTTP authentication under the
 [P4 integration report](docs/T08-P4-http-auth-integration.md). P1-P4 have qualified
 acceptance. P5 adds explicit offline bootstrap/cleanup tools; see the
 [P5 report](docs/T08-P5-bootstrap-cleanup.md) for verification and review status.
-P6 deployment/contention acceptance remains outstanding. No production-readiness
-claim is included. Gate A stays conditional/open;
+P6 is submitted for [qualified university MVP review](docs/T08-P6-MVP-qualified-status.md):
+functional/security verification in the tested scope and independent lock recovery
+passed on both platforms. **Advanced performance acceptance is incomplete (35/36
+official runs passed; Arch p95 293.910 ms >250 ms remains an unresolved exception).**
+HTTPS/browser acceptance is pending and unverified. This is not full T08 acceptance
+or production certification. Gate A stays conditional/open;
 P1-EX-WIN-NOSWAP-01 remains unresolved.
 
 ## Setup and run

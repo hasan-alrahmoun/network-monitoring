@@ -111,13 +111,18 @@ class SessionRepository:
 
         Return current account ID/role only after commit, or None. No application
         capability mapping is defined here. Unknown roles always fail closed.
+        A supplied clock is evaluated once after BEGIN IMMEDIATE succeeds;
+        integer inputs preserve explicit deterministic storage/test operations.
         """
         _digest(digest)
-        _time(now)
+        if not callable(now):
+            _time(now)
         allowed = frozenset(allowed_roles)
         if not allowed <= {'Administrator', 'Viewer'}:
             raise ValueError('invalid_session_roles')
         with self._transaction(write=True) as c:
+            now = now() if callable(now) else now
+            _time(now)
             account = select(users.c.id).join(roles).where(
                 users.c.enabled == True, roles.c.name.in_(allowed))
             changed = c.execute(update(sessions).where(

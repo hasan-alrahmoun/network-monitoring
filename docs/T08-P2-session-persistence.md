@@ -32,7 +32,11 @@ Changed files:
 
 Migration 0001, historical T06/T07 evidence, P1 hashing/admission/configuration,
 dependency declarations, application composition and HTTP routes are unchanged.
-No commit, push or merge was performed.
+At the earlier implementation/verification stage, no commit, push or merge had
+been performed. P2 was subsequently committed as
+`8b9b13189707d9d1cdf8c36457a7b72db0ae4fa6` and published in
+[PR #3](https://github.com/hasan-alrahmoun/network-monitoring/pull/3).
+The present follow-up changes this report only; no merge has been performed.
 
 ## Schema and update guard
 
@@ -173,13 +177,18 @@ started the same VM headlessly with vmrun, retained strict host-key checking and
 used the established private key locally with IdentitiesOnly/BatchMode and no
 password prompts. No keys were transferred. Private verification parent:
 `/home/hasan/t08-p2-verify.I4NbBiaw`. Its new project/venv/logs do not overwrite P1
-artifacts. The VM remains running after verification.
+artifacts. The VM was left running at the end of that verification; this report
+does not assert its current runtime state.
 
 Transferred 74 selected project files, excluding ignored environments/caches,
 Git metadata, secrets and these later P2 documentation artifacts. Manifest SHA-256:
 `845b288fefc617d7fe33207183940abbfe77f1557972740392de3da52d889a6f`.
 Arch checked every file before/after tests; Windows files were compared with the
-same manifest after tests. This identifies an uncommitted snapshot, not a commit.
+same manifest after tests. This manifest identifies the earlier uncommitted
+verification snapshot. Its implementation was subsequently included in accepted
+commit `8b9b13189707d9d1cdf8c36457a7b72db0ae4fa6`; the current PR branch
+contains that commit and this documentation-only correction. The original
+verification JSON and its snapshot provenance remain unchanged.
 Local orchestration and raw results remain under `.venv-t08-p2-verification`;
 portable evidence includes the runner and bootstrap source.
 
@@ -194,9 +203,43 @@ failure or new acceptance exception remains.
 
 ## Acceptance boundary
 
-P2 implementation and repository-level verification are complete, **subject to
-independent review**. No independent reviewer outcome is inferred from these tests.
-No commit, push, merge or P3–P6 implementation is authorized by this report.
+### Supplied independent static-review outcome
+
+On 2026-10-23, the user reported that the independent static review of the P2
+package **identified no blocking defect in the reviewed implementation**.
+P2 receives **qualified acceptance only**, within that reviewed source scope.
+This is a dated record of the user-supplied outcome, not a new independent review
+performed by the assistant. No reviewer identity or separate reviewer log was
+supplied or invented.
+
+The review inspected the packaged P2 source based on merged P1 commit
+`e71b22ca9a9c3cca859ff19ee614655e337da269`. Review package ZIP SHA-256:
+`22cc4353495ee01c9e7e3cbe754b81404be25cc4f887eb0ffb21ad7d669ac982`.
+That package remains an immutable earlier snapshot; it does not include this
+subsequent acceptance-documentation correction.
+
+Static source inspection is distinct from the recorded agent-executed Windows
+and Arch test evidence above and in `T08-P2-verification.json`. The supplied
+review outcome does **not** establish that the independent reviewer reran all
+658 tests, the migration cycle, benchmarks or platform checks. Those results
+retain their recorded execution and snapshot provenance. The final pre-commit
+Windows run below is also agent-executed evidence, not reviewer execution.
+
+### Direct-SQL trust boundary
+
+The update trigger prevents prohibited UPDATE operations on retained session
+rows, including immutable-field changes and reversal of terminal revocation.
+It does **not** prevent a sufficiently privileged actor from directly deleting
+and reinserting session records, or changing database schema. It must not be
+represented as protection against a privileged database writer. SQLite file and
+write access must remain restricted to trusted application and maintenance
+processes. Normal repository operations do not implement deletion/reinsertion
+as a revocation bypass; duplicate digest insertion fails while the row exists.
+
+P2's accepted implementation was committed and published as identified above.
+The current user request authorizes this documentation-only follow-up commit
+and normal push to PR #3. It does not authorize merge or P3-P6 work. Qualified
+acceptance is not production readiness or full T08 acceptance.
 
 The separate P4/P6 real HTTP session-touch contention gate remains outstanding:
 18 measured runs/platform, each 1000 requests, required latency/error/integrity
@@ -208,7 +251,7 @@ production capacity claim. Gate A remains conditional/open and
 P1-EX-WIN-NOSWAP-01 remains explicitly unproven.
 
 
-### Final pre-commit verification
+### Recorded final pre-commit verification
 
 On 2026-10-23, after recording the supplied static-review outcome, ran the local
 Windows CPython 3.14.3 / SQLite 3.50.4 safe regression:
@@ -219,8 +262,9 @@ Windows CPython 3.14.3 / SQLite 3.50.4 safe regression:
 git diff --check
 ```
 
-This is a new agent-executed local check, not a reviewer-run test or new Arch
-verification. The earlier Arch evidence retains its original provenance. The
+This was the agent-executed local check before the original P2 commit, not a
+reviewer-run test, a new Arch verification or a test run for this documentation
+correction. The earlier Arch evidence retains its original provenance. The
 final scope is exactly the eight files listed above. All source, tests and
 verification JSON still match the reviewed package; only this acceptance report
 changed afterward. Targeted secret-pattern checks found no private keys, GitHub

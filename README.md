@@ -30,6 +30,13 @@ pass; final Arch VM results are user-supplied (Python 3.14.8 / SQLite 3.54.0).
 Migrations are explicit, outside startup:
 `python -m alembic -x database=DISPOSABLE_PATH.sqlite upgrade head`.
 
+T08 **P1 only** adds isolated password, configuration and resource-control services,
+not yet wired into FastAPI. See the [design and acceptance plan](docs/T08-security-design-and-plan.md)
+and [P1 implementation evidence](docs/T08-P1-password-security.md).
+No sessions, revision 0002, authentication routes, login UI or bootstrap exist yet.
+Run the separate Argon2 benchmark with `python scripts/benchmark_argon2.py`;
+it outputs timing and process-memory observations without credentials.
+
 ## Setup and run
 
 Run from the project root. Create an isolated environment:

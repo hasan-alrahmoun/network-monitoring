@@ -1,0 +1,256 @@
+{
+  "guest_directory": "/home/hasan/t08-p1-verify.3NgPJyJT",
+  "verification": {
+    "baseline": "b403b464fafa9d68c28ab7a7230d9587e113adba",
+    "manifest_digest": "efbe49fe1bb5a3006e07c0e6480045c8e487dcc059be7b40cef2b4ebe17b8028",
+    "implementation_digest": "b8d26f32b97b52a77d17ea7929fbf80722c18713235e18c422a5a20b6691b74e",
+    "python": "3.14.8",
+    "sqlite": "3.54.0",
+    "os_release": "NAME=\"Arch Linux\"\nPRETTY_NAME=\"Arch Linux\"\nID=arch\nBUILD_ID=rolling\nANSI_COLOR=\"38;2;23;147;209\"\nHOME_URL=\"https://archlinux.org/\"\nDOCUMENTATION_URL=\"https://wiki.archlinux.org/\"\nSUPPORT_URL=\"https://bbs.archlinux.org/\"\nBUG_REPORT_URL=\"https://gitlab.archlinux.org/groups/archlinux/-/issues\"\nPRIVACY_POLICY_URL=\"https://terms.archlinux.org/docs/privacy-policy/\"\nLOGO=archlinux-logo\n",
+    "kernel": "7.2.9-arch1-1",
+    "machine": "x86_64",
+    "cpu_count": 2,
+    "pins": {
+      "icmplib": "3.0.4",
+      "pysnmp": "7.1.30",
+      "pyasn1": "0.6.4",
+      "SQLAlchemy": "2.0.55",
+      "alembic": "1.20.1",
+      "Mako": "1.4.3",
+      "MarkupSafe": "3.0.4",
+      "greenlet": "3.5.6",
+      "setuptools": "82.0.1",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "click": "8.5.0",
+      "fastapi": "0.159.1",
+      "h11": "0.16.0",
+      "httpcore2": "2.16.0",
+      "httpx2": "2.16.0",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "opentelemetry-api": "1.45.1",
+      "packaging": "26.3",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.1",
+      "pydantic-core": "2.50.1",
+      "pygments": "2.21.0",
+      "pytest": "9.1.1",
+      "starlette": "1.9.0",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.4",
+      "uvicorn": "0.54.0",
+      "argon2-cffi": "25.1.0",
+      "argon2-cffi-bindings": "26.1.0",
+      "cffi": "2.1.1",
+      "pycparser": "3.12"
+    },
+    "marker_exclusions": [
+      "colorama==0.4.6; sys_platform == \"win32\""
+    ],
+    "commands": [
+      {
+        "args": [
+          "/home/hasan/t08-p1-verify.3NgPJyJT/venv/bin/python",
+          "scripts/check_dev_dependencies.py"
+        ],
+        "exit": 0,
+        "log": "03-imports.txt"
+      },
+      {
+        "args": [
+          "/home/hasan/t08-p1-verify.3NgPJyJT/venv/bin/python",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "exit": 0,
+        "log": "04-pip-check.txt"
+      },
+      {
+        "args": [
+          "/home/hasan/t08-p1-verify.3NgPJyJT/venv/bin/python",
+          "-m",
+          "pytest",
+          "tests/test_security_passwords.py",
+          "tests/test_security_config.py",
+          "tests/test_security_resources.py",
+          "-W",
+          "error"
+        ],
+        "exit": 0,
+        "log": "05-targeted.txt"
+      },
+      {
+        "args": [
+          "/home/hasan/t08-p1-verify.3NgPJyJT/venv/bin/python",
+          "scripts/check_t07.py"
+        ],
+        "exit": 0,
+        "log": "06-safe-regression.txt"
+      },
+      {
+        "args": [
+          "/home/hasan/t08-p1-verify.3NgPJyJT/venv/bin/python",
+          "scripts/check_startup.py"
+        ],
+        "exit": 0,
+        "log": "07-startup.txt"
+      },
+      {
+        "args": [
+          "/home/hasan/t08-p1-verify.3NgPJyJT/venv/bin/python",
+          "scripts/benchmark_argon2.py",
+          "--output",
+          "/home/hasan/t08-p1-verify.3NgPJyJT/argon2-arch.json"
+        ],
+        "exit": 0,
+        "log": "08-benchmark.txt"
+      }
+    ],
+    "swap_summary": {
+      "interval_s": 0.02,
+      "elapsed_s": 4.39198537700031,
+      "before": {
+        "pswpin": 0,
+        "pswpout": 0,
+        "swap_total_kib": 3765756,
+        "swap_free_kib": 3765756,
+        "swap_cached_kib": 0
+      },
+      "after": {
+        "pswpin": 0,
+        "pswpout": 0,
+        "swap_total_kib": 3765756,
+        "swap_free_kib": 3765756,
+        "swap_cached_kib": 0
+      },
+      "sample_count": 213,
+      "process_samples": 213,
+      "max_process_swap_kib": 0,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "max_observed_sample_gap_s": 0.02153476400053478
+    },
+    "failures": [],
+    "snapshot_unchanged_after_checks": true
+  },
+  "benchmark": {
+    "python": "3.14.8",
+    "platform": "Linux-7.2.9-arch1-1-x86_64-with-glibc2.44",
+    "processor": "",
+    "versions": {
+      "argon2-cffi": "25.1.0",
+      "argon2-cffi-bindings": "26.1.0",
+      "cffi": "2.1.1",
+      "pycparser": "3.12"
+    },
+    "profile": {
+      "algorithm": "argon2id",
+      "version": 19,
+      "memory_kib": 65536,
+      "time_cost": 3,
+      "parallelism": 1,
+      "salt_bytes": 16,
+      "hash_bytes": 32
+    },
+    "sequential": {
+      "hash": {
+        "samples": 20,
+        "median_ms": 89.2133585002739,
+        "p95_ms": 93.22668200002227,
+        "max_ms": 101.28690599958645
+      },
+      "verify": {
+        "samples": 20,
+        "median_ms": 88.15417599998909,
+        "p95_ms": 97.97616099967854,
+        "max_ms": 117.4006780001946
+      }
+    },
+    "two_concurrent_jobs": {
+      "hash": {
+        "wall_ms": 240.97700800120947,
+        "job_ms": [
+          239.6009040003264,
+          102.49686999850383
+        ]
+      },
+      "verify": {
+        "wall_ms": 105.268163000801,
+        "job_ms": [
+          89.66175800014753,
+          104.755420001311
+        ]
+      }
+    },
+    "observed_peak_rss_mib": {
+      "before_adapter": 27.10546875,
+      "after_sequential": 91.25,
+      "after_concurrent": 155.66796875
+    },
+    "memory_method": "OS process peak working set (Windows) or ru_maxrss (Unix)",
+    "no_swap_verified": false,
+    "limitations": "Process memory includes overhead; swapping not measured. Local microbenchmark, not production capacity.",
+    "sequential_p95_target_met": true
+  },
+  "swap": {
+    "interval_s": 0.02,
+    "elapsed_s": 4.39198537700031,
+    "before": {
+      "pswpin": 0,
+      "pswpout": 0,
+      "swap_total_kib": 3765756,
+      "swap_free_kib": 3765756,
+      "swap_cached_kib": 0
+    },
+    "after": {
+      "pswpin": 0,
+      "pswpout": 0,
+      "swap_total_kib": 3765756,
+      "swap_free_kib": 3765756,
+      "swap_cached_kib": 0
+    },
+    "sample_count": 213,
+    "process_samples": 213,
+    "max_process_swap_kib": 0,
+    "pswpin_delta": 0,
+    "pswpout_delta": 0,
+    "max_observed_sample_gap_s": 0.02153476400053478,
+    "sampled_system_pswpin_minmax": [
+      0,
+      0
+    ],
+    "sampled_system_pswpout_minmax": [
+      0,
+      0
+    ],
+    "sampled_swap_free_kib_minmax": [
+      3765756,
+      3765756
+    ],
+    "sampled_process_swap_kib_minmax": [
+      0,
+      0
+    ]
+  },
+  "logs": {
+    "03-imports.txt": "pytest==9.1.1: importable\nhttpx2==2.16.0: importable\nSQLAlchemy==2.0.55: importable\nalembic==1.20.1: importable\npysnmp==7.1.30: importable\nicmplib==3.0.4: importable\nargon2-cffi==25.1.0: importable\nargon2-cffi-bindings==26.1.0: importable\ncffi==2.1.1: importable\npycparser==3.12: importable\n",
+    "04-pip-check.txt": "No broken requirements found.\n",
+    "05-targeted.txt": "============================= test session starts ==============================\nplatform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0\nrootdir: /home/hasan/t08-p1-verify.3NgPJyJT/project\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1\ncollected 90 items\n\ntests/test_security_passwords.py ....................................... [ 43%]\n.........                                                                [ 53%]\ntests/test_security_config.py ..........................                 [ 82%]\ntests/test_security_resources.py ................                        [100%]\n\n============================== 90 passed in 0.73s ==============================\n",
+    "06-safe-regression.txt": "============================= test session starts ==============================\nplatform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0\nrootdir: /home/hasan/t08-p1-verify.3NgPJyJT/project\nconfigfile: pyproject.toml\nplugins: anyio-4.15.1\ncollected 522 items\n\ntests/test_development_dependencies.py .                                 [  0%]\ntests/test_icmp.py ........................................              [  7%]\ntests/test_persistence.py .............................................. [ 16%]\n........................................................................ [ 30%]\n........................................................................ [ 44%]\n.....................................                                    [ 51%]\ntests/test_security_config.py ..........................                 [ 56%]\ntests/test_security_passwords.py ....................................... [ 63%]\n.........                                                                [ 65%]\ntests/test_security_resources.py ................                        [ 68%]\ntests/test_smoke.py .                                                    [ 68%]\ntests/test_snmp.py ..................................                    [ 75%]\ntests/test_snmp_worker_result.py ....................................... [ 82%]\n........................                                                 [ 87%]\ntests/test_sqlite_feasibility.py s.s.ss..s.s.s.s..                       [ 90%]\ntests/test_sqlite_test_safety.py .                                       [ 90%]\ntests/test_syslog.py .......................................             [ 98%]\ntests/test_syslog_loopback_harness.py .........                          [100%]\n\n=========================== short test summary info ============================\nSKIPPED [6] tests/test_sqlite_feasibility.py: WAL prohibited on SQLite 3.50.4; DELETE-only T07 regression\nSKIPPED [2] tests/test_sqlite_feasibility.py:43: WAL prohibited on SQLite 3.50.4; DELETE-only T07 regression\n======================== 514 passed, 8 skipped in 5.24s ========================\n",
+    "07-startup.txt": "PASS: Uvicorn startup; GET /health -> 200 {\"status\": \"ok\"}\n",
+    "08-benchmark.txt": "{\n  \"python\": \"3.14.8\",\n  \"platform\": \"Linux-7.2.9-arch1-1-x86_64-with-glibc2.44\",\n  \"processor\": \"\",\n  \"versions\": {\n    \"argon2-cffi\": \"25.1.0\",\n    \"argon2-cffi-bindings\": \"26.1.0\",\n    \"cffi\": \"2.1.1\",\n    \"pycparser\": \"3.12\"\n  },\n  \"profile\": {\n    \"algorithm\": \"argon2id\",\n    \"version\": 19,\n    \"memory_kib\": 65536,\n    \"time_cost\": 3,\n    \"parallelism\": 1,\n    \"salt_bytes\": 16,\n    \"hash_bytes\": 32\n  },\n  \"sequential\": {\n    \"hash\": {\n      \"samples\": 20,\n      \"median_ms\": 89.2133585002739,\n      \"p95_ms\": 93.22668200002227,\n      \"max_ms\": 101.28690599958645\n    },\n    \"verify\": {\n      \"samples\": 20,\n      \"median_ms\": 88.15417599998909,\n      \"p95_ms\": 97.97616099967854,\n      \"max_ms\": 117.4006780001946\n    }\n  },\n  \"two_concurrent_jobs\": {\n    \"hash\": {\n      \"wall_ms\": 240.97700800120947,\n      \"job_ms\": [\n        239.6009040003264,\n        102.49686999850383\n      ]\n    },\n    \"verify\": {\n      \"wall_ms\": 105.268163000801,\n      \"job_ms\": [\n        89.66175800014753,\n        104.755420001311\n      ]\n    }\n  },\n  \"observed_peak_rss_mib\": {\n    \"before_adapter\": 27.10546875,\n    \"after_sequential\": 91.25,\n    \"after_concurrent\": 155.66796875\n  },\n  \"memory_method\": \"OS process peak working set (Windows) or ru_maxrss (Unix)\",\n  \"no_swap_verified\": false,\n  \"limitations\": \"Process memory includes overhead; swapping not measured. Local microbenchmark, not production capacity.\",\n  \"sequential_p95_target_met\": true\n}\n"
+  },
+  "provenance": {
+    "date": "2026-10-23",
+    "branch": "feature/t08-authentication-access-control",
+    "status": "uncommitted P1 tree copied from Windows; no implementation edits",
+    "all_files_digest": "efbe49fe1bb5a3006e07c0e6480045c8e487dcc059be7b40cef2b4ebe17b8028",
+    "implementation_files": 55
+  },
+  "executed_check_script": "from pathlib import Path\nfrom importlib.metadata import distributions\nimport hashlib,json,os,platform,re,sqlite3,subprocess,sys,time\nfrom packaging.requirements import Requirement\nwork=Path(\"/home/hasan/t08-p1-verify.3NgPJyJT\")\nroot=work/\"project\"\npython=str(work/\"venv/bin/python\")\nassert Path(sys.executable).resolve()==Path(python).resolve()\nmanifest=json.loads((root/\"TRANSFER-MANIFEST.json\").read_text())\nfor name,digest in manifest[\"files\"].items():\n    assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name\nnorm=lambda s:re.sub(r\"[-_.]+\",\"-\",s).lower()\ninstalled={norm(d.metadata[\"Name\"]):d.version for d in distributions()}\npins={}\nskipped=[]\nfor line in (root/\"requirements-dev.lock\").read_text().splitlines():\n    if not line.strip() or line.startswith(\"#\"): continue\n    req=Requirement(line)\n    if req.marker and not req.marker.evaluate():\n        skipped.append(str(req))\n        continue\n    expected=next(iter(req.specifier)).version\n    assert installed[norm(req.name)]==expected,(req.name,expected,installed.get(norm(req.name)))\n    pins[req.name]=expected\nsummary={\"baseline\":manifest[\"baseline\"],\"manifest_digest\":manifest[\"manifest_digest\"],\"implementation_digest\":manifest[\"implementation_digest\"],\n \"python\":platform.python_version(),\"sqlite\":sqlite3.sqlite_version,\"os_release\":Path(\"/etc/os-release\").read_text(),\n \"kernel\":platform.release(),\"machine\":platform.machine(),\"cpu_count\":os.cpu_count(),\"pins\":pins,\"marker_exclusions\":skipped,\"commands\":[]}\nprint(\"EXACT_PINS_VERIFIED\",len(pins),\"MARKER_EXCLUSIONS\",skipped,flush=True)\nprint(\"ENVIRONMENT\",json.dumps({k:summary[k] for k in (\"python\",\"sqlite\",\"kernel\",\"machine\",\"cpu_count\",\"pins\")}),flush=True)\nfailures=[]\nfor name,args in [\n (\"03-imports\",[python,\"scripts/check_dev_dependencies.py\"]),\n (\"04-pip-check\",[python,\"-m\",\"pip\",\"check\"]),\n (\"05-targeted\",[python,\"-m\",\"pytest\",\"tests/test_security_passwords.py\",\"tests/test_security_config.py\",\"tests/test_security_resources.py\",\"-W\",\"error\"]),\n (\"06-safe-regression\",[python,\"scripts/check_t07.py\"]),\n (\"07-startup\",[python,\"scripts/check_startup.py\"]),\n]:\n    print(\"COMMAND\",args,flush=True)\n    result=subprocess.run(args,cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)\n    (work/\"logs\"/(name+\".txt\")).write_text(result.stdout)\n    summary[\"commands\"].append({\"args\":args,\"exit\":result.returncode,\"log\":name+\".txt\"})\n    print(result.stdout,flush=True)\n    if result.returncode: failures.append(name)\ndef system_swap():\n    values=dict(line.split() for line in Path(\"/proc/vmstat\").read_text().splitlines())\n    memory={line.split(\":\")[0]:int(line.split()[1]) for line in Path(\"/proc/meminfo\").read_text().splitlines()}\n    return {\"pswpin\":int(values[\"pswpin\"]),\"pswpout\":int(values[\"pswpout\"]),\n            \"swap_total_kib\":memory[\"SwapTotal\"],\"swap_free_kib\":memory[\"SwapFree\"],\"swap_cached_kib\":memory[\"SwapCached\"]}\nbefore=system_swap()\nsamples=[]\nargs=[python,\"scripts/benchmark_argon2.py\",\"--output\",str(work/\"argon2-arch.json\")]\nstart=time.monotonic()\nwith (work/\"logs/08-benchmark.txt\").open(\"w\") as out:\n    proc=subprocess.Popen(args,cwd=root,stdin=subprocess.DEVNULL,stdout=out,stderr=subprocess.STDOUT,text=True)\n    while proc.poll() is None:\n        t=time.monotonic()-start\n        if t>120:\n            proc.kill()\n            proc.wait()\n            failures.append(\"benchmark_deadline\")\n            break\n        try:\n            status=dict(line.split(\":\",1) for line in Path(f\"/proc/{proc.pid}/status\").read_text().splitlines() if \":\" in line)\n            sample={\"elapsed_s\":t,\"system\":system_swap()}\n            for key in (\"VmSwap\",\"VmRSS\",\"VmHWM\"):\n                if key in status: sample[key+\"_kib\"]=int(status[key].split()[0])\n            samples.append(sample)\n        except FileNotFoundError:\n            pass\n        time.sleep(.02)\n    rc=proc.wait()\nafter=system_swap()\nswap={\"interval_s\":.02,\"elapsed_s\":time.monotonic()-start,\"before\":before,\"after\":after,\"sample_count\":len(samples),\n      \"process_samples\":sum(\"VmSwap_kib\" in x for x in samples),\n      \"max_process_swap_kib\":max((x.get(\"VmSwap_kib\",0) for x in samples),default=None),\n      \"pswpin_delta\":after[\"pswpin\"]-before[\"pswpin\"],\"pswpout_delta\":after[\"pswpout\"]-before[\"pswpout\"],\n      \"max_observed_sample_gap_s\":max((b[\"elapsed_s\"]-a[\"elapsed_s\"] for a,b in zip(samples,samples[1:])),default=None),\n      \"samples\":samples}\n(work/\"swap-observation.json\").write_text(json.dumps(swap,indent=2)+\"\\n\")\nsummary[\"commands\"].append({\"args\":args,\"exit\":rc,\"log\":\"08-benchmark.txt\"})\nprint(\"BENCHMARK_EXIT\",rc,flush=True)\nprint((work/\"logs/08-benchmark.txt\").read_text(),flush=True)\nprint(\"SWAP_SUMMARY\",json.dumps({k:v for k,v in swap.items() if k!=\"samples\"}),flush=True)\nif rc: failures.append(\"benchmark\")\nsummary[\"swap_summary\"]={k:v for k,v in swap.items() if k!=\"samples\"}\nsummary[\"failures\"]=failures\nfor name,digest in manifest[\"files\"].items():\n    assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name\nsummary[\"snapshot_unchanged_after_checks\"]=True\n(work/\"verification-summary.json\").write_text(json.dumps(summary,indent=2)+\"\\n\")\nprint(\"SNAPSHOT_UNCHANGED_AFTER_CHECKS\",flush=True)\nprint(\"FAILURES\",failures,flush=True)\nsys.exit(bool(failures))\n",
+  "executed_install_script": "from pathlib import Path\nimport hashlib,json,platform,subprocess,sys,tarfile\nwork=Path(\"/home/hasan/t08-p1-verify.3NgPJyJT\")\nroot=work/\"project\"\nroot.mkdir(mode=0o700)\nwith tarfile.open(work/\"p1.tar.gz\") as tar:\n    tar.extractall(root,filter=\"data\")\nmanifest=json.loads((root/\"TRANSFER-MANIFEST.json\").read_text())\nfor name,digest in manifest[\"files\"].items():\n    assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name\ndigest=hashlib.sha256(\"\".join(f\"{n}\\0{v}\\n\" for n,v in sorted(manifest[\"files\"].items())).encode()).hexdigest()\nassert digest==manifest[\"manifest_digest\"]\nassert manifest[\"implementation_digest\"]==\"b8d26f32b97b52a77d17ea7929fbf80722c18713235e18c422a5a20b6691b74e\"\nassert platform.system()==\"Linux\" and \"ID=arch\" in Path(\"/etc/os-release\").read_text()\nassert sys.version_info[:2]==(3,14)\nprint(\"TRANSFER_VERIFIED\",len(manifest[\"files\"]),digest,flush=True)\nprint(\"IMPLEMENTATION\",manifest[\"implementation_digest\"],\"BASELINE\",manifest[\"baseline\"],flush=True)\n(work/\"logs\").mkdir()\nsubprocess.run([sys.executable,\"-m\",\"venv\",str(work/\"venv\")],check=True,stdin=subprocess.DEVNULL)\npython=str(work/\"venv/bin/python\")\nfor name,args in [\n    (\"01-locked-install\",[python,\"-m\",\"pip\",\"install\",\"-r\",\"requirements-dev.lock\"]),\n    (\"02-editable-install\",[python,\"-m\",\"pip\",\"install\",\"--no-build-isolation\",\"--no-deps\",\"-e\",\".[dev]\"]),\n]:\n    print(\"COMMAND\",args,flush=True)\n    result=subprocess.run(args,cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)\n    (work/\"logs\"/(name+\".txt\")).write_text(result.stdout)\n    print(result.stdout[-9000:],flush=True)\n    print(\"EXIT\",result.returncode,flush=True)\n    if result.returncode: sys.exit(result.returncode)\n"
+}

@@ -33,3 +33,9 @@ truststore==0.10.5
 typing-extensions==4.16.0
 typing-inspection==0.4.4
 uvicorn==0.54.0
+
+# T08 P1: enumerated from clean Windows CPython 3.14.3 install; prior pins asserted unchanged.
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.1.0
+cffi==2.1.1
+pycparser==3.12

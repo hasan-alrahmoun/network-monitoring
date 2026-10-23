@@ -69,7 +69,7 @@ def test_migration_repeat_parity_downgrade_reupgrade(database):
     with engine.connect() as c:
         assert c.scalar(select(m.devices.c.id)) is None
         assert compare_metadata(MigrationContext.configure(c), m.metadata) == []
-        assert c.exec_driver_sql("SELECT name FROM sqlite_master WHERE type='trigger'").scalars().all() == ["alerts_resolved_terminal"]
+        assert c.exec_driver_sql("SELECT name FROM sqlite_master WHERE type='trigger'").scalars().all() == ["alerts_resolved_terminal", "auth_sessions_update_guard"]
         assert c.exec_driver_sql("PRAGMA foreign_key_check").all() == []
         assert c.exec_driver_sql("PRAGMA integrity_check").scalar() == "ok"
 

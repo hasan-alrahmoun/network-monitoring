@@ -240,3 +240,39 @@ mapper_registry.map_imperatively(Alert, alerts, properties={
     "transition": relationship(StatusTransition, viewonly=True),
     "acknowledged_by": relationship(User),
 })
+
+
+# T08 P2: persistence only; no transport tokens or authentication flows.
+auth_sessions = Table(
+    "auth_sessions", metadata,
+    Column("token_digest", Text, primary_key=True, nullable=False),
+    fk("user_id", "users.id"),
+    required("created_at_us", BigInteger),
+    required("last_seen_at_us", BigInteger),
+    required("absolute_expires_at_us", BigInteger),
+    Column("revoked_at_us", BigInteger),
+    CheckConstraint("typeof(token_digest) = 'text' AND length(token_digest) = 64 "
+                    "AND length(CAST(token_digest AS BLOB)) = 64 "
+                    "AND token_digest NOT GLOB '*[^0-9a-f]*'", name="digest"),
+    CheckConstraint("typeof(user_id) = 'integer'", name="user_storage"),
+    CheckConstraint("typeof(created_at_us) = 'integer' AND created_at_us BETWEEN 0 AND 9223371993654775807", name="created"),
+    CheckConstraint("typeof(last_seen_at_us) = 'integer' AND last_seen_at_us >= created_at_us "
+                    "AND last_seen_at_us < absolute_expires_at_us", name="activity"),
+    CheckConstraint("typeof(absolute_expires_at_us) = 'integer' "
+                    "AND absolute_expires_at_us = created_at_us + 43200000000", name="expiry"),
+    CheckConstraint("revoked_at_us IS NULL OR (typeof(revoked_at_us) = 'integer' "
+                    "AND revoked_at_us >= created_at_us)", name="revocation"),
+)
+for column in ("user_id", "absolute_expires_at_us", "last_seen_at_us", "revoked_at_us"):
+    Index(f"ix_auth_sessions_{column}", auth_sessions.c[column])
+event.listen(auth_sessions, "after_create", DDL("""
+CREATE TRIGGER auth_sessions_update_guard
+BEFORE UPDATE ON auth_sessions
+WHEN NEW.token_digest IS NOT OLD.token_digest OR NEW.user_id IS NOT OLD.user_id
+ OR NEW.created_at_us IS NOT OLD.created_at_us
+ OR NEW.absolute_expires_at_us IS NOT OLD.absolute_expires_at_us
+ OR NEW.last_seen_at_us < OLD.last_seen_at_us
+ OR (OLD.revoked_at_us IS NOT NULL AND
+     (NEW.revoked_at_us IS NOT OLD.revoked_at_us OR NEW.last_seen_at_us IS NOT OLD.last_seen_at_us))
+BEGIN SELECT RAISE(ABORT, 'Invalid session update'); END
+"""))

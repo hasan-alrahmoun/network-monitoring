@@ -47,6 +47,8 @@ def create_sqlite_engine(path: str | Path):
     @event.listens_for(engine, "begin")
     def begin(connection):
         # Real BEGIN includes DDL and SELECT, avoiding sqlite legacy transaction mode.
-        connection.exec_driver_sql("BEGIN")
+        connection.exec_driver_sql(
+            "BEGIN IMMEDIATE" if connection.get_execution_options().get("sqlite_begin_immediate", False)
+            else "BEGIN")
 
     return engine

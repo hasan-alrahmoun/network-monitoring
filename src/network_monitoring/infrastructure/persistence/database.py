@@ -7,7 +7,7 @@ from sqlalchemy import URL, create_engine, event
 from sqlalchemy.pool import NullPool
 
 
-def create_sqlite_engine(path: str | Path):
+def create_sqlite_engine(path: str | Path, *, require_existing: bool = False):
     path = Path(path).resolve()
 
     def connect():
@@ -18,13 +18,17 @@ def create_sqlite_engine(path: str | Path):
                 header = database.read(20)
             if len(header) >= 20 and (header[18] == 2 or header[19] == 2):
                 raise RuntimeError("Refusing to open a WAL-format SQLite database")
-        return sqlite3.connect(path, isolation_level=None, timeout=5.0,
+        # Offline maintenance must never create a missing target, including if
+        # it disappears between validation and a later NullPool connection.
+        target = path.as_uri() + "?mode=rw" if require_existing else path
+        return sqlite3.connect(target, uri=require_existing, isolation_level=None, timeout=5.0,
                                autocommit=sqlite3.LEGACY_TRANSACTION_CONTROL)
 
     engine = create_engine(
         URL.create("sqlite+pysqlite", database=str(path)),
         poolclass=NullPool,
         creator=connect,
+        hide_parameters=require_existing,
     )
 
     @event.listens_for(engine, "connect")

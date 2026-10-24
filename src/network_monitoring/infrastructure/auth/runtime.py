@@ -11,6 +11,10 @@ from network_monitoring.application.auth_ports import AuthFailure
 from network_monitoring.application.login_admission import LoginAdmission
 from network_monitoring.application.users import UserManagement
 from network_monitoring.application.devices import DeviceManagement
+from network_monitoring.application.monitoring import MonitoringSettings
+from network_monitoring.application.icmp_scheduler import IcmpScheduler
+from network_monitoring.infrastructure.icmp_runtime import ProbeProcesses,SchedulerLease
+from network_monitoring.infrastructure.persistence.monitoring import MonitoringRepository
 from network_monitoring.infrastructure.persistence.devices import DeviceRepository
 from network_monitoring.infrastructure.persistence.users import UserRepository
 from network_monitoring.infrastructure.auth.adapters import PasswordAdapter, StoreAdapter
@@ -31,10 +35,13 @@ class AuthRuntime:
     database_executor: DatabaseExecutor
     users: UserManagement
     devices: DeviceManagement
+    monitoring: object = None
 
     async def aclose(self):
         try:
-            await self.database_executor.aclose()
+            try:
+                if self.monitoring is not None:await self.monitoring.aclose()
+            finally:await self.database_executor.aclose()
         finally:
             try:
                 await self.executor.aclose()
@@ -60,7 +67,7 @@ def open_engine(path):
     engine = create_sqlite_engine(path)
     try:
         with engine.connect() as c:
-            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() != '0002':
+            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003'}:
                 raise RuntimeError('invalid_database_revision')
             c.exec_driver_sql('SELECT token_digest FROM auth_sessions LIMIT 0')
     except Exception:
@@ -69,8 +76,8 @@ def open_engine(path):
     return engine
 
 
-async def build_runtime(settings, engine, *, clock=None):
-    executor = database_executor = None
+async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None):
+    executor = database_executor = rt = None
     try:
         database_executor = DatabaseExecutor()
         executor = HashExecutor()
@@ -79,10 +86,24 @@ async def build_runtime(settings, engine, *, clock=None):
         auth = Authentication(StoreAdapter(engine), PasswordAdapter(passwords, executor),
                               LoginAdmission(settings.secret), CryptoProofs(settings.secret),
                               db_work=database_executor.run, **kwargs)
-        return AuthRuntime(settings, auth, engine, executor, database_executor,
+        rt=AuthRuntime(settings, auth, engine, executor, database_executor,
                            UserManagement(auth, UserRepository(engine)),
                            DeviceManagement(auth, DeviceRepository(engine)))
+        monitoring_settings=monitoring_settings or MonitoringSettings()
+        if monitoring_settings.enabled:
+            def check_revision():
+                with engine.connect() as c:
+                    if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one()!='0003':
+                        raise RuntimeError('monitoring_revision_required')
+            await database_executor.run(check_revision)
+            rt.monitoring=IcmpScheduler(MonitoringRepository(engine),database_executor.run,
+                ProbeProcesses(monitoring_settings),SchedulerLease(engine.url.database),monitoring_settings,auth._now)
+            await rt.monitoring.start()
+        return rt
     except BaseException:
+        if rt is not None:
+            await rt.aclose()
+            raise
         try:
             if database_executor is not None:
                 await database_executor.aclose()

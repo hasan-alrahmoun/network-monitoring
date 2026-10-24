@@ -19,7 +19,7 @@ from network_monitoring.presentation.security import SecurityBoundary, HTTPAuthE
 RAW_PEER_CONTRACT = object()
 
 
-def create_app(*, settings=None, database_path=None, clock=None, transport_contract=None) -> FastAPI:
+def create_app(*, settings=None, database_path=None, clock=None, transport_contract=None,monitoring_settings=None) -> FastAPI:
     environ = dict(os.environ)
     docs = (settings.docs_enabled if settings is not None else
             environ.get('NM_AUTH_MODE') == 'local-development' and environ.get('NM_AUTH_DOCS') == 'true')
@@ -32,7 +32,7 @@ def create_app(*, settings=None, database_path=None, clock=None, transport_contr
         engine = open_engine(database_path if database_path is not None else environ.get('NM_DATABASE_PATH'))
         rt = None
         try:
-            rt = await build_runtime(validated, engine, clock=clock)
+            rt = await build_runtime(validated, engine, clock=clock,monitoring_settings=monitoring_settings)
             app.state.auth_runtime = rt
             yield
         finally:

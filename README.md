@@ -8,7 +8,7 @@ See [T02 environment report](docs/T02-environment.md) for evidence and limitatio
 The isolated [T03 ICMP feasibility prototype](docs/T03-icmp-feasibility.md) is
 available via `python scripts/probe_icmp.py 127.0.0.1 --timeout 2`.
 The `dev` extra includes both protocol libraries needed by the complete test suite
-on Windows and Linux. No probe runs inside FastAPI.
+on Windows and Linux. Operational ICMP runs in separate bounded worker processes.
 The [T04 SNMP feasibility prototype](docs/T04-snmp-feasibility.md) uses the
 `.[dev,feasibility]` extras on both platforms. With `NM_SNMP_COMMUNITY` safely
 provided in the environment, run `python scripts/probe_snmp.py AUTHORIZED_IPV4
@@ -58,6 +58,14 @@ and explicit configuration atomically; deletion preserves history and permits
 active IPv4 reuse. This persists monitoring settings; polling, scheduling and
 SNMP credential resolution are not operational features of T10.
 
+[T11 ICMP monitoring](docs/T11-icmp-monitoring.md) adds opt-in operational polling
+with persisted T10 intervals, bounded workers, one scheduler owner per database
+and stale-result rejection. Two valid nonresponses cause DOWN; success causes UP;
+execution errors preserve state and counter. Results, transitions and automatic
+outage creation/recovery commit atomically. Explicitly upgrade to revision 0003
+before setting `NM_ICMP_MONITORING=true` with the supported one-worker launcher.
+Acknowledgement APIs, notifications, SNMP and Syslog processing remain outside T11.
+
 ## Setup and run
 
 Run from the project root. Create an isolated environment:
@@ -84,8 +92,9 @@ For local-development mode, open <http://127.0.0.1:8000/auth/login> to sign in
 with an already provisioned account, or <http://127.0.0.1:8000/health> for
 `{"status":"ok"}`. No default account exists; bootstrap explicitly as above.
 Documentation URLs are absent unless NM_AUTH_DOCS=true in local-development.
-Stop with Ctrl+C. The public health response confirms only request-serving,
-not authentication/deployment acceptance or monitored-device state.
+Stop with Ctrl+C. With monitoring enabled, a stopped scheduler makes `/health`
+return generic 503. A healthy response does not certify authentication/deployment
+acceptance or monitored-device state.
 
 ## Configuration
 

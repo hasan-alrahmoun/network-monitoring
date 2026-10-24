@@ -6,6 +6,7 @@ from ipaddress import ip_address
 import uvicorn
 
 from network_monitoring.infrastructure.security.config import SecuritySettings
+from network_monitoring.application.monitoring import MonitoringSettings
 from network_monitoring.main import create_app, RAW_PEER_CONTRACT
 
 
@@ -22,7 +23,8 @@ def build_config(*, port=8000, proxy_headers=False):
     if proxy_headers is not False:
         raise RuntimeError('proxy_rewriting_forbidden')
     settings = SecuritySettings.from_environment(os.environ)
-    app = create_app(settings=settings, transport_contract=RAW_PEER_CONTRACT)
+    app = create_app(settings=settings, transport_contract=RAW_PEER_CONTRACT,
+                     monitoring_settings=MonitoringSettings.from_environment(os.environ))
     return RawPeerConfig(app, host=settings.bind_address, port=port, workers=1,
                          proxy_headers=False, access_log=False, log_level='info')
 

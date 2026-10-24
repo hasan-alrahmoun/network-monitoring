@@ -12,6 +12,8 @@ from network_monitoring.application.login_admission import LoginAdmission
 from network_monitoring.application.users import UserManagement
 from network_monitoring.application.devices import DeviceManagement
 from network_monitoring.application.alerts import AlertManagement
+from network_monitoring.application.icmp_history import IcmpHistory
+from network_monitoring.infrastructure.persistence.icmp_history import IcmpHistoryRepository
 from network_monitoring.infrastructure.persistence.alerts import AlertRepository
 from network_monitoring.application.monitoring import MonitoringSettings
 from network_monitoring.application.icmp_scheduler import IcmpScheduler
@@ -38,6 +40,7 @@ class AuthRuntime:
     users: UserManagement
     devices: DeviceManagement
     alerts: AlertManagement
+    icmp_history: IcmpHistory
     monitoring: object = None
 
     async def aclose(self):
@@ -92,7 +95,8 @@ async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None
         rt=AuthRuntime(settings, auth, engine, executor, database_executor,
                            UserManagement(auth, UserRepository(engine)),
                            DeviceManagement(auth, DeviceRepository(engine)),
-                           AlertManagement(auth, AlertRepository(engine)))
+                           AlertManagement(auth, AlertRepository(engine)),
+                           IcmpHistory(auth, IcmpHistoryRepository(engine)))
         monitoring_settings=monitoring_settings or MonitoringSettings()
         if monitoring_settings.enabled:
             def check_revision():

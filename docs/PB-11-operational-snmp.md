@@ -2,7 +2,7 @@
 
 Baseline: `ea808197cb348f9cdec1624fd1e1d381a947e7e4`.
 Branch: `codex/pb11-operational-snmp`.
-Status: implemented; verification results are recorded below when complete.
+Status: implemented; original verification and PR #13 correction evidence below.
 
 ## Authority and conflicts
 
@@ -44,8 +44,11 @@ stop the complete monitoring service, wait for worker/persistence drainage and
 ownership release, atomically replace the encrypted vault, then restart with
 the matching private key. No online reload or secret HTTP API exists. Rotation
 keeps the opaque reference but replaces its secret; revocation removes its
-mapping. Changes while running are unsupported and must disable SNMP admission
-and discard pending results rather than continue with a cached credential.
+mapping. Runtime checks reject currently changed/missing ciphertext when they
+observe it. Changes while running are unsupported; the offline lifecycle is
+essential. The hash comparison is not latched: restoring byte-identical ciphertext
+can pass later checks. No general online change-and-restore/revocation guarantee
+is provided. Detected changes must stop admission and reject pending work.
 Startup decrypts and validates the complete bounded schema before admission;
 malformed files, authentication failure, invalid references and missing mappings
 produce only fixed safe diagnostics. No packet is sent with substitute secrets.
@@ -163,8 +166,9 @@ atomically replaces the vault. It refuses a repository-local vault. Repeating
 the command rotates that mapping; `--revoke` removes it without prompting for a
 community. Use the same canonical database path as the service. Never bypass
 the lease with a second DB path or edit the vault while running. A changed or
-missing runtime file stops new SNMP claims and rejects pending finalization;
-supported offline rotation prevents credential ABA across running jobs.
+missing runtime file prevents new SNMP claims and pending finalization while
+observed checks differ from startup. Supported offline rotation avoids running
+jobs across the change; it is not an online credential-ABA protection mechanism.
 
 On Windows, provision the external directory with private operator/service
 ACLs before using this tool; it does not create or validate Windows ACLs or
@@ -175,8 +179,8 @@ provided. Missing/invalid startup vault/key prevents SNMP-enabled service startu
 Missing individual mappings yield local EXECUTION_ERROR collections without
 spawning workers or network requests. Offline revocation takes effect on restart.
 
-Completed final verification on the same frozen runtime/test/configuration
-snapshot:
+Original implementation verification at reviewed head
+`350e9ce93f3bfaa005116f7858619a496ea7fbc5`, retained as historical evidence:
 
 | Platform | Runtime | Full WAL-safe regression, warnings as errors |
 | --- | --- | --- |
@@ -228,7 +232,7 @@ snapshot:
 Verification uses synthetic/local fixtures, not acceptance against a real
 managed device. No new HTTPS tooling or global dependencies are installed.
 
-Changed-file inventory (20 files):
+Original implementation inventory (20 files at the reviewed head):
 
 - `pyproject.toml`, `requirements-dev.lock`, `scripts/check_dev_dependencies.py`.
 - `scripts/provision_snmp_vault.py`, `docs/PB-11-operational-snmp.md`.
@@ -256,3 +260,125 @@ conditional/open; P1/P4/P5 limits remain. No performance campaign, CA trust,
 firewall, unrelated UI, Syslog, SNMPv3 or external notifications. Open a feature
 PR for independent review when the scoped implementation and checks are ready;
 do not merge.
+
+## PR #13 P2 correction: collection-wide uptime uncertainty
+
+The independent review identified a multi-batch continuity defect at the original
+head above. An unsupported uptime in an earlier GET could be overwritten by a
+later valid uptime; aggregation also dropped the earlier unsupported marker.
+The unchanged repository could then reuse historical interface IDs on the strength
+of that later value despite the approved requirement for collection-wide trust.
+
+The corrected aggregation latches any missing uptime for the entire collection.
+A fully completed discovery/metric collection with any unsupported uptime returns
+SUCCESS with null uptime and exactly one unsupported-uptime marker. Later valid
+values cannot clear that uncertainty. The existing persistence continuity check
+then creates fresh observation identities rather than merging into old histories;
+the next known collection must also establish a new known epoch before subsequent
+coherent collections may reuse its IDs. All previous metric links remain intact.
+
+Known observations are tracked separately from the missing-value latch. Decrease/
+wrap, including a decrease across a missing batch, returns EXECUTION_ERROR with
+no partial measurements. Implausible forward progression is also rejected using
+monotonic time: the full first-valid-GET-start/current-response window at 100 ticks
+per second plus the existing two-second sampling allowance. Equal or coherent
+increasing values remain usable; unequal values alone are not an error. This is
+within-collection validation, not a new scheduler deadline or a change to the
+repository's admission-based cross-collection timing rule.
+
+The distinction between unsupported uptime and incomplete discovery is preserved.
+Only a completely validated index inventory and successful metric batches may
+reconcile interfaces. A timeout, malformed/incomplete walk, failed later GET,
+inconsistent uptime or other failure discards measurements and leaves active
+interfaces unretired for that failed collection. Conservative replacement after
+a subsequent complete inventory remains the approved behavior. No persistence,
+schema, scheduler, vault or ICMP/alert implementation change is needed.
+
+Deterministic regression evidence uses nine interfaces/two GET batches and
+seventeen interfaces/three batches, actual typed response decoding, production
+JSON-result validation and a migrated SQLite repository. The reviewed source
+failed the missing-first reproducer after persistence: SUCCESS/uptime=10000
+incorrectly reused all nine original IDs. The corrected focused suite passed
+**78 tests in 13.44 s**, including **16 new cases**. Cases cover missing-first,
+missing-last, all-missing, equal/increasing valid observations, decrease, wrap,
+decrease across missing data, implausible forward progression, and longer valid
+sampling windows. Partial/malformed discovery and later timeout/agent/auth/type
+errors preserve inventory and old metrics. Assertions check actual persisted IDs,
+collection uptime/status, old metric rows/foreign-key links, exact counters, and
+subsequent continuity restoration. Nontrivial ICMP DOWN/counter-two/transition/
+OPEN-alert snapshots remain identical across the SNMP results.
+
+Corrected-snapshot verification, 2026-10-24:
+
+| Platform | Runtime | Full WAL-safe regression, warnings as errors |
+| --- | --- | --- |
+| Windows 11 build 26200 | Python 3.14.3 / SQLite 3.50.4 | **1445 passed, 8 intentional WAL skips**, 311.41 s |
+| Arch Linux 7.0.12-arch1-1, glibc 2.43 | Python 3.14.5 / SQLite 3.53.2 | **1445 passed, 8 intentional WAL skips**, 337.73 s |
+
+Both ran `python -W error scripts/check_t07.py` once after the corrected source
+stabilized, preserving the DELETE-only guard, eight pre-fixture exclusions and
+private pytest temp/cache workaround. Dependency validation, `pip check`, real
+startup/health/shutdown, explicit disposable upgrade/repeated upgrade/schema
+check, downgrade to 0001/re-upgrade/schema check all passed. Revision remains
+**0004**; SQLite integrity `ok`, FK violations zero; DELETE/FULL (2), FK ON (1),
+busy timeout 5000 ms. No dependency installation, schema change, tuning or T08
+performance campaign was performed for this correction.
+
+The existing real HTTP/native-worker synthetic-loopback lifecycle check also
+passed on both: health 200, protected read 401, SNMP SUCCESS/exact Counter64/null
+unavailable measurement followed by explicit denial, ICMP independence, drained
+workers and released ownership, integrity `ok` and zero FK violations. These
+safe result records match across platforms. Real-agent acceptance is still absent.
+
+All **124 runtime/test/configuration source hashes match** across platforms and
+remain unchanged locally, checked before and after verification. The manifest
+uses the same selection/sorted compact JSON convention as the original evidence;
+its SHA-256 is
+`23f552ca0964c3af02980b67fd2c4b168eff5d6459c15c6d97407a7df6cb1ebb`.
+Only this report was finalized after freezing. Strict pinned ED25519 SSH and the
+existing client key with IdentitiesOnly were retained. Raw safe outputs and
+private helpers are kept separately in ignored `.venv-pb11-uptime-fix`; original
+1429/8 evidence is preserved in its original directory and table above.
+
+Correction inventory (three files):
+
+- `src/network_monitoring/infrastructure/snmp_collection_worker.py` — sticky
+  missing-uptime evidence and conservative within-collection consistency checks.
+- `tests/test_snmp_collection_uptime.py` — 16 deterministic regressions through
+  the real decoder, result validator and persisted identity/history paths.
+- `docs/PB-11-operational-snmp.md` — correction evidence and explicit review limits.
+
+`git diff --check` passed. The persistence guard, migrations, scheduler, vault,
+ICMP lifecycle, security/SQLite policies and dependency declarations are unchanged.
+Push this correction to the existing PR #13 branch; request focused independent
+re-review against the corrected head before considering qualified acceptance.
+
+### Independent review's retained nonblocking observations
+
+- **Collection timing:** persistence timestamps a collection at ticket admission,
+  while uptime is sampled later. Variable discovery/GET duration can exceed the
+  two-second cross-collection allowance and conservatively split legitimate
+  histories. This patch does not change timestamps, add per-varbind sample times,
+  tune that allowance or establish precise timing/physical identity guarantees.
+- **Filesystem permissions:** Windows vault-directory/service ACL privacy is an
+  operator prerequisite, not validated by this implementation. POSIX checks
+  reject group/other file-mode access but do not establish parent-directory
+  ownership/privacy. Those deployment assumptions were not independently verified.
+- **Offline rotation:** `LocalVault.unchanged()` compares current ciphertext with
+  its startup digest and does not permanently latch an observed change. Restoring
+  identical ciphertext can make it true again. Full stop/drain/shared-lease/
+  encrypted-replacement/restart is required; unsupported online mutation or lease
+  bypass must not be described as protected live revocation. The provisioner
+  replaces/revokes community mappings using the supplied key; master-key migration,
+  recovery and escrow procedures remain outside the implementation.
+- **Real agents:** typed deterministic tests and synthetic loopback UDP/HTTP
+  fixtures do not establish real managed-device compatibility, mutable hardware
+  inventory behavior, packet-size tolerance or deployed capacity. No physical
+  agent acceptance, memory-erasure guarantee, authenticated SNMPv2c agent identity
+  or production readiness is claimed.
+
+The correction requires a focused independent re-review before acceptance. All
+T08 qualifications above remain, including the 35/36 performance result, unresolved
+Arch p95, both prior forced-lock safety passes, pending HTTPS/browser acceptance,
+conditional/open Gate A and P1/P4/P5 limitations. No T08 performance experiment,
+TLS/browser installation, trust change or unrelated feature work is part of it.

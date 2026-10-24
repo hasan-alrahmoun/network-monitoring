@@ -169,6 +169,12 @@ async def logout(request: Request):
 
 def map_failure(error):
     code = error.code
+    if code == 'invalid_user_input':
+        return HTTPAuthError(422, 'invalid_request')
+    if code == 'user_not_found':
+        return HTTPAuthError(404, 'not_found')
+    if code in {'user_conflict', 'last_administrator'}:
+        return HTTPAuthError(409, 'conflict')
     if code == 'invalid_session':
         return HTTPAuthError(400, 'invalid_request', clear=True)
     if code in {'invalid_credentials', 'unauthenticated'}:

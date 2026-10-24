@@ -9,6 +9,7 @@ from network_monitoring.application.auth_ports import AuthFailure
 from network_monitoring.infrastructure.auth.runtime import build_runtime, open_engine
 from network_monitoring.infrastructure.security.config import SecuritySettings
 from network_monitoring.presentation.routes import router as health_router
+from network_monitoring.presentation.users import router as users_router
 from network_monitoring.presentation.auth import router as auth_router, map_failure, require_declared_policy
 from network_monitoring.presentation.security import SecurityBoundary, HTTPAuthError, error_response
 
@@ -47,6 +48,7 @@ def create_app(*, settings=None, database_path=None, clock=None, transport_contr
     app.add_middleware(SecurityBoundary, runtime=lambda: app.state.auth_runtime)
     app.include_router(health_router)
     app.include_router(auth_router)
+    app.include_router(users_router)
 
     @app.exception_handler(HTTPAuthError)
     async def http_auth_error(request: Request, error):

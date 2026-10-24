@@ -17,6 +17,14 @@ class PasswordAdapter:
         self.passwords = passwords
         self.executor = executor
 
+    async def hash(self, password):
+        try:
+            return await self.executor.run(self.passwords.hash, password)
+        except HashCapacityError:
+            raise AuthFailure('hash_capacity_unavailable', 1) from None
+        except (HashExecutionError, PasswordServiceError):
+            raise AuthFailure('hash_unavailable') from None
+
     async def verify(self, password, encoded, *, enabled):
         try:
             return await self.executor.run(self.passwords.verify, password, encoded, enabled=enabled)

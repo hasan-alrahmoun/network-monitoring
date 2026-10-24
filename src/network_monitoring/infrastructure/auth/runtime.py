@@ -9,6 +9,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from network_monitoring.application.auth import Authentication
 from network_monitoring.application.auth_ports import AuthFailure
 from network_monitoring.application.login_admission import LoginAdmission
+from network_monitoring.application.users import UserManagement
+from network_monitoring.infrastructure.persistence.users import UserRepository
 from network_monitoring.infrastructure.auth.adapters import PasswordAdapter, StoreAdapter
 from network_monitoring.infrastructure.auth.crypto import CryptoProofs
 from network_monitoring.infrastructure.auth.database_work import DatabaseExecutor
@@ -25,6 +27,7 @@ class AuthRuntime:
     engine: object
     executor: HashExecutor
     database_executor: DatabaseExecutor
+    users: UserManagement
 
     async def aclose(self):
         try:
@@ -73,7 +76,8 @@ async def build_runtime(settings, engine, *, clock=None):
         auth = Authentication(StoreAdapter(engine), PasswordAdapter(passwords, executor),
                               LoginAdmission(settings.secret), CryptoProofs(settings.secret),
                               db_work=database_executor.run, **kwargs)
-        return AuthRuntime(settings, auth, engine, executor, database_executor)
+        return AuthRuntime(settings, auth, engine, executor, database_executor,
+                           UserManagement(auth, UserRepository(engine)))
     except BaseException:
         try:
             if database_executor is not None:

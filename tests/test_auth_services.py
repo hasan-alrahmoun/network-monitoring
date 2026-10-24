@@ -79,7 +79,7 @@ def fails(code):
 
 
 @pytest.mark.parametrize('role,capability,expected', [
-    (role,cap, role=='Administrator' or role=='Viewer' and cap!=C.MANAGE_BUSINESS)
+    (role,cap, role=='Administrator' or role=='Viewer' and cap not in {C.MANAGE_BUSINESS, C.MANAGE_USERS})
     for role in ['Administrator','Viewer','Unknown','administrator',''] for cap in C])
 def test_explicit_domain_policy(role,capability,expected):
     assert permits(Principal(1,role),capability) is expected

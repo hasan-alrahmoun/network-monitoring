@@ -43,6 +43,7 @@ class AuthStore(Protocol):
 
 class PasswordVerifier(Protocol):
     async def verify(self, password: str, encoded: str | None, *, enabled: bool) -> bool: ...
+    async def hash(self, password: str) -> str: ...
 
 
 class AdmissionPort(Protocol):

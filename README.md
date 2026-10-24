@@ -51,6 +51,13 @@ their write transaction and preserve the last enabled Administrator. Role change
 disable and password reset revoke target sessions atomically. No public
 registration or account re-enable endpoint is provided.
 
+[T10 device management](docs/T10-device-management.md) adds `/devices` listing
+and detail for both roles, plus Administrator-only creation, partial device and
+monitoring-configuration updates, and soft deletion. Creation stores the device
+and explicit configuration atomically; deletion preserves history and permits
+active IPv4 reuse. This persists monitoring settings; polling, scheduling and
+SNMP credential resolution are not operational features of T10.
+
 ## Setup and run
 
 Run from the project root. Create an isolated environment:

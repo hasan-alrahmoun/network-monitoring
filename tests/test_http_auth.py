@@ -302,7 +302,8 @@ def test_documentation_and_production_inventory(setup_http):
     client,app,rt,clock=setup_http('deployed')
     paths=set(app.openapi()['paths'])
     assert paths=={'/health','/auth/login','/auth/login.js','/auth/me','/auth/csrf','/auth/logout',
-                  '/users','/users/{user_id}/role','/users/{user_id}/disable','/users/{user_id}/reset-password'}
+                  '/users','/users/{user_id}/role','/users/{user_id}/disable','/users/{user_id}/reset-password',
+                  '/devices','/devices/{device_id}','/devices/{device_id}/monitoring'}
     for path in ['/docs','/redoc','/openapi.json','/test/manage']:assert client.get(path).status_code==404
     client2,_,_,_=setup_http(docs=True)
     assert client2.get('/docs').status_code==200

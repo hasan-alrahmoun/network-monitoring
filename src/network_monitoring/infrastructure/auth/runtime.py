@@ -10,6 +10,8 @@ from network_monitoring.application.auth import Authentication
 from network_monitoring.application.auth_ports import AuthFailure
 from network_monitoring.application.login_admission import LoginAdmission
 from network_monitoring.application.users import UserManagement
+from network_monitoring.application.devices import DeviceManagement
+from network_monitoring.infrastructure.persistence.devices import DeviceRepository
 from network_monitoring.infrastructure.persistence.users import UserRepository
 from network_monitoring.infrastructure.auth.adapters import PasswordAdapter, StoreAdapter
 from network_monitoring.infrastructure.auth.crypto import CryptoProofs
@@ -28,6 +30,7 @@ class AuthRuntime:
     executor: HashExecutor
     database_executor: DatabaseExecutor
     users: UserManagement
+    devices: DeviceManagement
 
     async def aclose(self):
         try:
@@ -77,7 +80,8 @@ async def build_runtime(settings, engine, *, clock=None):
                               LoginAdmission(settings.secret), CryptoProofs(settings.secret),
                               db_work=database_executor.run, **kwargs)
         return AuthRuntime(settings, auth, engine, executor, database_executor,
-                           UserManagement(auth, UserRepository(engine)))
+                           UserManagement(auth, UserRepository(engine)),
+                           DeviceManagement(auth, DeviceRepository(engine)))
     except BaseException:
         try:
             if database_executor is not None:

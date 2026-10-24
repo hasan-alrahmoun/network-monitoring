@@ -1,14 +1,13 @@
 """Atomic user administration on the unchanged revision 0002 schema."""
 from contextlib import contextmanager
-import re
 
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import SQLAlchemyError
 
 from network_monitoring.application.auth_ports import AuthFailure
-from network_monitoring.application.users import UserAccount, UserActor, valid_role
+from network_monitoring.application.users import UserAccount, valid_role
+from network_monitoring.infrastructure.auth.authorization import authorize_session
 from .models import auth_sessions as sessions, roles, users
-from .sessions import IDLE_US
 
 
 class UserRepository:
@@ -28,25 +27,7 @@ class UserRepository:
 
     @staticmethod
     def _authorize(c, actor, clock):
-        # Revalidate the account AND bound session in the transaction that will
-        # commit the mutation. A stale HTTP principal alone never grants a write.
-        if (type(actor) is not UserActor or type(actor.user_id) is not int or
-                type(actor.session_digest) is not str or
-                re.fullmatch('[0-9a-f]{64}', actor.session_digest) is None):
-            raise AuthFailure('access_denied')
-        now = clock()
-        if type(now) is not int or not 0 <= now <= 2**63-1:
-            raise AuthFailure('invalid_clock')
-        authorized = c.scalar(select(users.c.id).join(roles).join(
-            sessions, sessions.c.user_id == users.c.id).where(
-            users.c.id == actor.user_id, users.c.enabled == True,
-            roles.c.name == 'Administrator', sessions.c.token_digest == actor.session_digest,
-            sessions.c.revoked_at_us.is_(None), sessions.c.created_at_us <= now,
-            sessions.c.last_seen_at_us <= now, sessions.c.last_seen_at_us > now-IDLE_US,
-            sessions.c.absolute_expires_at_us > now))
-        if authorized is None:
-            raise AuthFailure('access_denied')
-        return now
+        return authorize_session(c, actor, clock, frozenset({'Administrator'}))
 
     @staticmethod
     def _view(c, user_id):

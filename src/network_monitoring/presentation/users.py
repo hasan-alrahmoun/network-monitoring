@@ -32,7 +32,7 @@ def context(request, principal):
     return rt.users, rt.users.actor(principal, session_token(request))
 
 
-async def body(request, fields):
+async def body(request, fields, *, optional=()):
     if request.query_params:
         raise HTTPAuthError(422, 'invalid_request')
     try:
@@ -41,7 +41,7 @@ async def body(request, fields):
         raise HTTPAuthError(415, 'invalid_request') from None
     if content_type.lower() != 'application/json':
         raise HTTPAuthError(415, 'invalid_request')
-    return parse_user_input(await credential_chunks(request), fields)
+    return parse_user_input(await credential_chunks(request), fields, optional=optional)
 
 
 @router.get('')

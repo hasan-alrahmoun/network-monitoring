@@ -3,6 +3,7 @@
 # Arch VM results are reported in docs/T07-data-model-migrations.md.
 icmplib==3.0.4
 pysnmp==7.1.30
+cryptography==50.0.2
 pyasn1==0.6.4
 SQLAlchemy==2.0.55
 alembic==1.20.1

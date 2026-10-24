@@ -6,7 +6,7 @@ from importlib.metadata import version
 DEPENDENCIES = {"pytest": "pytest", "httpx2": "httpx2", "sqlalchemy": "SQLAlchemy",
                 "alembic": "alembic", "pysnmp": "pysnmp", "icmplib": "icmplib",
                 "argon2": "argon2-cffi", "_argon2_cffi_bindings": "argon2-cffi-bindings",
-                "cffi": "cffi", "pycparser": "pycparser"}
+                "cffi": "cffi", "pycparser": "pycparser", "cryptography": "cryptography"}
 
 
 def check():

@@ -323,3 +323,47 @@ BEGIN UPDATE icmp_monitoring_state SET generation=generation+1,next_due_at=0 WHE
 }
 for _trigger in ICMP_TRIGGERS.values():
     event.listen(metadata,'after_create',DDL(_trigger))
+
+# PB-11: independent claims and a conservative inventory continuity watermark.
+snmp_monitoring_state = Table(
+    'snmp_monitoring_state', metadata,
+    Column('device_id', Integer, ForeignKey('devices.id', ondelete='RESTRICT'), primary_key=True),
+    Column('generation', BigInteger, nullable=False, server_default='0'),
+    Column('issued_seq', BigInteger, nullable=False, server_default='0'),
+    Column('applied_seq', BigInteger, nullable=False, server_default='0'),
+    Column('claim_owner', Text),
+    Column('next_due_at', BigInteger, nullable=False, server_default='0'),
+    Column('last_checked_at', BigInteger),
+    Column('last_applied_at', BigInteger),
+    Column('inventory_valid', Boolean, nullable=False, server_default='0'),
+    Column('last_uptime', BigInteger),
+    CheckConstraint("typeof(generation)='integer' AND generation>=0 AND typeof(issued_seq)='integer' AND issued_seq>=0 "
+        "AND typeof(applied_seq)='integer' AND applied_seq BETWEEN 0 AND issued_seq", name='progress'),
+    CheckConstraint("claim_owner IS NULL OR (typeof(claim_owner)='text' AND length(claim_owner)=32 "
+                    "AND claim_owner NOT GLOB '*[^0-9a-f]*')", name='owner'),
+    CheckConstraint("typeof(next_due_at)='integer' AND next_due_at>=0 "
+        "AND (last_checked_at IS NULL OR (typeof(last_checked_at)='integer' AND last_checked_at>=0)) "
+        "AND (last_applied_at IS NULL OR (typeof(last_applied_at)='integer' AND last_applied_at>=last_checked_at))", name='times'),
+    CheckConstraint("typeof(inventory_valid)='integer' AND inventory_valid IN (0,1)", name='inventory'),
+    CheckConstraint("last_uptime IS NULL OR (typeof(last_uptime)='integer' AND last_uptime BETWEEN 0 AND 4294967295)", name='uptime'),
+)
+Index('ix_snmp_monitoring_state_next_due_at', snmp_monitoring_state.c.next_due_at)
+SNMP_TRIGGERS = {
+    'snmp_state_device_insert': """CREATE TRIGGER IF NOT EXISTS snmp_state_device_insert AFTER INSERT ON devices
+BEGIN INSERT INTO snmp_monitoring_state(device_id) VALUES(NEW.id); END""",
+    'snmp_state_device_update': """CREATE TRIGGER IF NOT EXISTS snmp_state_device_update
+AFTER UPDATE OF ipv4_address,monitoring_enabled,deleted_at ON devices
+WHEN NEW.ipv4_address IS NOT OLD.ipv4_address OR NEW.monitoring_enabled IS NOT OLD.monitoring_enabled OR NEW.deleted_at IS NOT OLD.deleted_at
+BEGIN UPDATE snmp_monitoring_state SET generation=generation+1,next_due_at=0,inventory_valid=0 WHERE device_id=NEW.id; END""",
+    'snmp_state_config_insert': """CREATE TRIGGER IF NOT EXISTS snmp_state_config_insert AFTER INSERT ON monitoring_configurations
+BEGIN UPDATE snmp_monitoring_state SET generation=generation+1,next_due_at=0,inventory_valid=0 WHERE device_id=NEW.device_id; END""",
+    'snmp_state_config_update': """CREATE TRIGGER IF NOT EXISTS snmp_state_config_update AFTER UPDATE ON monitoring_configurations
+WHEN NEW.icmp_enabled IS NOT OLD.icmp_enabled OR NEW.snmp_enabled IS NOT OLD.snmp_enabled
+OR NEW.icmp_interval_seconds IS NOT OLD.icmp_interval_seconds OR NEW.snmp_interval_seconds IS NOT OLD.snmp_interval_seconds
+OR NEW.snmp_community_reference IS NOT OLD.snmp_community_reference
+BEGIN UPDATE snmp_monitoring_state SET generation=generation+1,next_due_at=0,inventory_valid=0 WHERE device_id=NEW.device_id; END""",
+    'snmp_state_config_delete': """CREATE TRIGGER IF NOT EXISTS snmp_state_config_delete AFTER DELETE ON monitoring_configurations
+BEGIN UPDATE snmp_monitoring_state SET generation=generation+1,next_due_at=0,inventory_valid=0 WHERE device_id=OLD.device_id; END""",
+}
+for _trigger in SNMP_TRIGGERS.values():
+    event.listen(metadata, 'after_create', DDL(_trigger))

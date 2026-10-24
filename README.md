@@ -75,6 +75,14 @@ that metadata. Historical alerts remain accessible after device soft deletion.
 This is a minimal JSON interface, not the final alert browser UI. No migration
 or change to existing SQLite/security policies is required.
 
+[PB-10 ICMP history](docs/PB-10-icmp-history.md) adds authenticated, read-only
+`GET /devices/{id}/icmp-history?from_us=START&to_us=END` for both roles. It returns
+stored check outcomes/timestamps/RTT in chronological order with bounded cursor
+pagination, including history for soft-deleted devices. Bounds are inclusive UTC
+microseconds; missing data remains an empty list, and unavailable RTT remains null.
+No history is removed or synthesized. Browser charts and retention cleanup remain
+separate work; monitoring, availability and alerts are unchanged.
+
 ## Setup and run
 
 Run from the project root. Create an isolated environment:

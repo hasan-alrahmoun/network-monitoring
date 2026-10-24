@@ -169,7 +169,7 @@ async def logout(request: Request):
 
 def map_failure(error):
     code = error.code
-    if code in {'invalid_user_input', 'invalid_device_input', 'invalid_alert_input'}:
+    if code in {'invalid_user_input', 'invalid_device_input', 'invalid_alert_input', 'invalid_history_input'}:
         return HTTPAuthError(422, 'invalid_request')
     if code in {'user_not_found', 'device_not_found', 'alert_not_found'}:
         return HTTPAuthError(404, 'not_found')

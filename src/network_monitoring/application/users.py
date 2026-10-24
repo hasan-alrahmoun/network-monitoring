@@ -46,8 +46,8 @@ def valid_role(value):
     return value
 
 
-def parse_user_input(chunks, fields):
-    """Strict JSON object, exact fields, <=4096 bytes/chunks; no secret errors."""
+def parse_user_input(chunks, fields, *, optional=()):
+    """Shared bounded JSON object; required/optional fields, no secret errors."""
     body = bytearray()
     for count, chunk in enumerate(chunks, 1):
         if count > 4096 or type(chunk) is not bytes:
@@ -72,7 +72,8 @@ def parse_user_input(chunks, fields):
                          parse_constant=invalid_constant)
     except (UnicodeError, ValueError, RecursionError):
         raise AuthFailure('invalid_user_input') from None
-    if type(obj) is not dict or set(obj) != set(fields):
+    if (type(obj) is not dict or not set(fields) <= set(obj) or
+            set(obj) - (set(fields) | set(optional))):
         raise AuthFailure('invalid_user_input')
     return obj
 

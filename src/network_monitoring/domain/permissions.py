@@ -7,12 +7,13 @@ from types import MappingProxyType
 class Capability(Enum):
     READ_BUSINESS = 'read_business'
     MANAGE_BUSINESS = 'manage_business'
+    MANAGE_USERS = 'manage_users'
     MANAGE_OWN_SESSION = 'manage_own_session'
 
 
 POLICY = MappingProxyType({
     'Administrator': frozenset({Capability.READ_BUSINESS, Capability.MANAGE_BUSINESS,
-                                Capability.MANAGE_OWN_SESSION}),
+                                Capability.MANAGE_OWN_SESSION, Capability.MANAGE_USERS}),
     'Viewer': frozenset({Capability.READ_BUSINESS, Capability.MANAGE_OWN_SESSION}),
 })
 

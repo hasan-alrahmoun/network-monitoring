@@ -44,6 +44,13 @@ HTTPS/browser acceptance is pending and unverified. This is not full T08 accepta
 or production certification. Gate A stays conditional/open;
 P1-EX-WIN-NOSWAP-01 remains unresolved.
 
+[T09 user management](docs/T09-user-management.md) adds Administrator-only JSON
+endpoints under `/users` to list/create accounts, change roles, disable accounts
+and reset passwords. Mutations require CSRF/Origin checks, recheck authority in
+their write transaction and preserve the last enabled Administrator. Role changes,
+disable and password reset revoke target sessions atomically. No public
+registration or account re-enable endpoint is provided.
+
 ## Setup and run
 
 Run from the project root. Create an isolated environment:

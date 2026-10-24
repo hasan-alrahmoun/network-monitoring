@@ -66,6 +66,15 @@ outage creation/recovery commit atomically. Explicitly upgrade to revision 0003
 before setting `NM_ICMP_MONITORING=true` with the supported one-worker launcher.
 Acknowledgement APIs, notifications, SNMP and Syslog processing remain outside T11.
 
+[PB-09 alert acknowledgement](docs/PB-09-alert-acknowledgement.md) adds authenticated
+`GET /alerts` (status filter and bounded cursor pagination), `GET /alerts/{id}`,
+and Administrator-only `POST /alerts/{id}/acknowledge` with an empty JSON object
+and the existing CSRF/Origin checks. Acknowledgement atomically records server
+time and actor for OPEN alerts; T11 recovery still resolves the outage and retains
+that metadata. Historical alerts remain accessible after device soft deletion.
+This is a minimal JSON interface, not the final alert browser UI. No migration
+or change to existing SQLite/security policies is required.
+
 ## Setup and run
 
 Run from the project root. Create an isolated environment:

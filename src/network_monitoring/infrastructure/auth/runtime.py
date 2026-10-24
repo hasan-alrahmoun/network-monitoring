@@ -11,6 +11,8 @@ from network_monitoring.application.auth_ports import AuthFailure
 from network_monitoring.application.login_admission import LoginAdmission
 from network_monitoring.application.users import UserManagement
 from network_monitoring.application.devices import DeviceManagement
+from network_monitoring.application.alerts import AlertManagement
+from network_monitoring.infrastructure.persistence.alerts import AlertRepository
 from network_monitoring.application.monitoring import MonitoringSettings
 from network_monitoring.application.icmp_scheduler import IcmpScheduler
 from network_monitoring.infrastructure.icmp_runtime import ProbeProcesses,SchedulerLease
@@ -35,6 +37,7 @@ class AuthRuntime:
     database_executor: DatabaseExecutor
     users: UserManagement
     devices: DeviceManagement
+    alerts: AlertManagement
     monitoring: object = None
 
     async def aclose(self):
@@ -88,7 +91,8 @@ async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None
                               db_work=database_executor.run, **kwargs)
         rt=AuthRuntime(settings, auth, engine, executor, database_executor,
                            UserManagement(auth, UserRepository(engine)),
-                           DeviceManagement(auth, DeviceRepository(engine)))
+                           DeviceManagement(auth, DeviceRepository(engine)),
+                           AlertManagement(auth, AlertRepository(engine)))
         monitoring_settings=monitoring_settings or MonitoringSettings()
         if monitoring_settings.enabled:
             def check_revision():

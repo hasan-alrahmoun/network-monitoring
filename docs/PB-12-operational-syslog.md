@@ -15,7 +15,8 @@ Set `NM_SYSLOG_ENABLED=true` in the supported single-worker launcher to enable;
 the default is disabled. Enabled defaults are `NM_SYSLOG_BIND=127.0.0.1` and
 `NM_SYSLOG_PORT=5514`. Operational ports are 1–65535. Ephemeral port 0 exists
 only as a private test injection. Bind must be an explicit assigned local unicast
-IPv4 address. Interface masks are read through Windows IP Helper or Linux ioctl;
+IPv4 address. Address/netmask pairs are read through Windows IP Helper or Linux
+libc `getifaddrs()` (including secondary IPv4 addresses on the same interface);
 wildcard, multicast, limited/directed broadcast and nonlocal binds fail startup.
 No DNS, socket reuse, privilege elevation or firewall changes are used.
 
@@ -128,6 +129,67 @@ induce and check losses; their counters are separate from the loss-free NFR runs
 
 The established `scripts/check_t07.py` runner excludes eight intentional WAL cases.
 No unsafe WAL case or T08 performance sweep was run.
+
+## Focused P2 correction: Linux secondary IPv4 admission
+
+Independent review of `bd63eccfbcb4b489f828b6ebf11ad7df8e2ea49c` found that the
+Linux `if_nameindex()`/`SIOCGIFADDR` path returned only one IPv4 address per
+interface, rejecting legitimate explicitly configured secondary addresses.
+The correction uses libc's established
+[getifaddrs/freeifaddrs API](https://man7.org/linux/man-pages/man3/getifaddrs.3.html)
+through standard-library ctypes. It walks all returned entries, selects IPv4
+entries with an IPv4 netmask, copies each address with its own netmask, and frees
+the native list in `finally`, including on conversion failure. There is no shell
+output parsing, new dependency, DNS lookup or network-configuration mutation.
+
+Windows IP Helper enumeration and the common per-address host/broadcast test
+remain. An explicit unspecified/multicast/reserved/limited-broadcast guard also
+matches the existing operational settings policy. `/31` and `/32` retain their
+no-directed-broadcast handling. Missing/non-IPv4 address or netmask entries cannot
+authorize a bind. A later socket bind failure still closes the socket and
+releases the dedicated database ownership lease through existing startup cleanup.
+
+`tests/test_syslog_interfaces.py` adds deterministic same-interface primary and
+secondary entries, exact distinct-mask pairing, network/directed-broadcast and
+unassigned rejection, wildcard/multicast/limited-broadcast rejection, loopback,
+`/31`/`/32`, missing/non-IPv4 entries, native enumeration failure, native-list
+cleanup after conversion failure, mocked Windows IP Helper rows and actual
+occupied-port cleanup after successful address validation.
+
+Only interface validation, its regressions, this report and verification evidence
+are in the correction. Syslog ingestion/parsing, queue/batch/overflow counters,
+database transactions/migrations, association/history, ownership/lifecycle and
+ICMP/SNMP/alert isolation implementations are unchanged. Default-disabled and
+loopback-only defaults, unknown-source admission and public health policy remain.
+The original verification above is retained as historical developer evidence.
+
+Correction verification on 25 October 2026, with warnings treated as errors:
+
+| Platform | Focused Syslog tests | WAL-safe full suite | 100 UDP receive + commit |
+| --- | --- | --- | --- |
+| Windows 11 / Python 3.14.3 / SQLite 3.50.4 | **56 passed**, 22.38 s | **1501 passed, 8 intentional WAL skips**, 290.55 s | **1.438088 s** |
+| Arch Linux 7.0.12 / Python 3.14.5 / SQLite 3.53.2 | **56 passed**, 14.80 s | **1501 passed, 8 intentional WAL skips**, 355.41 s | **0.266638 s** |
+
+Both real UDP runs stored all 100 numbered messages with zero size rejection,
+malformed input, queue drops, persistence failures or shutdown drops; exact
+bytes/text/content/source/UTC metadata, restart durability, integrity `ok` and
+zero FK violations passed. Startup/health/shutdown and pinned dependency checks
+passed. All **131 runtime/test/configuration hashes match** between platforms
+and were unchanged before/after verification and locally after evidence assembly.
+The correction changes one existing manifest source file and adds one test file;
+all other original source hashes remain identical to the reviewed implementation.
+Detailed command outputs and the new manifest are under
+`linux_secondary_ipv4_correction` in [PB-12-verification.json](PB-12-verification.json).
+The native Linux path was exercised on the actual Arch VM, while secondary
+address scenarios use deterministic native-list fixtures. No IP address, network
+interface or firewall was modified; these tests do not establish LAN/appliance
+compatibility or remove UDP's delivery/identity limitations.
+
+The correction requires an independent focused re-review before acceptance.
+Review the native ABI layouts and paired-address traversal, unconditional native
+cleanup, negative bind policy and startup cleanup against the corrected commit,
+alongside `tests/test_syslog_interfaces.py` and the correction evidence. No push,
+PR or merge is part of this correction. All qualifications below remain.
 
 ## Remaining project work and qualifications
 

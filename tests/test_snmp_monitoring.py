@@ -31,7 +31,7 @@ def test_additive_snmp_revision_keeps_offline_auth_maintenance_compatible(db):
     engine = open_maintenance_engine(db.path.resolve())
     try:
         with engine.connect() as conn:
-            assert conn.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() == '0004'
+            assert conn.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() == '0005'
     finally:
         engine.dispose()
 

@@ -18,6 +18,7 @@ from network_monitoring.infrastructure.persistence.icmp_history import IcmpHisto
 from network_monitoring.infrastructure.persistence.alerts import AlertRepository
 from network_monitoring.application.monitoring import MonitoringSettings
 from network_monitoring.application.icmp_scheduler import IcmpScheduler
+from network_monitoring.application.icmp_scheduler import drained
 from network_monitoring.infrastructure.icmp_runtime import ProbeProcesses,SchedulerLease
 from network_monitoring.infrastructure.persistence.monitoring import MonitoringRepository
 from network_monitoring.infrastructure.persistence.devices import DeviceRepository
@@ -47,11 +48,26 @@ class AuthRuntime:
     alerts: AlertManagement
     icmp_history: IcmpHistory
     monitoring: object = None
+    syslog: object = None
 
     async def aclose(self):
+        if not hasattr(self, '_close_task'):
+            self._close_task = asyncio.create_task(self._close())
+        await drained(self._close_task)
+
+    async def _close(self):
         try:
             try:
-                if self.monitoring is not None:await self.monitoring.aclose()
+                # Close every protocol admission before beginning any drainage.
+                if self.syslog is not None:self.syslog.stop_admission()
+                if self.monitoring is not None:
+                    for scheduler in getattr(self.monitoring, 'schedulers', [self.monitoring]):
+                        scheduler.stopping=True
+                        scheduler.wake.set()
+                closers=[service.aclose() for service in (self.monitoring,self.syslog) if service is not None]
+                results=await asyncio.gather(*closers,return_exceptions=True)
+                if any(isinstance(result,BaseException) for result in results):
+                    raise RuntimeError('protocol_shutdown_failed')
             finally:await self.database_executor.aclose()
         finally:
             try:
@@ -78,7 +94,7 @@ def open_engine(path):
     engine = create_sqlite_engine(path)
     try:
         with engine.connect() as c:
-            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003','0004'}:
+            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003','0004','0005'}:
                 raise RuntimeError('invalid_database_revision')
             c.exec_driver_sql('SELECT token_digest FROM auth_sessions LIMIT 0')
     except Exception:
@@ -87,7 +103,7 @@ def open_engine(path):
     return engine
 
 
-async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None,snmp_settings=None,snmp_vault=None):
+async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None,snmp_settings=None,snmp_vault=None,syslog_settings=None):
     executor = database_executor = rt = None
     try:
         database_executor = DatabaseExecutor()
@@ -108,7 +124,7 @@ async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None
             def check_revision():
                 with engine.connect() as c:
                     revision = c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one()
-                    if revision not in ({'0004'} if snmp_settings.enabled else {'0003','0004'}):
+                    if revision not in ({'0004','0005'} if snmp_settings.enabled else {'0003','0004','0005'}):
                         raise RuntimeError('monitoring_revision_required')
             await database_executor.run(check_revision)
             if not snmp_settings.enabled:
@@ -133,6 +149,12 @@ async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None
                     SnmpProcesses(snmp_settings,vault),SharedLeaseMember(),snmp_settings,auth._now))
                 rt.monitoring=MonitoringGroup(SchedulerLease(engine.url.database),schedulers,vault)
             await rt.monitoring.start()
+        from network_monitoring.infrastructure.syslog_runtime import SyslogSettings, SyslogRuntime
+        from network_monitoring.infrastructure.persistence.syslog import SyslogRepository
+        syslog_settings=syslog_settings or SyslogSettings()
+        if syslog_settings.enabled:
+            rt.syslog=SyslogRuntime(SyslogRepository(engine),database_executor.run,syslog_settings)
+            await rt.syslog.start()
         return rt
     except BaseException:
         if rt is not None:

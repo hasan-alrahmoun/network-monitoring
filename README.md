@@ -85,6 +85,16 @@ separate work; monitoring, availability and alerts are unchanged.
 
 ## Setup and run
 
+[PB-12 operational UDP Syslog](docs/PB-12-operational-syslog.md) adds opt-in
+IPv4 reception, best-effort RFC3164 parsing and durable raw-byte storage. Apply
+revision 0005 explicitly, then set `NM_SYSLOG_ENABLED=true` with the supported
+launcher. Defaults are `127.0.0.1:5514`; other binds must be assigned local unicast
+IPv4 addresses. Unknown sources are accepted; UDP is unauthenticated. Bounded
+queue/batches, independent ownership and private failure counters preserve
+protocol isolation. `/health` does not attest to Syslog health. The private
+`python scripts/check_pb12_syslog.py` checks real receive/commit/restart behavior.
+Retrieval/views remain PB-14 and retention remains PB-15.
+
 Run from the project root. Create an isolated environment:
 
 ```text

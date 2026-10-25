@@ -9,6 +9,8 @@ description = "Network Monitoring & Alert Management System"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
+    "cryptography==50.0.2",
+    "pysnmp==7.1.30",
     "icmplib==3.0.4; sys_platform == 'linux'",
     "argon2-cffi==25.1.0",
     "SQLAlchemy==2.0.55",

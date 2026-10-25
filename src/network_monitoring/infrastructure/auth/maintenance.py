@@ -34,7 +34,7 @@ BEGIN SELECT RAISE(ABORT, 'Invalid session update'); END"""
 
 
 def _validate_schema(c):
-    if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalars().all() not in (['0002'],['0003']):
+    if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalars().all() not in (['0002'],['0003'],['0004']):
         raise ValueError('invalid_database_revision')
     inspector = inspect(c)
     for table in (roles, users, auth_sessions):
@@ -71,7 +71,7 @@ def _validate_schema(c):
 
 
 def open_maintenance_engine(path):
-    """Explicit absolute file, supported revision 0002/0003; never migrate it."""
+    """Explicit absolute file, supported revision 0002/0003/0004; never migrate it."""
     path = Path(path)
     if not path.is_absolute() or not path.is_file():
         raise ValueError('invalid_database_configuration')

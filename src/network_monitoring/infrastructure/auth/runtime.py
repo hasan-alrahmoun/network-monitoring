@@ -1,5 +1,6 @@
 ﻿"""Lifespan-owned P1-P3 composition and a read-only HTTP display adapter."""
 import asyncio
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,6 +27,10 @@ from network_monitoring.infrastructure.auth.crypto import CryptoProofs
 from network_monitoring.infrastructure.auth.database_work import DatabaseExecutor
 from network_monitoring.infrastructure.persistence.database import create_sqlite_engine
 from network_monitoring.infrastructure.persistence.models import users
+from network_monitoring.application.snmp_monitoring import SnmpSettings, SnmpScheduler
+from network_monitoring.infrastructure.snmp_runtime import SnmpProcesses, MonitoringGroup, SharedLeaseMember
+from network_monitoring.infrastructure.snmp_vault import LocalVault
+from network_monitoring.infrastructure.persistence.snmp_monitoring import SnmpRepository
 from network_monitoring.infrastructure.security.hash_executor import HashExecutor
 from network_monitoring.infrastructure.security.passwords import Argon2Passwords
 
@@ -73,7 +78,7 @@ def open_engine(path):
     engine = create_sqlite_engine(path)
     try:
         with engine.connect() as c:
-            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003'}:
+            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003','0004'}:
                 raise RuntimeError('invalid_database_revision')
             c.exec_driver_sql('SELECT token_digest FROM auth_sessions LIMIT 0')
     except Exception:
@@ -82,7 +87,7 @@ def open_engine(path):
     return engine
 
 
-async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None):
+async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None,snmp_settings=None,snmp_vault=None):
     executor = database_executor = rt = None
     try:
         database_executor = DatabaseExecutor()
@@ -98,14 +103,35 @@ async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None
                            AlertManagement(auth, AlertRepository(engine)),
                            IcmpHistory(auth, IcmpHistoryRepository(engine)))
         monitoring_settings=monitoring_settings or MonitoringSettings()
-        if monitoring_settings.enabled:
+        snmp_settings=snmp_settings or SnmpSettings()
+        if monitoring_settings.enabled or snmp_settings.enabled:
             def check_revision():
                 with engine.connect() as c:
-                    if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one()!='0003':
+                    revision = c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one()
+                    if revision not in ({'0004'} if snmp_settings.enabled else {'0003','0004'}):
                         raise RuntimeError('monitoring_revision_required')
             await database_executor.run(check_revision)
-            rt.monitoring=IcmpScheduler(MonitoringRepository(engine),database_executor.run,
-                ProbeProcesses(monitoring_settings),SchedulerLease(engine.url.database),monitoring_settings,auth._now)
+            if not snmp_settings.enabled:
+                rt.monitoring=IcmpScheduler(MonitoringRepository(engine),database_executor.run,
+                    ProbeProcesses(monitoring_settings),SchedulerLease(engine.url.database),monitoring_settings,auth._now)
+            else:
+                vault = snmp_vault
+                if vault is None:
+                    # Privately supplied startup material is consumed once and
+                    # excluded from all native worker environments.
+                    key = os.environ.pop('NM_SNMP_VAULT_KEY', None)
+                    try:
+                        vault = LocalVault.open(os.environ.get('NM_SNMP_VAULT_PATH'), key,
+                            Path(__file__).resolve().parents[4])
+                    finally:
+                        key = None
+                schedulers = []
+                if monitoring_settings.enabled:
+                    schedulers.append(IcmpScheduler(MonitoringRepository(engine),database_executor.run,
+                        ProbeProcesses(monitoring_settings),SharedLeaseMember(),monitoring_settings,auth._now))
+                schedulers.append(SnmpScheduler(SnmpRepository(engine,vault),database_executor.run,
+                    SnmpProcesses(snmp_settings,vault),SharedLeaseMember(),snmp_settings,auth._now))
+                rt.monitoring=MonitoringGroup(SchedulerLease(engine.url.database),schedulers,vault)
             await rt.monitoring.start()
         return rt
     except BaseException:

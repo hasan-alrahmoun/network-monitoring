@@ -100,7 +100,7 @@ fixed flush timing, terminal workers and cancellation during native persistence.
 Isolation tests retain meaningful ICMP DOWN/open-alert state and SNMP history/
 inventory, and verify both schedulers continue during Syslog failure.
 
-Final verification on 25 October 2026 is recorded in
+Original implementation verification at `bd63ecc` on 25 October 2026 is recorded in
 [PB-12-verification.json](PB-12-verification.json), including command output and
 130 matching SHA-256 source hashes (zero mismatches). The manifest covers runtime
 source, tests, scripts, migrations and five runtime/build configuration files;
@@ -185,11 +185,26 @@ address scenarios use deterministic native-list fixtures. No IP address, network
 interface or firewall was modified; these tests do not establish LAN/appliance
 compatibility or remove UDP's delivery/identity limitations.
 
-The correction requires an independent focused re-review before acceptance.
-Review the native ABI layouts and paired-address traversal, unconditional native
-cleanup, negative bind policy and startup cleanup against the corrected commit,
-alongside `tests/test_syslog_interfaces.py` and the correction evidence. No push,
-PR or merge is part of this correction. All qualifications below remain.
+### Completed independent focused re-review
+
+Focused re-review at unchanged correction head
+`70f8acad42e7d32e604dd0c693b53b7dcb483a00` found the Linux secondary-IPv4 P2 defect
+resolved, with no new blocking findings. The reviewer checked Linux native ABI
+layouts, all-entry traversal and address/netmask pairing, `finally` list cleanup,
+negative bind policy and occupied-port socket/ownership cleanup.
+`tests/test_syslog_interfaces.py` independently passed **22 tests in 0.46 s**,
+with warnings as errors; all **131 source hashes matched** and whitespace checks
+passed. The reviewer did not rerun either full suite or the Arch acceptance run.
+
+The 1479/8 results above describe the original implementation. The 1501/8 full
+results and 100-message timings in the correction table are subsequent developer
+verification of the corrected runtime/test snapshot. The 22-test result is the
+independent focused re-review, not an independent full-regression certification.
+Secondary-address scenarios remain deterministic fixtures; live secondary-address
+and LAN/appliance validation remain pending. The follow-up publication commit
+updates only documentation/evidence; the reviewed runtime/test source is unchanged.
+This supports qualified PB-12 review with the limitations below. PR publication
+does not authorize automatic merging or establish production readiness.
 
 ## Remaining project work and qualifications
 

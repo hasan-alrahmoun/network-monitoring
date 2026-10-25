@@ -12,7 +12,7 @@ class SyslogRepository:
 
     def require_schema(self):
         with self.engine.connect() as c:
-            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() != '0005':
+            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0005','0006'}:
                 raise RuntimeError('syslog_schema_required')
             c.execute(select(syslog_messages).limit(0))
 

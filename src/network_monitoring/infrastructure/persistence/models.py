@@ -99,10 +99,12 @@ metrics = Table(
     required("collection_id", Integer), required("interface_id", Integer),
     required("collected_at", BigInteger), Column("operational_status", Integer),
     Column("in_octets", Text), Column("out_octets", Text),
+    Column("administrative_status", Integer),
     ForeignKeyConstraint(["collection_id", "device_id"], ["snmp_collections.id", "snmp_collections.device_id"], ondelete="RESTRICT"),
     ForeignKeyConstraint(["interface_id", "device_id"], ["network_interfaces.id", "network_interfaces.device_id"], ondelete="RESTRICT"),
     UniqueConstraint("collection_id", "interface_id"),
     CheckConstraint("operational_status IS NULL OR (typeof(operational_status) = 'integer' AND operational_status BETWEEN 1 AND 7)", name="operational_status"),
+    CheckConstraint("administrative_status IS NULL OR (typeof(administrative_status) = 'integer' AND administrative_status IN (1,2,3))", name="administrative_status"),
 )
 for counter in ("in_octets", "out_octets"):
     metrics.append_constraint(CheckConstraint(

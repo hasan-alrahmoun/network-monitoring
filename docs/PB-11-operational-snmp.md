@@ -4,6 +4,11 @@ Baseline: `ea808197cb348f9cdec1624fd1e1d381a947e7e4`.
 Branch: `codex/pb11-operational-snmp`.
 Status: implemented; original verification and PR #13 correction evidence below.
 
+Later extension: [ifAdminStatus samples and migration 0006](PB-11-ifadminstatus-extension.md).
+The report below retains the original OID, migration and verification evidence;
+the extension report records the new nullable field, compatibility gates, tests
+and retained qualifications. Updated SNMP monitoring requires explicit 0006.
+
 ## Authority and conflicts
 
 The owner retains the full plan, including SNMP and later Syslog, and approves

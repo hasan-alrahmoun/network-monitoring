@@ -52,6 +52,8 @@ def _decode_response(config, indication, status, error_index, bindings):
             valid = isinstance(value, rfc1902.OctetString)
         elif base == COLUMNS["ifOperStatus"]:
             valid = isinstance(value, (rfc1902.Integer, rfc1902.Integer32)) and 1 <= int(value) <= 7
+        elif base == COLUMNS["ifAdminStatus"]:
+            valid = isinstance(value, (rfc1902.Integer, rfc1902.Integer32)) and 1 <= int(value) <= 3
         else:
             valid = isinstance(value, rfc1902.Counter64)
         if not valid:

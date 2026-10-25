@@ -54,8 +54,11 @@ foreign keys remain intact.
 
 ## Lifecycle and private status
 
-Syslog requires revision 0005. Auth-only modes retain explicit support for
-0002–0005, ICMP for 0003–0005 and SNMP for 0004–0005. The separate database-scoped
+Syslog accepts revisions 0005 and 0006; its persistence schema is unchanged by
+the [PB-11 ifAdminStatus extension](PB-11-ifadminstatus-extension.md). Auth-only
+modes retain 0002–0006, ICMP 0003–0006, and the updated SNMP writer requires 0006.
+Original PB-12 verification below used 0005 and predates that extension.
+The separate database-scoped
 `.syslog-owner.lock` follows the existing cross-process lease pattern, independently
 of `.icmp-owner.lock`. Duplicate owners fail even on different ports. Lock files
 are not unlinked. Configuration/schema/ownership/bind failures abort enabled

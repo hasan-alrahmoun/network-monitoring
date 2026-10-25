@@ -63,7 +63,7 @@ def collected(monkeypatch, uptimes, *, failure=None, seconds_per_batch=.01):
         bindings=[(rfc1902.ObjectName(UPTIME),value)]
         for index in batches[position]:
             values=(rfc1902.OctetString(f'interface-{index}'),rfc1902.Integer32(1),
-                    rfc1902.Counter64(2**64-1),rfc1902.Counter64(0))
+                    rfc1902.Counter64(2**64-1),rfc1902.Counter64(0),rfc1902.Integer32(1))
             for (name,root),value in zip(COLUMNS.items(),values):
                 if position==1 and failure=='get-malformed' and name=='ifHCInOctets':
                     value=rfc1902.Integer32(1)

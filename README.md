@@ -85,6 +85,15 @@ separate work; monitoring, availability and alerts are unchanged.
 
 ## Setup and run
 
+[PB-11 ifAdminStatus extension](docs/PB-11-ifadminstatus-extension.md) adds nullable
+administrative status to each SNMP interface sample: 1=up, 2=down, 3=testing.
+Explicitly migrate offline to **0006 before enabling updated SNMP monitoring**.
+Legacy and unavailable samples remain NULL. Eight-interface GET batches now hold
+up to 41 varbinds; polling/deadline, identity and protocol-isolation policies stay
+unchanged. Auth, ICMP, Syslog and offline maintenance explicitly accept 0006.
+See the [PB-14 planning delta](docs/PB-14-ifadminstatus-plan-delta.md); no read API
+or frontend is implemented by this extension.
+
 [PB-12 operational UDP Syslog](docs/PB-12-operational-syslog.md) adds opt-in
 IPv4 reception, best-effort RFC3164 parsing and durable raw-byte storage. Apply
 revision 0005 explicitly, then set `NM_SYSLOG_ENABLED=true` with the supported

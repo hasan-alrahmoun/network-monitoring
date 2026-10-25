@@ -69,6 +69,7 @@ def test_native_operational_worker_and_shutdown(vault):
             result = await probe.probe(SnmpTicket(1, 2130706433, 0, 1, OWNER, 1, REF))
             assert result.status == SnmpStatus.SUCCESS
             assert result.interfaces['2']['ifHCInOctets'] == 2**64-1
+            assert result.interfaces['2']['ifAdminStatus'] == 1
         finally:
             await probe.aclose(); await agent.close()
         assert probe.closed and not probe.processes and probe.active == 0

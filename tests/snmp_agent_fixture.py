@@ -15,6 +15,7 @@ class Agent(asyncio.DatagramProtocol):
             '1.3.6.1.2.1.2.2.1.1.2': rfc1902.Integer32(2),
             '1.3.6.1.2.1.2.2.1.2.2': rfc1902.OctetString('loopback-fixture'),
             '1.3.6.1.2.1.2.2.1.8.2': rfc1902.Integer32(1),
+            '1.3.6.1.2.1.2.2.1.7.2': rfc1902.Integer32(1),
             '1.3.6.1.2.1.31.1.1.1.6.2': rfc1902.Counter64(2**64-1),
             '1.3.6.1.2.1.31.1.1.1.10.2': rfc1905.NoSuchInstance(''),
         }
@@ -49,6 +50,8 @@ class Agent(asyncio.DatagramProtocol):
             protocol.apiPDU.set_error_status(reply, 16)
         elif self.mode == 'agent-error':
             protocol.apiPDU.set_error_status(reply, 5)
+        elif self.mode == 'too-big' and pdu.tagSet == protocol.GetRequestPDU.tagSet:
+            protocol.apiPDU.set_error_status(reply, 1)
         else:
             values = []
             for oid, _ in bindings:

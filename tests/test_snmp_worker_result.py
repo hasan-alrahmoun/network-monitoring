@@ -19,7 +19,8 @@ def payload():
     return {
         "status": "SUCCESS", "uptime_ticks": 2**32 - 1,
         "interfaces": {str(i): {"ifDescr": f"interface {i}", "ifOperStatus": 1,
-                               "ifHCInOctets": 0, "ifHCOutOctets": 2**64 - 1} for i in (2, 7)},
+                               "ifHCInOctets": 0, "ifHCOutOctets": 2**64 - 1,
+                               "ifAdminStatus": 1} for i in (2, 7)},
         "unsupported": [], "detail": "",
     }
 

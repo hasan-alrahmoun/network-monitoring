@@ -94,7 +94,7 @@ def open_engine(path):
     engine = create_sqlite_engine(path)
     try:
         with engine.connect() as c:
-            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003','0004','0005'}:
+            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003','0004','0005','0006'}:
                 raise RuntimeError('invalid_database_revision')
             c.exec_driver_sql('SELECT token_digest FROM auth_sessions LIMIT 0')
     except Exception:
@@ -124,7 +124,7 @@ async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None
             def check_revision():
                 with engine.connect() as c:
                     revision = c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one()
-                    if revision not in ({'0004','0005'} if snmp_settings.enabled else {'0003','0004','0005'}):
+                    if revision not in ({'0006'} if snmp_settings.enabled else {'0003','0004','0005','0006'}):
                         raise RuntimeError('monitoring_revision_required')
             await database_executor.run(check_revision)
             if not snmp_settings.enabled:

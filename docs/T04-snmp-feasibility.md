@@ -40,12 +40,19 @@ unicast addresses only. No assumption that ifIndex 1 exists is made.
 | `1.3.6.1.2.1.2.2.1.8.INDEX` | ifOperStatus integer 1–7 |
 | `1.3.6.1.2.1.31.1.1.1.6.INDEX` | ifHCInOctets, Counter64 |
 | `1.3.6.1.2.1.31.1.1.1.10.INDEX` | ifHCOutOctets, Counter64 |
+| `1.3.6.1.2.1.2.2.1.7.INDEX` | ifAdminStatus integer 1=up, 2=down, 3=testing; nullable when unavailable |
 
 Table-column roots are not scalar instances: GET requires appending a known
-ifIndex. Supply `--if-index` repeatedly; the adapter requests uptime plus all four
+ifIndex. Supply `--if-index` repeatedly; the adapter requests uptime plus all five
 columns for each index in **one GET PDU**. Output is keyed by the explicit index,
 with named fields. Full returned OIDs/order/count and ASN.1 types are validated;
 values are never associated by an inferred contiguous row number.
+
+The fifth column is the later [PB-11 ifAdminStatus extension](PB-11-ifadminstatus-extension.md).
+The shared fixed OID/decoder/IPC contract adds this field to feasibility output
+as well as operational collection. Original T04 evidence below remains historical
+and predates this addition. CLI inputs, two-second attempts, one retry and the
+six-second default foreground deadline are unchanged. No SET is supported.
 
 `noSuchObject` and `noSuchInstance` become null fields plus an `unsupported`
 list of full instance OIDs. They do not become zero counters or a failed device.

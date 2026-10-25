@@ -106,5 +106,6 @@ class SnmpRepository(MonitoringRepository):
                     if_index=index, description=item['ifDescr'])).inserted_primary_key[0]
             conn.execute(metrics.insert().values(device_id=ticket.device_id, collection_id=collection_id,
                 interface_id=interface_id, collected_at=ticket.checked_at, operational_status=item['ifOperStatus'],
+                administrative_status=item['ifAdminStatus'],
                 in_octets=None if item['ifHCInOctets'] is None else str(item['ifHCInOctets']),
                 out_octets=None if item['ifHCOutOctets'] is None else str(item['ifHCOutOctets'])))

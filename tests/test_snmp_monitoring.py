@@ -31,7 +31,7 @@ def test_additive_snmp_revision_keeps_offline_auth_maintenance_compatible(db):
     engine = open_maintenance_engine(db.path.resolve())
     try:
         with engine.connect() as conn:
-            assert conn.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() == '0005'
+            assert conn.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() == '0006'
     finally:
         engine.dispose()
 
@@ -62,7 +62,8 @@ def enable(db):
 def success(indices=(2,), uptime=100, descriptions=None):
     descriptions = descriptions or {i: f'interface-{i}' for i in indices}
     return SnmpResult(SnmpStatus.SUCCESS, uptime, {str(i): {'ifDescr': descriptions[i],
-        'ifOperStatus': 1, 'ifHCInOctets': 2**64-1, 'ifHCOutOctets': None} for i in indices},
+        'ifOperStatus': 1, 'ifHCInOctets': 2**64-1, 'ifHCOutOctets': None,
+        'ifAdminStatus': 1} for i in indices},
         tuple(f'1.3.6.1.2.1.31.1.1.1.10.{i}' for i in indices))
 
 

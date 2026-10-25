@@ -51,9 +51,11 @@ def _worker_result(data, config: SnmpConfig) -> SnmpResult:
                 elif name == "ifDescr":
                     if type(value) is not str:
                         raise ValueError("Invalid interface description")
-                elif type(value) is not int or not (
-                    1 <= value <= 7 if name == "ifOperStatus" else 0 <= value <= 2**64 - 1
-                ):
+                elif name in {"ifOperStatus", "ifAdminStatus"}:
+                    maximum = 3 if name == "ifAdminStatus" else 7
+                    if type(value) is not int or not 1 <= value <= maximum:
+                        raise ValueError("Invalid interface status")
+                elif type(value) is not int or not 0 <= value <= 2**64 - 1:
                     raise ValueError("Invalid interface integer")
         if set(unsupported) != missing:
             raise ValueError("Unsupported OIDs disagree with missing values")

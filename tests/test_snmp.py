@@ -23,7 +23,8 @@ def bindings(config):
     values = [rfc1902.TimeTicks(123)]
     for index in config.indices:
         values.extend([rfc1902.OctetString(f"interface-{index}"), rfc1902.Integer32(1),
-                       rfc1902.Counter64(2**40 + index), rfc1902.Counter64(2**41 + index)])
+                       rfc1902.Counter64(2**40 + index), rfc1902.Counter64(2**41 + index),
+                       rfc1902.Integer32(1)])
     return list(zip(requested_oids(config), values))
 
 

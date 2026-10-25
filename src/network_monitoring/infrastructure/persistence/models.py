@@ -7,7 +7,7 @@ See docs/T07-data-model-migrations.md for decisions and source mapping.
 
 from sqlalchemy import (
     BigInteger, Boolean, CheckConstraint, Column, DDL, event, ForeignKey, ForeignKeyConstraint,
-    Float, Index, Integer, MetaData, Table, Text, UniqueConstraint, text,
+    Float, Index, Integer, LargeBinary, MetaData, Table, Text, UniqueConstraint, text,
 )
 from sqlalchemy.orm import registry, relationship
 
@@ -114,6 +114,10 @@ syslog_messages = Table(
     required("received_at", BigInteger), required("source_address"), required("raw_message"),
     Column("severity", Integer), Column("facility", Integer), Column("hostname", Text),
     Column("message", Text),
+    Column("parse_status", Text, nullable=False, server_default="UNKNOWN"),
+    Column("raw_bytes", LargeBinary),
+    choice("parse_status", ("SUCCESS", "FAILED", "UNKNOWN")),
+    CheckConstraint("raw_bytes IS NULL OR (typeof(raw_bytes) = 'blob' AND length(raw_bytes) BETWEEN 1 AND 2048)", name="raw_bytes"),
     CheckConstraint("severity IS NULL OR (typeof(severity) = 'integer' AND severity BETWEEN 0 AND 7)", name="severity"),
     CheckConstraint("facility IS NULL OR (typeof(facility) = 'integer' AND facility BETWEEN 0 AND 23)", name="facility"),
 )

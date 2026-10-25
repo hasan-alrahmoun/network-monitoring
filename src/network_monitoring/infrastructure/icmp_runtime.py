@@ -36,17 +36,19 @@ def unique_result(pairs):
 
 
 class SchedulerLease:
-    def __init__(self,database):
+    def __init__(self,database,*,namespace="icmp"):
         self.path=Path(database).resolve()
         self.handle=None
+        self.namespace=namespace
+        self.key=(self.path,namespace)
 
     def acquire(self):
         with _owner_guard:
-            if self.path in _owners:raise MonitoringError('monitoring_owner_unavailable')
-            _owners.add(self.path)
+            if self.key in _owners:raise MonitoringError('monitoring_owner_unavailable')
+            _owners.add(self.key)
         handle=None
         try:
-            handle=self.path.with_name(self.path.name+'.icmp-owner.lock').open('a+b')
+            handle=self.path.with_name(self.path.name+'.'+self.namespace+'-owner.lock').open('a+b')
             handle.seek(0,2)
             if handle.tell()==0:handle.write(b'0');handle.flush()
             handle.seek(0)
@@ -60,7 +62,7 @@ class SchedulerLease:
             self.handle=handle
         except BaseException:
             if handle is not None:handle.close()
-            with _owner_guard:_owners.discard(self.path)
+            with _owner_guard:_owners.discard(self.key)
             raise MonitoringError('monitoring_owner_unavailable') from None
 
     def release(self):
@@ -69,7 +71,7 @@ class SchedulerLease:
         # close releases the OS lock even after a crash. Never unlink the lock
         # file: replacing its inode could permit a second concurrent owner.
         handle.close()
-        with _owner_guard:_owners.discard(self.path)
+        with _owner_guard:_owners.discard(self.key)
 
 
 class ProbeProcesses:

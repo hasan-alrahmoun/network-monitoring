@@ -21,7 +21,7 @@ from network_monitoring.presentation.security import SecurityBoundary, HTTPAuthE
 RAW_PEER_CONTRACT = object()
 
 
-def create_app(*, settings=None, database_path=None, clock=None, transport_contract=None,monitoring_settings=None,snmp_settings=None,snmp_vault=None) -> FastAPI:
+def create_app(*, settings=None, database_path=None, clock=None, transport_contract=None,monitoring_settings=None,snmp_settings=None,snmp_vault=None,syslog_settings=None) -> FastAPI:
     environ = dict(os.environ)
     environ.pop('NM_SNMP_VAULT_KEY', None)
     docs = (settings.docs_enabled if settings is not None else
@@ -36,7 +36,7 @@ def create_app(*, settings=None, database_path=None, clock=None, transport_contr
         rt = None
         try:
             rt = await build_runtime(validated, engine, clock=clock,monitoring_settings=monitoring_settings,
-                                     snmp_settings=snmp_settings,snmp_vault=snmp_vault)
+                                     snmp_settings=snmp_settings,snmp_vault=snmp_vault,syslog_settings=syslog_settings)
             app.state.auth_runtime = rt
             yield
         finally:

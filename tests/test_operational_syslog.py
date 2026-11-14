@@ -370,7 +370,7 @@ def test_non_sliding_flush_deadline(db):
     asyncio.run(run())
 
 
-@pytest.mark.parametrize('revision', ['0002', '0003', '0004', '0005', '0006'])
+@pytest.mark.parametrize('revision', ['0002', '0003', '0004', '0005', '0006', '0007'])
 def test_explicit_revision_modes(db, revision):
     from network_monitoring.infrastructure.auth.runtime import open_engine, build_runtime
     from network_monitoring.infrastructure.security.config import SecuritySettings
@@ -389,7 +389,7 @@ def test_explicit_revision_modes(db, revision):
             engine = open_engine(db[0].url.database)
             kwargs = dict(monitoring_settings=MonitoringSettings(icmp), snmp_settings=SnmpSettings(snmp),
                           snmp_vault=SimpleNamespace(close=lambda: None))
-            if revision == '0002' or (snmp and revision != '0006'):
+            if revision == '0002' or (snmp and revision not in {'0006','0007'}):
                 with pytest.raises(Exception, match='storage_unavailable'):
                     await build_runtime(settings, engine, **kwargs)
             else:

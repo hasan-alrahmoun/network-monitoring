@@ -14,6 +14,9 @@ from network_monitoring.application.users import UserManagement
 from network_monitoring.application.devices import DeviceManagement
 from network_monitoring.application.alerts import AlertManagement
 from network_monitoring.application.icmp_history import IcmpHistory
+from network_monitoring.application.telemetry_reads import TelemetryReads
+from network_monitoring.infrastructure.persistence.snmp_reads import SnmpReadRepository
+from network_monitoring.infrastructure.persistence.syslog_reads import SyslogReadRepository
 from network_monitoring.infrastructure.persistence.icmp_history import IcmpHistoryRepository
 from network_monitoring.infrastructure.persistence.alerts import AlertRepository
 from network_monitoring.application.monitoring import MonitoringSettings
@@ -49,6 +52,7 @@ class AuthRuntime:
     icmp_history: IcmpHistory
     monitoring: object = None
     syslog: object = None
+    telemetry_reads: object = None
 
     async def aclose(self):
         if not hasattr(self, '_close_task'):
@@ -94,7 +98,7 @@ def open_engine(path):
     engine = create_sqlite_engine(path)
     try:
         with engine.connect() as c:
-            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003','0004','0005','0006'}:
+            if c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one() not in {'0002','0003','0004','0005','0006','0007'}:
                 raise RuntimeError('invalid_database_revision')
             c.exec_driver_sql('SELECT token_digest FROM auth_sessions LIMIT 0')
     except Exception:
@@ -118,13 +122,14 @@ async def build_runtime(settings, engine, *, clock=None,monitoring_settings=None
                            DeviceManagement(auth, DeviceRepository(engine)),
                            AlertManagement(auth, AlertRepository(engine)),
                            IcmpHistory(auth, IcmpHistoryRepository(engine)))
+        rt.telemetry_reads = TelemetryReads(auth, SnmpReadRepository(engine), SyslogReadRepository(engine))
         monitoring_settings=monitoring_settings or MonitoringSettings()
         snmp_settings=snmp_settings or SnmpSettings()
         if monitoring_settings.enabled or snmp_settings.enabled:
             def check_revision():
                 with engine.connect() as c:
                     revision = c.exec_driver_sql('SELECT version_num FROM alembic_version').scalar_one()
-                    if revision not in ({'0006'} if snmp_settings.enabled else {'0003','0004','0005','0006'}):
+                    if revision not in ({'0006','0007'} if snmp_settings.enabled else {'0003','0004','0005','0006','0007'}):
                         raise RuntimeError('monitoring_revision_required')
             await database_executor.run(check_revision)
             if not snmp_settings.enabled:

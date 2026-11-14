@@ -1,0 +1,76 @@
+{
+  "issue": "PB-14 P2 timestamp domain",
+  "status": "fix candidate; closure pending review",
+  "branch": "codex/pb14-backend-implementation",
+  "head": "ae66a16f578089fda6a460e67b8f7b3a1c5affd5",
+  "policy": "Required UTC values must be actual integers in 0..9223372036854775807; invalid stored/read values give generic 503 before any success result; invalid request inputs remain 422",
+  "performance_campaign": "suspended until review; no measurement was run for this fix",
+  "changed_preexisting_files": [
+    "docs/PB-14-backend-implementation.md",
+    "src/network_monitoring/infrastructure/persistence/snmp_reads.py",
+    "src/network_monitoring/infrastructure/persistence/syslog_reads.py",
+    "src/network_monitoring/infrastructure/persistence/telemetry_reads.py"
+  ],
+  "new_test": "tests/test_telemetry_read_timestamps.py",
+  "p2_diff": "pb14-evidence/p2-only.patch",
+  "source_manifest": "PB-14-P2-source-manifest.json",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.3",
+  "sqlite": "3.50.4",
+  "windows": {
+    "focused": {
+      "passed": 101,
+      "new_timestamp_cases": 43,
+      "seconds": 45.09,
+      "command": "python -B -W error -m pytest tests/test_telemetry_read_timestamps.py tests/test_telemetry_reads.py -q --basetemp=.venv-pb14-p2-focused",
+      "environment": "PYTHONPATH=src; PYTEST_ADDOPTS=-p no:cacheprovider",
+      "log": "pb14-evidence/windows-p2-focused.log"
+    },
+    "regression": {
+      "status": "passed",
+      "command": "python -B -W error scripts/check_t07.py",
+      "environment": "PYTHONPATH=src; PYTEST_ADDOPTS=-p no:cacheprovider --basetemp=.venv-pb14-p2-regression",
+      "log": "pb14-evidence/windows-p2-regression.log",
+      "passed": 1639,
+      "skipped": 8,
+      "seconds": 363.9,
+      "warnings": "errors",
+      "sqlite_safety": "DELETE-only; eight WAL cases skipped before fixture setup"
+    }
+  },
+  "coverage": [
+    "0006 migrated schema with FK ON and ignore_check_constraints OFF",
+    "Exact Syslog -1 and SNMP minimum-int64 reproductions now require generic HTTP 503",
+    "Nested device deletion/interface retirement/apply times and last success are checked",
+    "Required event/collection/sample values checked before projection or age/skew calculation",
+    "No partial list on invalid later-item metadata; healthy independent read after failure",
+    "Business rows unchanged after failure and recovery; existing auth activity behavior retained",
+    "Zero and maximum int64, exact/equal/future/past semantics; invalid read clocks",
+    "Real authenticated read_at_us=0; MAX read-time validation tested without weakening session-expiry rules",
+    "Negative request windows remain 422; valid nonnegative SQL windows exclude negative stored times"
+  ],
+  "arch": {
+    "status": "pending",
+    "reason": "Pinned-key strict-host-check SSH to 192.168.137.133:22 timed out",
+    "tests": null
+  },
+  "preserved": [
+    "No migration/schema/index/dependency changes",
+    "No collector or frontend changes",
+    "Payload/page/window/VM/time/admission limits unchanged",
+    "PB-13 and planning worktrees protected"
+  ],
+  "publication": "No commit, push or PR",
+  "preservation_check": {
+    "pb13_files_unchanged": 49,
+    "pb13_head_branch_and_diffs_unchanged": true,
+    "planning_artifacts_unchanged": 4,
+    "planning_head_branch_clean_status_unchanged": true
+  },
+  "historical_evidence": "Pre-P2 PB-14 reports and manifest preserved unchanged; not presented as hashes of this fix",
+  "conversation_delivery": "No tool to transfer to a separate conversation; final review summary provided here",
+  "frozen_source_unchanged_after_regression": true,
+  "source_hashes": 141,
+  "p2_existing_file_scope_verified": true,
+  "p2_diff_sha256": "96c19d45a1ed23c5595550dfd5ce00f08ba50809fe4cee297417f012465c8344"
+}

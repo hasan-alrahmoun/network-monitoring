@@ -1,0 +1,17 @@
+{
+  "pb13": {
+    "head_unchanged": true,
+    "branch_unchanged": true,
+    "unstaged_diff_unchanged": true,
+    "staged_diff_unchanged": true,
+    "files_unchanged": true,
+    "file_count": 49
+  },
+  "planning": {
+    "artifacts_unchanged": true,
+    "artifact_count": 4,
+    "head": "56cbf8b31bc57c46ec61fa1e38d68cd9d7933be8",
+    "branch": "codex/pb14-backend-plan",
+    "status": ""
+  }
+}

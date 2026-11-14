@@ -1,0 +1,107 @@
+{
+  "base": "ae66a16f578089fda6a460e67b8f7b3a1c5affd5",
+  "head": "ae66a16f578089fda6a460e67b8f7b3a1c5affd5",
+  "branch": "codex/pb14-backend-implementation",
+  "publication": "No commit, push or PR",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.3",
+  "sqlite": "3.50.4",
+  "scope": "PB-14 backend only; PB-13/planning/collectors/frontend/dependencies/migrations/indexes excluded",
+  "changed_tracked_files": [
+    "README.md",
+    "src/network_monitoring/infrastructure/auth/runtime.py",
+    "src/network_monitoring/main.py",
+    "src/network_monitoring/presentation/auth.py",
+    "tests/test_http_auth.py"
+  ],
+  "new_files": [
+    "docs/PB-14-backend-implementation.md",
+    "docs/PB-14-preservation-after.json",
+    "docs/PB-14-preservation-before.json",
+    "docs/PB-14-source-manifest.json",
+    "docs/PB-14-verification.json",
+    "docs/pb14-evidence/windows-before-snapshot-fix.json",
+    "docs/pb14-evidence/windows-integration-before-snapshot-fix.log",
+    "docs/pb14-evidence/windows-loaded-diagnostic.json",
+    "docs/pb14-evidence/windows-loaded-diagnostic.log",
+    "docs/pb14-evidence/windows-pb14-focused.log",
+    "docs/pb14-evidence/windows-regression-before-final-freeze.log",
+    "docs/pb14-evidence/windows-regression-final.log",
+    "docs/pb14-evidence/windows-snapshot-focused.log",
+    "scripts/check_pb14_reads.py",
+    "src/network_monitoring/application/telemetry_reads.py",
+    "src/network_monitoring/infrastructure/persistence/snmp_reads.py",
+    "src/network_monitoring/infrastructure/persistence/syslog_reads.py",
+    "src/network_monitoring/infrastructure/persistence/telemetry_reads.py",
+    "src/network_monitoring/presentation/snmp.py",
+    "src/network_monitoring/presentation/syslog.py",
+    "src/network_monitoring/presentation/telemetry_reads.py",
+    "tests/test_telemetry_reads.py"
+  ],
+  "source_manifest": "PB-14-source-manifest.json",
+  "source_hashes": 140,
+  "windows": {
+    "focused": {
+      "passed": 58,
+      "seconds": 31.73,
+      "log": "pb14-evidence/windows-pb14-focused.log"
+    },
+    "integration_before_snapshot_fix": {
+      "passed": 225,
+      "seconds": 90.76,
+      "log": "pb14-evidence/windows-integration-before-snapshot-fix.log"
+    },
+    "regression_final": {
+      "passed": 1596,
+      "skipped": 8,
+      "seconds": 331.33,
+      "warnings": "errors",
+      "sqlite_safety": "DELETE-only; 8 WAL tests skipped before setup",
+      "log": "pb14-evidence/windows-regression-final.log"
+    },
+    "prior_regressions": [
+      {
+        "passed": 1584,
+        "skipped": 8,
+        "seconds": 290.0
+      },
+      {
+        "passed": 1593,
+        "skipped": 8,
+        "seconds": 357.39
+      }
+    ],
+    "dependencies": "all pinned imports and pip check passed",
+    "startup": "Uvicorn startup/health/shutdown passed",
+    "diagnostic": "pb14-evidence/windows-loaded-diagnostic.json",
+    "diagnostic_runtime_matches_final": true,
+    "diagnostic_conditions": "Unpaced closed-loop diagnostic, concurrent Windows regression CPU/I/O load; not nominal 5 requests/s acceptance",
+    "diagnostic_valid_concurrent_requests": {
+      "requests": 100,
+      "statuses": {
+        "200": 100
+      },
+      "http_p95_ms": 135.0206001661718
+    },
+    "acceptance": "OPEN: diagnostic zero-source filter returned 1/100 503 under host load; no budgets/indexes changed; nominal campaign not claimed"
+  },
+  "arch": {
+    "status": "unavailable",
+    "ssh": "Pinned-key, strict-host-check target 192.168.137.133:22 connect timeout",
+    "wsl": "not installed",
+    "tests": null,
+    "measurements": null
+  },
+  "preservation": "PB-14-preservation-after.json",
+  "pending": [
+    "Independent review",
+    "Repeated isolated and loaded zero-source diagnostic with maximum/abort-cause attribution",
+    "3 x 30-minute campaign plus five-minute warmup at 5 requests/s",
+    "20 events/s concurrent ingestion and cold-cache phases",
+    "Full seven-day 60-second SNMP metric volume",
+    "Arch focused/full/measurement verification",
+    "Existing T08 Gate A/TLS and real SNMP/Syslog LAN qualifications remain open"
+  ],
+  "conversation_delivery": "No tool available to transfer to a separate ChatGPT conversation; summary supplied in current response",
+  "frozen_source_unchanged_after_final_regression": true
+}

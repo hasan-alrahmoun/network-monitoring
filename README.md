@@ -85,6 +85,12 @@ separate work; monitoring, availability and alerts are unchanged.
 
 ## Setup and run
 
+[PB-14 stored telemetry reads](docs/PB-14-backend-implementation.md) adds five
+authenticated SNMP GET routes and two Syslog GET routes with bounded keyset
+pagination. SNMP reads accept revisions 0006/0007; Syslog reads accept 0005/0006/0007,
+independently of collector enablement. This is a local review candidate;
+cross-platform and performance acceptance remain qualified in its report.
+
 [PB-11 ifAdminStatus extension](docs/PB-11-ifadminstatus-extension.md) adds nullable
 administrative status to each SNMP interface sample: 1=up, 2=down, 3=testing.
 Explicitly migrate offline to **0006 before enabling updated SNMP monitoring**.

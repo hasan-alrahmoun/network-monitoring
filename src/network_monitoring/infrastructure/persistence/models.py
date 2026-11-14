@@ -182,6 +182,7 @@ for table, timestamp in ((icmp_checks, "checked_at"), (snmp_collections, "collec
                          (transitions, "occurred_at"), (alerts, "created_at")):
     Index(f"ix_{table.name}_device_time", table.c.device_id, table.c[timestamp])
 Index("ix_syslog_messages_received_at", syslog_messages.c.received_at)
+Index("ix_syslog_messages_source_time", syslog_messages.c.source_address, syslog_messages.c.received_at)
 Index("ix_interface_metrics_interface_time", metrics.c.interface_id, metrics.c.collected_at)
 
 

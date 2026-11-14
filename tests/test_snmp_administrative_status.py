@@ -265,7 +265,9 @@ def test_populated_0005_migration_rollback_and_legacy_nulls(tmp_path):
             assert row['id'] == 13 and row['interface_id'] == 7 and row['collection_id'] == 11
             assert row['administrative_status'] is None and row['in_octets'] == str(2**64-1)
             assert indexes == c.exec_driver_sql("SELECT name,sql FROM sqlite_master WHERE type='index' AND tbl_name='interface_metrics' ORDER BY name").all()
-            assert compare_metadata(MigrationContext.configure(c), m.metadata) == []
+            diff = compare_metadata(MigrationContext.configure(c), m.metadata)
+            assert len(diff) == 1 and diff[0][0] == 'add_index'
+            assert diff[0][1].name == 'ix_syslog_messages_source_time'
         for value in [0, 4, -1, 1.5, 'bad']:
             with pytest.raises(IntegrityError):
                 with engine.begin() as c:

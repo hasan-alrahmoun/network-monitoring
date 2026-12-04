@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Network journal · Monitoring</title><link rel="stylesheet" href="/workspace-assets/workspace.css"><script defer src="/workspace-assets/workspace.js"></script></head>
+<body><a class="skip" href="#main">Skip to workspace</a><div class="shell"><header><a class="brand" href="/monitoring">n / Network journal</a><nav aria-label="Workspaces"><a href="/monitoring" id="monitor-link">Monitoring</a><a href="/syslog" id="syslog-link">Syslog</a><a href="/administration" id="admin-link" hidden>Administration</a></nav><span id="identity"></span><button id="logout">Sign out</button></header>
+<main id="main"><div class="intro"><div><p class="eyebrow" id="workspace-label">Operations / ICMP</p><h1 id="headline">Reading the network.</h1></div><div class="edition"><p>Snapshot <time id="snapshot">Unavailable</time></p><p>Display <time id="display">—</time></p><button id="refresh">Refresh snapshot</button></div></div>
+<p id="notice" role="status">Loading monitoring snapshot…</p><section id="summary" aria-label="Network summary" aria-busy="true"><div class="skeleton"></div><div class="skeleton"></div></section>
+<div id="monitoring"><section class="outages" aria-labelledby="alerts-heading"><div class="sectionhead"><h2 id="alerts-heading">Unresolved outages</h2><span id="alert-count"></span></div><div id="alerts"></div><button id="more-alerts" hidden>Next alerts</button><p class="muted">Acknowledgement records ownership. It does not mean recovery.</p></section>
+<div class="workgrid"><section aria-labelledby="ledger-heading"><div class="sectionhead"><h2 id="ledger-heading">Device register</h2><button id="help-open">Shortcuts ?</button></div><div class="tools"><label for="filter">Find name, full IPv4 or status <span class="muted">/</span></label><input id="filter" type="search" maxlength="120" placeholder="Filter registered devices"><label class="shortcut-toggle"><input id="shortcuts" type="checkbox"> Enable single key shortcuts</label></div><p id="count" class="muted"></p><p id="selection-note" role="status"></p><div id="ledger"></div><div class="pagination"><button id="first">First page</button><button id="next" hidden>Next devices</button></div></section><aside id="inspector" aria-label="Device quick inspector" tabindex="-1" hidden></aside></div>
+<section id="device-snmp" aria-labelledby="snmp-title" hidden>
+  <div class="sectionhead"><h2 id="snmp-title" tabindex="-1">Stored SNMP</h2><button id="reload-snmp" type="button">Reload SNMP</button></div>
+  <div id="snmp-inventory" tabindex="-1"></div>
+  <form id="snmp-window" class="snmp-controls" aria-describedby="snmp-window-help">
+    <label>History range
+      <select name="hours"><option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option></select>
+    </label>
+    <label>End time (UTC) <input name="end" type="datetime-local" min="1970-01-01T00:00"></label>
+    <button type="submit">Apply to samples and collections</button>
+  </form>
+  <p id="snmp-window-help" class="muted">Default: 24 hours ending at the initial device snapshot. Leave end time blank to use that snapshot.</p>
+  <p id="snmp-window-status" role="status"></p>
+  <section id="snmp-interface" aria-labelledby="snmp-interface-title">
+    <h3 id="snmp-interface-title">Interface samples</h3>
+    <div id="snmp-interface-detail" tabindex="-1"></div>
+    <div id="snmp-samples" tabindex="-1"></div>
+  </section>
+  <section aria-labelledby="snmp-collections-title">
+    <h3 id="snmp-collections-title">Collection history</h3>
+    <div id="snmp-collections" tabindex="-1"></div>
+  </section>
+</section></div>
+<section id="administration" hidden><h2>Device administration</h2><p class="muted">Edit names and monitoring admission. Changes use existing server permissions.</p><div id="admin-devices"></div><button id="admin-first" hidden>First devices</button><button id="admin-prev" hidden>Previous devices</button><button id="admin-next" hidden>Next devices</button><h2>User administration</h2><div id="admin-users"></div><button id="users-first" hidden>First users</button><button id="users-prev" hidden>Previous users</button><button id="users-next" hidden>Next users</button><p class="muted">Creation, deletion, password reset and broader settings are staged beyond this PB-13 interface. SNMP and Syslog views follow in PB-14.</p></section>
+<section id="syslog-view" aria-labelledby="syslog-title" hidden>
+  <div class="intro"><div><h1 id="syslog-title">Stored Syslog</h1><p id="syslog-scope"></p></div>
+    <div class="edition"><button id="refresh-syslog" type="button">Refresh events</button></div>
+  </div>
+  <form id="syslog-filters" class="syslog-controls" aria-describedby="syslog-window-help">
+    <label>Time range
+      <select name="minutes"><option value="15">15 minutes</option><option value="60" selected>1 hour</option><option value="360">6 hours</option><option value="1440">24 hours</option></select>
+    </label>
+    <label>End time (UTC) <input name="end" type="datetime-local" min="1970-01-01T00:00"></label>
+    <label>Source IPv4 <input name="source_address" type="text" inputmode="decimal" maxlength="15"></label>
+    <label>Severity
+      <select name="severity">
+        <option value="">All severities</option><option value="0">0 Emergency</option><option value="1">1 Alert</option>
+        <option value="2">2 Critical</option><option value="3">3 Error</option><option value="4">4 Warning</option>
+        <option value="5">5 Notice</option><option value="6">6 Informational</option><option value="7">7 Debug</option>
+        <option value="unknown">Unavailable</option>
+      </select>
+    </label>
+    <label id="syslog-association-control">Device association
+      <select name="association"><option value="">All associations</option><option value="linked">Associated</option><option value="unlinked">Unassociated</option></select>
+    </label>
+    <label id="syslog-device-control">Stored device ID <input name="device_id" type="text" inputmode="numeric" maxlength="19"></label>
+    <label>Parse status
+      <select name="parse_status"><option value="">All parse statuses</option><option value="SUCCESS">Parsed</option><option value="FAILED">Parse failed</option><option value="UNKNOWN">Unknown</option></select>
+    </label>
+    <button type="submit">Apply filters</button>
+  </form>
+  <p id="syslog-window-help" class="muted">With a blank end time, the window ends when this view opens. Refresh events advances that end time.</p>
+  <p id="syslog-filter-error" class="error" role="status"></p>
+  <p id="syslog-window-status" role="status"></p>
+  <section aria-labelledby="syslog-events-title">
+    <h2 id="syslog-events-title">Events</h2>
+    <div id="syslog-list" tabindex="-1"></div>
+  </section>
+  <section id="syslog-event" aria-labelledby="syslog-event-title">
+    <h2 id="syslog-event-title" tabindex="-1">Event detail</h2>
+    <div id="syslog-detail" tabindex="-1"></div>
+  </section>
+</section>
+</main><footer>Availability and data freshness are independent. Missing RTT is unavailable, never zero.</footer></div>
+<dialog id="help" aria-labelledby="help-title"><h2 id="help-title">Keyboard shortcuts</h2><p>Enable single key shortcuts only when compatible with your assistive technology. They are off by default.</p><dl><dt>j / k</dt><dd>Move through visible device results</dd><dt>/</dt><dd>Focus filter</dd><dt>Enter</dt><dd>Open selected inspector</dd><dt>Shift + Enter</dt><dd>Open full device page</dd><dt>Esc</dt><dd>Close inspector or dialog</dd><dt>?</dt><dd>Show this help</dd></dl><p>Shortcuts pause in editable fields, interactive controls and dialogs. All actions have visible controls.</p><button id="help-close">Close help</button></dialog></body></html>

@@ -97,7 +97,24 @@ class ReadRepository:
         return public_device(row)
 
 
-def page_rows(c, statement, limit, time_column, id_column, descending=False):
+def page_rows(c, statement, query, time_column, id_column, *, descending=False):
     order = (time_column.desc(), id_column.desc()) if descending else (time_column, id_column)
-    rows = c.execute(statement.order_by(*order).limit(limit+1)).all()
-    return rows[:limit], len(rows) > limit
+    statement = statement.order_by(*order)
+    count = query.limit + 1
+    if query.cursor_time is None:
+        window = statement.where(time_column >= query.from_us, time_column <= query.to_us)
+        rows = c.execute(window.limit(count)).all()
+    else:
+        # Equality lets SQLite seek on the timestamp and the implicit rowid
+        # suffix. A tuple filter over the full window can scan the skipped rows.
+        id_bound = id_column < query.cursor_id if descending else id_column > query.cursor_id
+        tied = statement.where(time_column == query.cursor_time, id_bound)
+        rows = c.execute(tied.limit(count)).all()
+        remaining = count - len(rows)
+        if remaining:
+            if descending:
+                adjacent = statement.where(time_column < query.cursor_time, time_column >= query.from_us)
+            else:
+                adjacent = statement.where(time_column > query.cursor_time, time_column <= query.to_us)
+            rows.extend(c.execute(adjacent.limit(remaining)).all())
+    return rows[:query.limit], len(rows) > query.limit

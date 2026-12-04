@@ -1,5 +1,5 @@
 """Stored SNMP observations; stable epochs, no protocol or vault access."""
-from sqlalchemy import and_, select, tuple_
+from sqlalchemy import and_, select
 
 from network_monitoring.application.auth_ports import AuthFailure
 from .models import configurations, devices, interfaces, metrics, snmp_collections, snmp_monitoring_state
@@ -105,10 +105,6 @@ class SnmpReadRepository(ReadRepository):
 
     @staticmethod
     def history(c, query, statement, table, key):
-        statement = statement.where(table.c.collected_at >= query.from_us, table.c.collected_at <= query.to_us)
-        if query.cursor_time is not None:
-            statement = statement.where(tuple_(table.c.collected_at, table.c.id) >
-                                        tuple_(query.cursor_time, query.cursor_id))
-        rows, more = page_rows(c, statement, query.limit, table.c.collected_at, table.c.id)
+        rows, more = page_rows(c, statement, query, table.c.collected_at, table.c.id)
         return dict(from_us=query.from_us, to_us=query.to_us, **{key: [record(row) for row in rows]},
             next_cursor=dict(after_collected_at=rows[-1].collected_at, after_id=rows[-1].id) if more else None)

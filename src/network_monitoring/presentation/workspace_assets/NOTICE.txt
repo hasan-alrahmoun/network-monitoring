@@ -1,0 +1,8 @@
+PB-13 local font assets
+
+Unmodified cached Latin WOFF2 assets from the isolated approved design study.
+Manrope: https://github.com/googlefonts/manrope
+Geist Mono: https://github.com/vercel/geist-font
+Provider CSS retained as manrope-source.css and mono-source.css.
+SIL Open Font License notices retained in Manrope-OFL.txt and GeistMono-OFL.txt.
+No external font requests occur when using the application.

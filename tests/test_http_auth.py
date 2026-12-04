@@ -306,6 +306,8 @@ def test_documentation_and_production_inventory(setup_http):
                   '/devices','/devices/{device_id}','/devices/{device_id}/monitoring',
                   '/alerts','/alerts/{alert_id}','/alerts/{alert_id}/acknowledge',
                   '/devices/{device_id}/icmp-history',
+                  '/', '/monitoring', '/monitoring/devices/{device_id}', '/administration', '/syslog',
+                  '/workspace-assets/{name}', '/monitoring-snapshot',
                   '/devices/{device_id}/snmp', '/devices/{device_id}/snmp/interfaces',
                   '/devices/{device_id}/snmp/interfaces/{interface_id}',
                   '/devices/{device_id}/snmp/interfaces/{interface_id}/history',

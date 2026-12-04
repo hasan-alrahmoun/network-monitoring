@@ -19,7 +19,7 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({username: form.elements.username.value, password: form.elements.password.value})
     });
     form.elements.password.value = "";
-    if (response.ok) { window.location.assign("/auth/me"); return; }
+    if (response.ok) { window.location.assign("/monitoring"); return; }
     document.querySelector("#status").textContent = "Sign in failed. Please try again.";
   } catch (_) {
     document.querySelector("#status").textContent = "Sign in unavailable. Please try again.";

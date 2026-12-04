@@ -1,7 +1,7 @@
 """Bounded original-association Syslog projections, never reparsed."""
 import base64
 
-from sqlalchemy import select, func, tuple_
+from sqlalchemy import select, func
 
 from network_monitoring.application.auth_ports import AuthFailure
 from .models import devices, syslog_messages as events
@@ -56,8 +56,7 @@ class SyslogReadRepository(ReadRepository):
                 if row is None: raise AuthFailure('event_not_found')
                 result = dict(read_at_us=now, **self.public(row, True))
             else:
-                statement = self.statement().where(events.c.received_at >= query.from_us,
-                                                    events.c.received_at <= query.to_us)
+                statement = self.statement()
                 for key in ('device_id', 'source_address', 'parse_status'):
                     value = getattr(query, key)
                     if value is not None: statement = statement.where(events.c[key] == value)
@@ -65,10 +64,7 @@ class SyslogReadRepository(ReadRepository):
                 if query.association == 'unlinked': statement = statement.where(events.c.device_id.is_(None))
                 if query.severity == 'unknown': statement = statement.where(events.c.severity.is_(None))
                 elif query.severity is not None: statement = statement.where(events.c.severity == query.severity)
-                if query.cursor_time is not None:
-                    statement = statement.where(tuple_(events.c.received_at, events.c.id) <
-                                                tuple_(query.cursor_time, query.cursor_id))
-                rows, more = page_rows(c, statement, query.limit, events.c.received_at, events.c.id, True)
+                rows, more = page_rows(c, statement, query, events.c.received_at, events.c.id, descending=True)
                 result = dict(read_at_us=now, from_us=query.from_us, to_us=query.to_us,
                     events=[self.public(row) for row in rows], next_cursor=(dict(
                         before_received_at=rows[-1].received_at, before_id=rows[-1].id) if more else None))

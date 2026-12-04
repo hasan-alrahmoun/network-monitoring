@@ -15,6 +15,7 @@ from network_monitoring.presentation.alerts import router as alerts_router
 from network_monitoring.presentation.icmp_history import router as icmp_history_router
 from network_monitoring.presentation.snmp import router as snmp_router
 from network_monitoring.presentation.syslog import router as syslog_router
+from network_monitoring.presentation.workspace import router as workspace_router
 from network_monitoring.presentation.auth import router as auth_router, map_failure, require_declared_policy
 from network_monitoring.presentation.security import SecurityBoundary, HTTPAuthError, error_response
 
@@ -54,6 +55,7 @@ def create_app(*, settings=None, database_path=None, clock=None, transport_contr
         openapi_url='/openapi.json' if docs else None)
     app.add_middleware(SecurityBoundary, runtime=lambda: app.state.auth_runtime)
     app.include_router(health_router)
+    app.include_router(workspace_router)
     app.include_router(auth_router)
     app.include_router(users_router)
     app.include_router(devices_router)
